@@ -212,11 +212,13 @@
       .bar-diff.zero{color:var(--best-ink)}
       .bar-note{font-size:11.5px;color:var(--muted);margin-top:2px}
       .axis{
-        display:flex;justify-content:space-between;
+        position:relative;height:28px;
         margin:14px 0 0 114px;padding-top:8px;
         border-top:1px dashed var(--line-strong);
         font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums;
       }
+      .axis span{position:absolute;top:8px;transform:translateX(-50%);white-space:nowrap}
+      .axis span:first-child{transform:none}
       /* ---------- blog card ---------- */
       .blog-card{
         display:flex;gap:16px;align-items:stretch;
@@ -275,7 +277,7 @@
     <div class="wrap">
 
       <header>
-        <span class="date-badge">2026년 12월 1일 기준</span>
+        <span class="date-badge">2026년 12월 11일 기준</span>
         <h1>아이폰 배터리 교체 가격 비교 <span class="accent">한눈에 보기</span></h1>
         <p class="lead">
           애플 직영과 공인 서비스센터 3곳(<strong>큐에이드 · 투바 · 유베이스</strong>)의
@@ -335,8 +337,7 @@
         <ul class="table-notes">
           <li><strong>큐에이드</strong> 배터리 할인 행사는 종료되어 정가로 표기했습니다.</li>
           <li><strong>유베이스</strong>는 가격표에 표시된 가격(표시가)입니다. 코엑스·부산·김포공항 센터에 한해 1만 원 인하가 적용돼 일반 모델 142,000원, Pro·Air 모델 179,000원입니다.</li>
-          <li><strong>가격 기준일</strong> — 큐에이드: 2026-12-01 공시 기준 · 유베이스: 2026-11-11 공시 기준 · 투바: 2026-10-30 조회 기준</li>
-          <li><strong>아이폰 18 Pro · 18 Pro Max</strong>는 투바·유베이스 모두 가격표 목록에는 있으나 금액이 없습니다.</li>
+          <li><strong>가격 기준일</strong> — 큐에이드: 2026-12-01 공시 기준 · 유베이스: 2026-12-10 공시 기준 · 투바: 2026-12-11 공시 기준</li>
         </ul>
       </section>
 
@@ -348,7 +349,7 @@
         <div class="chart-card">
           <p class="chart-title">선택한 기종<strong id="chart-model">아이폰 15</strong></p>
           <div class="bars" id="bars"><!-- bars rendered by script --></div>
-          <div class="axis" aria-hidden="true"><span>0원</span><span>50,000</span><span>100,000</span><span>150,000</span><span>200,000</span></div>
+          <div class="axis" aria-hidden="true"><span style="left:0%">0원</span><span style="left:22.7%">50,000</span><span style="left:45.5%">100,000</span><span style="left:68.2%">150,000</span><span style="left:90.9%">200,000</span></div>
         </div>
       </section>
 
@@ -385,8 +386,8 @@
         { group: "Pro · Air 그룹", name: "아이폰 17 Pro",   apple: 179000, qRegular: 195000, qSale: 175000, tuva: 192000, ubase: 189000 },
         { group: "Pro · Air 그룹", name: "아이폰 17 Pro Max", apple: 179000, qRegular: 195000, qSale: 175000, tuva: 192000, ubase: 189000 },
         { group: "Pro · Air 그룹", name: "아이폰 Air",      apple: 179000, qRegular: 195000, qSale: 175000, tuva: 192000, ubase: 189000 },
-        { group: "18 Pro 그룹", name: "아이폰 18 Pro",     apple: 199000, qRegular: 195000, qSale: 175000, tuva: null, ubase: null },
-        { group: "18 Pro 그룹", name: "아이폰 18 Pro Max", apple: 199000, qRegular: 195000, qSale: 175000, tuva: null, ubase: null }
+        { group: "18 Pro 그룹", name: "아이폰 18 Pro",     apple: 199000, qRegular: 195000, qSale: 175000, tuva: 212000, ubase: 199000 },
+        { group: "18 Pro 그룹", name: "아이폰 18 Pro Max", apple: 199000, qRegular: 195000, qSale: 175000, tuva: 212000, ubase: 199000 }
       ];
       var ORDER = ["15", "15 Pro", "15 Pro Max", "16", "16 Pro", "16 Pro Max", "17", "17 Pro", "17 Pro Max", "Air", "18 Pro", "18 Pro Max"];
       MODELS.sort(function (a, b) {
@@ -394,7 +395,7 @@
         return ORDER.indexOf(ka) - ORDER.indexOf(kb);
       });
 
-      var MAX_PRICE = 200000;
+      var MAX_PRICE = 220000;
       var selected = 0;
 
       function fmt(n) { return n.toLocaleString("ko-KR") + "원"; }
