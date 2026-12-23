@@ -263,19 +263,13 @@
       .med-out h2 .accent { color: var(--navy-2); }
       @media (prefers-color-scheme: dark) { .med-out h2 .accent { color: var(--gold); } }
       .med-out .med-out-sub { margin: 5px 0 0; font-size: 13.5px; color: var(--muted); text-align: justify; word-break: break-all; }
-      .med-out-grid {
-        display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
-        gap: 8px; margin-top: 12px;
-      }
-      .med-out-chip {
-        display: flex; align-items: center; justify-content: space-between; gap: 8px;
-        background: var(--surface); border: 1px solid var(--line);
-        border-radius: 14px; padding: 11px 14px;
-      }
-      .med-out-chip .mo-name { font-size: 15.5px; font-weight: 800; word-break: keep-all; }
-      .med-out-chip .mo-name mark { background: var(--mark); color: inherit; border-radius: 3px; padding: 0 1px; }
-      .med-out-chip .mo-sido { display: block; margin-top: 1px; font-size: 12.5px; font-weight: 600; color: var(--muted); }
-      .med-out-chip .med-badge { margin-left: 0; flex: 0 0 auto; }
+      /* 목록 안 학교 카드(.row)와 같은 모양으로, 아는 값(학교명·시도·의대 1명)만 채운다.
+         순위와 2027 계(전체 합격자 1명인 학교 제외)는 없는 값이라 '–'로 두고,
+         재학생·졸업생·1단계·고3 학생수·연도별 실적은 전부 미확인이라 칸 자체를 두지 않는다. */
+      .med-out-list { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+      .row.med-out-row { grid-template-columns: 58px minmax(0, 1fr) 78px; }
+      .row.med-out-row .rank .num { font-weight: 600; }
+      .row.med-out-row .total strong.na { color: var(--muted); font-weight: 600; }
       .med-out .med-out-note { margin: 10px 2px 0; font-size: 12.5px; color: var(--muted); text-align: justify; word-break: break-all; }
 
       /* ---------- Notes ---------- */
@@ -715,6 +709,10 @@
         .total { grid-area: total; text-align: right; }
         .total strong { font-size: 28px; }
         .detail { grid-area: detail; }
+        .row.med-out-row {
+          grid-template-columns: 48px 1fr auto;
+          grid-template-areas: "rank school total";
+        }
         .history {
           grid-area: history;
           border-top: 1px solid var(--line);
@@ -825,7 +823,7 @@
       <section class="med-out" id="medOut" hidden aria-label="톱100 목록 밖 서울대 의대 수시 합격 고교">
         <h2>목록 밖 <span class="accent">의대 합격교</span> <span id="medOutCount"></span></h2>
         <p class="med-out-sub">서울대 수시 합격자가 3명 미만이라 위 톱100 목록에는 없지만, 의대 수시 합격자가 있는 학교입니다. 모두 의대 1명입니다.</p>
-        <div class="med-out-grid" id="medOutGrid"></div>
+        <div class="med-out-list" id="medOutList"></div>
         <p class="med-out-note" id="medOutNote"></p>
       </section>
 
@@ -1006,7 +1004,7 @@
       var countNote = document.getElementById('countNote');
       var resetBtn = document.getElementById('resetBtn');
       var medOutEl = document.getElementById('medOut');
-      var medOutGrid = document.getElementById('medOutGrid');
+      var medOutList = document.getElementById('medOutList');
       var medOutCount = document.getElementById('medOutCount');
       var medOutNote = document.getElementById('medOutNote');
 
@@ -1126,10 +1124,16 @@
         }) : [];
         medOutEl.hidden = outRows.length === 0;
         medOutCount.textContent = outRows.length ? outRows.length + '개교' : '';
-        medOutGrid.innerHTML = outRows.map(function (d) {
-          return '<div class="med-out-chip"><span><span class="mo-name">' + highlight(d.name, q) +
-            (d.only ? '*' : '') + '</span><span class="mo-sido">' + esc(d.sido) + '</span></span>' +
-            medBadgeHTML(1) + '</div>';
+        medOutList.innerHTML = outRows.map(function (d) {
+          return '<article class="row med-out-row">' +
+            '<div class="rank"><span class="num" title="톱100 목록 밖이라 순위가 없습니다">–</span></div>' +
+            '<div class="school"><h3>' + highlight(d.name, q) + (d.only ? '*' : '') + medBadgeHTML(1) + '</h3>' +
+              '<p>' + esc(d.sido) + '</p></div>' +
+            '<div class="total">' + (d.only
+              ? '<strong>1</strong><span class="unit">명</span>'
+              : '<strong class="na" title="미확인">–</strong>') +
+              '<small>2027 계</small></div>' +
+          '</article>';
         }).join('');
         medOutNote.textContent = outRows.some(function (d) { return d.only; })
           ? '* 서울대 수시 전체 합격자 1명이 의학과 합격자인 학교입니다.' : '';
@@ -1634,6 +1638,16 @@
           s += '<g class="bar-g" data-idx="' + d.idx + '" tabindex="0" role="button" aria-label="' +
                esc(d.name) + ' ' + b.total + '명">';
           s += '<title>' + esc(d.name) + ' · ' + b.total + '명 (' + esc(d.sido) + ' ' + esc(d.loc) + ')</title>';
+    <meta name="description" content="고교별 서울대 수시 최초합격 실적과 의대 합격 고교, 고교 유형별 현황" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="2027 서울대 수시 합격실적 톱100" />
+    <meta property="og:description" content="고교별 서울대 수시 최초합격 실적과 의대 합격 고교, 고교 유형별 현황" />
+    <meta property="og:url" content="https://cong-blog.github.io/SNU-susi.html" />
+    <meta property="og:image" content="https://people.snu.ac.kr/webdata/webzine/upimages/2211/fbed551a640244752e6b0623f890ed4a_1668086990_6637.jpg" />
+    <meta property="og:image:width" content="900" />
+    <meta property="og:image:height" content="600" />
+    <meta property="og:image:alt" content="서울대학교 정문 '샤' 야경" />
+    <meta name="twitter:card" content="summary_large_image" />
           s += poly(groundCircle(b, hw + 5, 0.3), '',
                     ' fill="#0e2a5c" opacity="0.10" pointer-events="none"');
           if (sel) {
