@@ -1,0 +1,2309 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>2027 서울대 수시 합격실적 톱100</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #edf0f6;
+        --surface: #ffffff;
+        --surface-2: #f4f7fc;
+        --ink: #152238;
+        --muted: #5b6b84;
+        --line: #d9e1ee;
+        --navy: #0e2a5c;
+        --navy-2: #163a78;
+        --gold: #f2b705;
+        --gold-soft: #fff3cf;
+        --bar: #8fa8cc;
+        --bar-now: #f2b705;
+        --mark: #ffe58a;
+        --shadow: 0 10px 30px rgba(14, 42, 92, .10);
+        --toolbar-bg: rgba(237, 240, 246, .88);
+        --sea: #dbe7f5;
+        --land: #f7fafd;
+        --land-line: #9db9dd;
+        --y25: #b7c8e2;
+        --y26: #4a7fc9;
+        --y27: #f2b705;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0a1120;
+          --surface: #141f36;
+          --surface-2: #1a2947;
+          --ink: #e9eef8;
+          --muted: #a3b3cb;
+          --line: #283a5e;
+          --gold-soft: #3a2f0d;
+          --bar: #5f7cab;
+          --mark: #7a5c00;
+          --shadow: 0 10px 30px rgba(0, 0, 0, .35);
+          --toolbar-bg: rgba(10, 17, 32, .88);
+          --sea: #0d1a30;
+          --land: #1c2c4a;
+          --land-line: #41608f;
+          --y25: #546f96;
+          --y26: #7aa5dd;
+          --y27: #f2b705;
+        }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+          "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+        line-height: 1.5;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      .wrap { max-width: 1080px; margin: 0 auto; padding: 20px 16px 48px; }
+
+      /* ---------- Hero ---------- */
+      .hero {
+        background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%);
+        color: #fff;
+        border-radius: 24px;
+        padding: 30px 30px 24px;
+        box-shadow: var(--shadow);
+      }
+      .hero .eyebrow { margin: 0 0 8px; font-size: 14px; font-weight: 600; color: #b9cbe9; letter-spacing: .02em; }
+      .hero h1 { margin: 0; font-size: clamp(28px, 5.4vw, 42px); line-height: 1.18; font-weight: 800; letter-spacing: -.02em; }
+      .hero h1 .accent { color: var(--gold); }
+      .hero .sub { margin: 12px 0 0; font-size: 15.5px; color: #d7e2f4; max-width: 640px; }
+      .stats {
+        display: grid; grid-template-columns: repeat(4, 1fr);
+        margin-top: 24px; padding-top: 20px;
+        border-top: 1px solid rgba(255, 255, 255, .18);
+        gap: 12px;
+      }
+      .stat strong { display: block; font-size: clamp(20px, 4vw, 28px); font-weight: 800; line-height: 1.15; }
+      .stat strong .unit { font-size: .55em; font-weight: 600; color: #b9cbe9; margin-left: 2px; white-space: nowrap; }
+      .stat > span { display: block; margin-top: 3px; font-size: 13px; color: #b9cbe9; }
+
+      /* ---------- Source ---------- */
+      .source-line {
+        margin: 12px 4px 0;
+        font-size: 13.5px;
+        color: var(--muted);
+        line-height: 1.55;
+        word-break: keep-all;
+      }
+      .source-line a {
+        color: var(--navy-2);
+        font-weight: 700;
+        text-decoration: none;
+      }
+      @media (prefers-color-scheme: dark) { .source-line a { color: var(--gold); } }
+      .source-line a:hover { text-decoration: underline; }
+
+      /* ---------- Toolbar ---------- */
+      .toolbar {
+        position: sticky; top: 0; z-index: 20;
+        background: var(--toolbar-bg);
+        -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+        padding: 16px 0 10px;
+        margin-top: 6px;
+      }
+      .searchbox { position: relative; }
+      .searchbox svg {
+        position: absolute; left: 16px; top: 50%; transform: translateY(-50%);
+        width: 20px; height: 20px; color: var(--muted); pointer-events: none;
+      }
+      .searchbox input {
+        width: 100%; min-height: 54px;
+        padding: 12px 52px 12px 46px;
+        font: inherit; font-size: 17px; font-weight: 600;
+        color: var(--ink); background: var(--surface);
+        border: 2px solid var(--line); border-radius: 16px;
+        outline: none; appearance: none; -webkit-appearance: none;
+      }
+      .searchbox input::placeholder { color: var(--muted); font-weight: 500; }
+      .searchbox input::-webkit-search-cancel-button { display: none; }
+      .searchbox input:focus { border-color: var(--navy-2); box-shadow: 0 0 0 4px rgba(22, 58, 120, .14); }
+      @media (prefers-color-scheme: dark) {
+        .searchbox input:focus { border-color: var(--gold); box-shadow: 0 0 0 4px rgba(242, 183, 5, .16); }
+      }
+      .clear-btn {
+        position: absolute; right: 6px; top: 50%; transform: translateY(-50%);
+        width: 42px; height: 42px; border: 0; border-radius: 50%;
+        background: var(--surface-2); color: var(--muted);
+        font-size: 18px; line-height: 1; cursor: pointer;
+        display: none; align-items: center; justify-content: center;
+      }
+      .clear-btn.show { display: flex; }
+      .filters { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-top: 8px; }
+      .filters label { display: block; }
+      .filters .cap { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin: 0 0 4px 4px; }
+      .filters select {
+        width: 100%; min-height: 46px; padding: 8px 30px 8px 12px;
+        font: inherit; font-size: 15px; font-weight: 600;
+        color: var(--ink); background: var(--surface);
+        border: 1.5px solid var(--line); border-radius: 12px;
+        appearance: none; -webkit-appearance: none;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' fill='none' stroke='%235b6b84' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+        background-repeat: no-repeat; background-position: right 12px center;
+        cursor: pointer;
+      }
+      .meta-row {
+        display: flex; align-items: center; justify-content: space-between; gap: 12px;
+        padding: 12px 4px 4px;
+      }
+      .count { font-size: 14.5px; color: var(--muted); }
+      .count strong { color: var(--ink); font-size: 16px; }
+      .reset-btn {
+        min-height: 40px; padding: 6px 14px;
+        font: inherit; font-size: 14px; font-weight: 700;
+        color: var(--navy-2); background: var(--surface);
+        border: 1.5px solid var(--line); border-radius: 999px; cursor: pointer;
+        display: none;
+      }
+      @media (prefers-color-scheme: dark) { .reset-btn { color: var(--gold); } }
+      .reset-btn.show { display: block; }
+
+      /* ---------- List ---------- */
+      .col-head, .row {
+        display: grid;
+        grid-template-columns: 58px minmax(150px, 1.35fr) 78px minmax(230px, 1.9fr) 218px;
+        align-items: center; gap: 14px;
+      }
+      .col-head {
+        padding: 14px 20px 8px;
+        font-size: 12.5px; font-weight: 700; color: var(--muted);
+      }
+      .col-head .c-total, .col-head .c-detail, .col-head .c-history { text-align: center; }
+      .list { display: flex; flex-direction: column; gap: 8px; }
+      .row {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 14px 20px;
+      }
+      .rank { text-align: center; }
+      .rank .num {
+        display: inline-flex; align-items: center; justify-content: center;
+        min-width: 40px; height: 40px; padding: 0 8px;
+        border-radius: 12px;
+        background: var(--surface-2); color: var(--muted);
+        font-size: 17px; font-weight: 800; font-variant-numeric: tabular-nums;
+      }
+      .rank.top .num { background: var(--gold); color: #231a00; }
+      .rank .wi { display: block; margin-top: 2px; font-size: 11px; color: var(--muted); font-weight: 600; }
+      .school h3 { margin: 0; font-size: 18.5px; font-weight: 800; letter-spacing: -.01em; word-break: keep-all; }
+      .school h3 mark { background: var(--mark); color: inherit; border-radius: 3px; padding: 0 1px; }
+      .med-badge {
+        display: inline-flex; align-items: center; gap: 4px;
+        margin-left: 7px; padding: 2.5px 9px;
+        border-radius: 999px; vertical-align: 2px;
+        background: var(--gold-soft); color: var(--navy-2);
+        border: 1px solid rgba(242, 183, 5, .55);
+        font-size: 12.5px; font-weight: 800; line-height: 1.35; white-space: nowrap;
+      }
+      @media (prefers-color-scheme: dark) { .med-badge { color: var(--gold); } }
+      .med-badge svg { width: 10px; height: 10px; flex: 0 0 auto; }
+      .med-badge.two { background: var(--gold); border-color: var(--gold); color: #231a00; }
+      .school p { margin: 3px 0 0; font-size: 13.5px; color: var(--muted); word-break: keep-all; }
+      .school p.correction { color: var(--navy-2); font-weight: 700; font-size: 12.5px; }
+      @media (prefers-color-scheme: dark) { .school p.correction { color: var(--gold); } }
+      .total { text-align: center; }
+      .total strong { font-size: 30px; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
+      .total .unit { font-size: 14px; font-weight: 600; color: var(--muted); margin-left: 1px; }
+      .total small { display: block; margin-top: 3px; font-size: 11.5px; font-weight: 700; color: var(--muted); }
+      .detail {
+        display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 0;
+      }
+      .detail div { text-align: center; background: var(--surface-2); border-radius: 10px; padding: 7px 2px 6px; }
+      .detail dt { font-size: 11.5px; font-weight: 700; color: var(--muted); }
+      .detail dd { margin: 1px 0 0; font-size: 16.5px; font-weight: 800; font-variant-numeric: tabular-nums; }
+      .detail dd.na { color: var(--muted); font-weight: 600; }
+      .history { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; align-items: end; }
+      .history .yr { text-align: center; }
+      .history .val { font-size: 13px; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1.2; }
+      .history .val.na { color: var(--muted); font-weight: 600; }
+      .history .track { height: 34px; display: flex; align-items: flex-end; justify-content: center; margin: 2px 0; }
+      .history .bar { width: 16px; border-radius: 4px 4px 2px 2px; background: var(--bar); min-height: 3px; }
+      .history .yr.now .bar { background: var(--bar-now); }
+      .history .yr.now .val { color: inherit; }
+      .history .lab { font-size: 11px; font-weight: 700; color: var(--muted); }
+      .history .yr.now .lab { color: inherit; }
+
+      .empty {
+        display: none; text-align: center;
+        background: var(--surface); border: 1px dashed var(--line);
+        border-radius: 16px; padding: 44px 20px;
+      }
+      .empty.show { display: block; }
+      .empty p { margin: 0 0 6px; font-size: 17px; font-weight: 800; }
+      .empty span { color: var(--muted); font-size: 14.5px; }
+
+      /* ---------- 의대 목록 밖 ---------- */
+      .med-out { margin-top: 22px; }
+      .med-out[hidden] { display: none; }
+      .med-out h2 { margin: 0; font-size: 18px; font-weight: 800; letter-spacing: -.01em; }
+      .med-out h2 .accent { color: var(--navy-2); }
+      @media (prefers-color-scheme: dark) { .med-out h2 .accent { color: var(--gold); } }
+      .med-out .med-out-sub { margin: 5px 0 0; font-size: 13.5px; color: var(--muted); text-align: justify; word-break: break-all; }
+      .med-out-grid {
+        display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
+        gap: 8px; margin-top: 12px;
+      }
+      .med-out-chip {
+        display: flex; align-items: center; justify-content: space-between; gap: 8px;
+        background: var(--surface); border: 1px solid var(--line);
+        border-radius: 14px; padding: 11px 14px;
+      }
+      .med-out-chip .mo-name { font-size: 15.5px; font-weight: 800; word-break: keep-all; }
+      .med-out-chip .mo-name mark { background: var(--mark); color: inherit; border-radius: 3px; padding: 0 1px; }
+      .med-out-chip .mo-sido { display: block; margin-top: 1px; font-size: 12.5px; font-weight: 600; color: var(--muted); }
+      .med-out-chip .med-badge { margin-left: 0; flex: 0 0 auto; }
+      .med-out .med-out-note { margin: 10px 2px 0; font-size: 12.5px; color: var(--muted); text-align: justify; word-break: break-all; }
+
+      /* ---------- Notes ---------- */
+      .notes {
+        margin-top: 28px; background: var(--surface);
+        border: 1px solid var(--line); border-radius: 16px;
+        padding: 20px 22px;
+      }
+      .notes h2 { margin: 0 0 10px; font-size: 16px; font-weight: 800; }
+      .notes ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: 13.5px; }
+      .notes li { margin: 4px 0; }
+      .notes .source { margin: 14px 0 0; font-size: 13.5px; color: var(--muted); }
+      .notes a { color: var(--navy-2); font-weight: 700; text-decoration: none; padding: 4px 0; }
+      @media (prefers-color-scheme: dark) { .notes a { color: var(--gold); } }
+      .notes a:hover { text-decoration: underline; }
+      .notes p, .notes li, .med p { text-align: justify; word-break: break-all; }
+      .med { margin-top: 28px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 20px 22px; }
+      .med h2 { margin: 0 0 10px; font-size: 16px; font-weight: 800; }
+      .med p { margin: 8px 0 0; color: var(--muted); font-size: 13.5px; line-height: 1.65; }
+      .med p strong { color: var(--ink, inherit); }
+      .med .source { margin: 14px 0 0; font-size: 13.5px; color: var(--muted); }
+      .med a { color: var(--navy-2); font-weight: 700; text-decoration: none; padding: 4px 0; }
+      @media (prefers-color-scheme: dark) { .med a { color: var(--gold); } }
+      .med a:hover { text-decoration: underline; }
+
+      /* ---------- Map overlay ---------- */
+      .stats { cursor: pointer; border-radius: 16px; }
+      .stats:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
+      .map-hint {
+        grid-column: 1 / -1;
+        display: inline-flex; align-items: center; gap: 7px;
+        justify-self: end;
+        margin-top: 2px; padding: 8px 14px;
+        background: rgba(255, 255, 255, .12);
+        border: 1px solid rgba(255, 255, 255, .28);
+        border-radius: 999px;
+        font-size: 13.5px; font-weight: 700; color: #fff;
+      }
+      .map-hint svg { width: 16px; height: 16px; color: var(--gold); }
+      .map-hint .chev { color: #b9cbe9; font-size: 16px; line-height: 1; }
+      .stats:hover .map-hint { background: rgba(255, 255, 255, .2); }
+
+      .map-overlay {
+        position: fixed; inset: 0; z-index: 60;
+        background: var(--bg);
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        opacity: 0; transform: translateY(14px);
+        transition: opacity .28s ease, transform .28s ease;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      .map-overlay.open { opacity: 1; transform: none; }
+      .map-overlay[hidden] { display: none; }
+      body.map-lock { overflow: hidden; }
+      .map-sheet { max-width: 860px; margin: 0 auto; padding: 18px 16px 40px; }
+      .map-head {
+        display: flex; align-items: flex-start; justify-content: space-between; gap: 14px;
+      }
+      .map-head h2 { margin: 0; font-size: clamp(22px, 4.6vw, 30px); font-weight: 800; letter-spacing: -.02em; line-height: 1.2; }
+      .map-head h2 .accent { color: var(--navy-2); }
+      @media (prefers-color-scheme: dark) { .map-head h2 .accent { color: var(--gold); } }
+      .map-head p { margin: 6px 0 0; font-size: 14px; color: var(--muted); word-break: keep-all; }
+      .map-close {
+        flex: 0 0 auto;
+        min-height: 44px; padding: 9px 16px;
+        font: inherit; font-size: 14.5px; font-weight: 800;
+        color: var(--ink); background: var(--surface);
+        border: 1.5px solid var(--line); border-radius: 999px; cursor: pointer;
+      }
+      .map-tools {
+        display: flex; align-items: center; justify-content: space-between; gap: 12px;
+        margin: 16px 0 10px; flex-wrap: wrap;
+      }
+      .map-toggle {
+        display: inline-flex; gap: 4px; padding: 4px;
+        background: var(--surface); border: 1.5px solid var(--line); border-radius: 999px;
+      }
+      .map-toggle button {
+        min-height: 40px; padding: 7px 18px;
+        font: inherit; font-size: 14.5px; font-weight: 800;
+        color: var(--muted); background: transparent; border: 0; border-radius: 999px; cursor: pointer;
+      }
+      .map-toggle button[aria-pressed="true"] { background: var(--navy); color: #fff; }
+      @media (prefers-color-scheme: dark) {
+        .map-toggle button[aria-pressed="true"] { background: var(--gold); color: #231a00; }
+      }
+      .map-legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12.5px; font-weight: 700; color: var(--muted); }
+      .map-legend .sw { display: inline-block; width: 11px; height: 11px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
+      .map-frame {
+        position: relative;
+        background: var(--surface);
+        border: 1px solid var(--line); border-radius: 20px;
+        box-shadow: var(--shadow);
+        padding: 10px;
+      }
+      .map-frame svg {
+        display: block; width: 100%; height: auto;
+        touch-action: none; cursor: grab;
+        user-select: none; -webkit-user-select: none;
+        -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent;
+      }
+      .map-frame svg.dragging { cursor: grabbing; }
+      .map-frame svg.dragging .bar-g { cursor: grabbing; }
+      .map-reset {
+        position: absolute; right: 18px; bottom: 18px; z-index: 2;
+        min-height: 42px; padding: 8px 16px;
+        font: inherit; font-size: 14px; font-weight: 800;
+        color: var(--ink); background: var(--surface);
+        border: 1.5px solid var(--line); border-radius: 999px;
+        box-shadow: var(--shadow); cursor: pointer;
+        display: none;
+      }
+      .map-reset.show { display: block; }
+      .map-compass {
+        position: absolute; right: 18px; top: 18px; z-index: 2;
+        width: 48px; height: 48px; padding: 0;
+        background: var(--surface);
+        border: 1.5px solid var(--line); border-radius: 50%;
+        box-shadow: var(--shadow); cursor: pointer;
+        display: flex; align-items: center; justify-content: center;
+      }
+      .compass-needle {
+        display: flex; flex-direction: column; align-items: center;
+        pointer-events: none;
+      }
+      .compass-needle b { font-size: 10px; font-weight: 800; color: #e03131; line-height: 1; }
+      .compass-needle i {
+        width: 0; height: 0; margin-top: 1px;
+        border-left: 5px solid transparent; border-right: 5px solid transparent;
+        border-bottom: 12px solid #e03131;
+      }
+      .compass-needle em {
+        width: 0; height: 0;
+        border-left: 5px solid transparent; border-right: 5px solid transparent;
+        border-top: 9px solid var(--bar);
+      }
+      .map-rotate-btns {
+        position: absolute; left: 18px; bottom: 18px; z-index: 2;
+        display: flex; gap: 8px;
+      }
+      .map-rotate-btns button {
+        width: 44px; height: 44px; padding: 0;
+        display: flex; align-items: center; justify-content: center;
+        color: var(--ink); background: var(--surface);
+        border: 1.5px solid var(--line); border-radius: 50%;
+        box-shadow: var(--shadow); cursor: pointer;
+      }
+      .map-rotate-btns svg { width: 21px; height: 21px; }
+      .map-frame .sea { fill: var(--sea); }
+      .map-frame .land {
+        fill: var(--land); fill-rule: evenodd;
+        stroke: var(--land-line); stroke-width: 1.05;
+        stroke-linejoin: round; vector-effect: non-scaling-stroke; pointer-events: none;
+      }
+      .map-frame .land-slab {
+        fill: var(--land-line); fill-rule: evenodd; opacity: .45; pointer-events: none;
+      }
+      .map-frame .tile-top { fill: var(--sea); pointer-events: none; }
+      .map-frame .tile-edge {
+        fill: none; stroke: var(--land-line); stroke-width: 1.6;
+        stroke-linejoin: round; vector-effect: non-scaling-stroke; pointer-events: none;
+      }
+      .map-frame .region {
+        fill: var(--muted); font-size: 17px; font-weight: 800;
+        text-anchor: middle; letter-spacing: .14em; opacity: .9;
+        paint-order: stroke; stroke: var(--land); stroke-width: 4.5px;
+        stroke-linejoin: round; pointer-events: none;
+      }
+      .map-frame .region-small { font-size: 14px; letter-spacing: .06em; }
+      .map-frame .bar-g { cursor: pointer; }
+      .map-frame .bar-g:focus { outline: none; }
+      .map-frame .bar-val {
+        fill: var(--ink); font-size: 16px; font-weight: 800; text-anchor: middle;
+        paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round;
+        pointer-events: none;
+      }
+      .map-frame .bar-name {
+        fill: var(--ink); font-size: 16.5px; font-weight: 800; text-anchor: middle;
+        paint-order: stroke; stroke: var(--surface); stroke-width: 4.5px; stroke-linejoin: round;
+        pointer-events: none;
+      }
+      .map-info {
+        display: flex; align-items: center; gap: 16px;
+        margin-top: 12px; padding: 16px 20px;
+        background: var(--navy); color: #fff; border-radius: 16px;
+      }
+      .map-info .mi-rank {
+        flex: 0 0 auto; text-align: center;
+        background: var(--gold); color: #231a00;
+        border-radius: 12px; padding: 8px 12px; line-height: 1.1;
+      }
+      .map-info .mi-rank strong { display: block; font-size: 22px; font-weight: 800; }
+      .map-info .mi-rank span { font-size: 11px; font-weight: 800; }
+      .map-info .mi-main { min-width: 0; flex: 1; }
+      .map-info .mi-main h3 { margin: 0; font-size: 20px; font-weight: 800; word-break: keep-all; }
+      .map-info .mi-main p { margin: 2px 0 0; font-size: 13.5px; color: #b9cbe9; word-break: keep-all; }
+      .map-info .mi-total { flex: 0 0 auto; text-align: right; }
+      .map-info .mi-total strong { font-size: 34px; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
+      .map-info .mi-total span { font-size: 14px; font-weight: 700; color: #b9cbe9; margin-left: 2px; }
+      .map-info .mi-total small { display: block; margin-top: 3px; font-size: 11.5px; font-weight: 700; color: #b9cbe9; }
+      @media (prefers-reduced-motion: reduce) {
+        .map-overlay { transition: none; }
+      }
+
+      /* ---------- 고교 유형별 (보도자료) ---------- */
+      .type-entry {
+        display: flex; align-items: center; gap: 16px; width: 100%;
+        margin-top: 14px; padding: 18px 20px; text-align: left;
+        font: inherit; color: var(--ink); background: var(--surface);
+        border: 1.5px solid var(--line); border-radius: 18px;
+        box-shadow: var(--shadow); cursor: pointer;
+      }
+      .type-entry:hover { border-color: var(--navy-2); }
+      @media (prefers-color-scheme: dark) { .type-entry:hover { border-color: var(--gold); } }
+      .type-entry .te-main { flex: 1; min-width: 0; }
+      .type-entry .te-kicker { display: block; font-size: 12.5px; font-weight: 800; color: var(--muted); }
+      .type-entry .te-title { display: block; margin-top: 2px; font-size: 19px; font-weight: 800; letter-spacing: -.01em; word-break: keep-all; }
+      .type-entry .te-sub { display: block; margin-top: 3px; font-size: 13.5px; color: var(--muted); word-break: keep-all; }
+      .type-entry .te-go {
+        flex: 0 0 auto; display: inline-flex; align-items: center; gap: 6px;
+        padding: 10px 16px; border-radius: 999px;
+        background: var(--navy); color: #fff; font-size: 14.5px; font-weight: 800;
+      }
+      @media (prefers-color-scheme: dark) { .type-entry .te-go { background: var(--gold); color: #231a00; } }
+
+      .type-overlay {
+        position: fixed; inset: 0; z-index: 61;
+        background: var(--bg); overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        opacity: 0; transform: translateY(14px);
+        transition: opacity .28s ease, transform .28s ease;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      .type-overlay.open { opacity: 1; transform: none; }
+      .type-overlay[hidden] { display: none; }
+      .type-sheet { max-width: 860px; margin: 0 auto; padding: 18px 16px 44px; }
+      .type-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; }
+      .type-head h2 { margin: 0; font-size: clamp(22px, 4.6vw, 30px); font-weight: 800; letter-spacing: -.02em; line-height: 1.2; word-break: keep-all; }
+      .type-head h2 .accent { color: var(--navy-2); }
+      @media (prefers-color-scheme: dark) { .type-head h2 .accent { color: var(--gold); } }
+      .type-head p { margin: 8px 0 0; font-size: 14px; color: var(--muted); text-align: justify; word-break: break-all; }
+      .type-head p a { color: var(--navy-2); font-weight: 700; text-decoration: none; }
+      @media (prefers-color-scheme: dark) { .type-head p a { color: var(--gold); } }
+      .type-head p a:hover { text-decoration: underline; }
+
+      .type-summary {
+        display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 18px;
+      }
+      .type-summary .ts {
+        background: var(--navy); color: #fff; border-radius: 14px; padding: 14px 14px 12px;
+      }
+      .type-summary .ts strong { display: block; font-size: clamp(19px, 3.6vw, 25px); font-weight: 800; line-height: 1.15; font-variant-numeric: tabular-nums; }
+      .type-summary .ts strong .unit { font-size: .58em; font-weight: 600; color: #b9cbe9; margin-left: 2px; }
+      .type-summary .ts > span { display: block; margin-top: 3px; font-size: 12.5px; color: #b9cbe9; word-break: keep-all; }
+
+      /* ---------- 2025~2027 한눈에 그래프 ---------- */
+      .trend {
+        margin-top: 14px; background: var(--surface);
+        border: 1px solid var(--line); border-radius: 18px;
+        box-shadow: var(--shadow); padding: 18px 20px 14px;
+      }
+      .trend-head {
+        display: flex; align-items: center; justify-content: space-between;
+        gap: 12px; flex-wrap: wrap;
+      }
+      .trend-head h3 { margin: 0; font-size: 17px; font-weight: 800; word-break: keep-all; }
+      .trend-head h3 .accent { color: var(--navy-2); }
+      @media (prefers-color-scheme: dark) { .trend-head h3 .accent { color: var(--gold); } }
+      .trend-toggle {
+        display: inline-flex; gap: 4px; padding: 4px;
+        background: var(--surface-2); border: 1.5px solid var(--line); border-radius: 999px;
+      }
+      .trend-toggle button {
+        min-height: 38px; padding: 6px 16px;
+        font: inherit; font-size: 14px; font-weight: 800;
+        color: var(--muted); background: transparent; border: 0; border-radius: 999px; cursor: pointer;
+      }
+      .trend-toggle button[aria-pressed="true"] { background: var(--navy); color: #fff; }
+      @media (prefers-color-scheme: dark) {
+        .trend-toggle button[aria-pressed="true"] { background: var(--gold); color: #231a00; }
+      }
+      .trend-totals {
+        margin: 10px 0 2px; font-size: 12.5px; font-weight: 600; color: var(--muted);
+        font-variant-numeric: tabular-nums; word-break: keep-all;
+      }
+      .trend-totals strong { color: var(--ink); font-weight: 800; }
+      .trend-svg { display: block; width: 100%; height: auto; }
+      .trend-svg .grid { stroke: var(--line); stroke-width: 1; }
+      .trend-svg .axis { stroke: var(--muted); stroke-width: 1.2; opacity: .6; }
+      .trend-svg .ylab {
+        fill: var(--muted); font-size: 12px; font-weight: 700; text-anchor: end;
+        font-variant-numeric: tabular-nums;
+      }
+      .trend-svg .xlab {
+        fill: var(--muted); font-size: 13px; font-weight: 800; text-anchor: middle;
+        font-variant-numeric: tabular-nums;
+      }
+      .trend-svg .tl { cursor: pointer; transition: opacity .2s ease; }
+      /* 유형을 선택하면 선택한 선만 진하게, 나머지는 수정 전처럼 옅게 */
+      .trend-svg .tl.dim { opacity: .18; }
+      .trend-svg .tl.dim:hover, .trend-svg .tl.dim:focus-visible { opacity: .6; }
+      .trend-svg .tl:focus { outline: none; }
+      .trend-bar-wrap {
+        margin-top: 4px; padding-top: 8px;
+        border-top: 1px solid var(--line);
+      }
+      .trend-bar-wrap.in { animation: trend-bar-in .28s ease; }
+      @keyframes trend-bar-in {
+        from { opacity: 0; transform: translateY(6px); }
+        to { opacity: 1; transform: none; }
+      }
+      .trend-svg .tl:focus-visible .end-label { fill: var(--navy-2); text-decoration: underline; }
+      @media (prefers-color-scheme: dark) {
+        .trend-svg .tl:focus-visible .end-label { fill: var(--gold); }
+      }
+      .trend-svg .break-band { fill: var(--surface-2); opacity: .65; }
+      .trend-svg .break-edge { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 3 4; opacity: .55; }
+      .trend-svg .chart-bg { fill: transparent; }
+      .trend-svg .chart-bg:focus { outline: none; }
+      .trend-svg .chart-bg:focus-visible { stroke: var(--navy-2); stroke-width: 2; }
+      .trend-svg.returnable { cursor: pointer; }
+      .trend-svg .bar-title { fill: var(--ink); font-size: 16px; font-weight: 800; }
+      .trend-svg .bar-subtitle { fill: var(--muted); font-size: 12.5px; font-weight: 700; }
+      .trend-svg .bar-year {
+        fill: var(--muted); font-size: 13px; font-weight: 800; text-anchor: middle;
+        font-variant-numeric: tabular-nums;
+      }
+      .trend-svg .end-label { fill: var(--ink); font-size: 12.5px; font-weight: 800; }
+      .trend-svg .end-label .v { fill: var(--muted); font-weight: 700; }
+      .trend-svg .pt-val {
+        fill: var(--ink); font-size: 12.5px; font-weight: 800;
+        font-variant-numeric: tabular-nums;
+        paint-order: stroke; stroke: var(--surface); stroke-width: 3.5px; stroke-linejoin: round;
+      }
+      .trend-readout {
+        margin-top: 6px; min-height: 24px;
+        font-size: 14px; color: var(--muted); word-break: keep-all;
+        font-variant-numeric: tabular-nums;
+      }
+      .trend-readout:empty { display: none; }
+
+      .type-tools {
+        display: flex; align-items: center; justify-content: space-between; gap: 12px;
+        margin: 20px 0 12px; flex-wrap: wrap;
+      }
+      .type-tools h3 { margin: 0; font-size: 17px; font-weight: 800; }
+      .type-toggle {
+        display: inline-flex; gap: 4px; padding: 4px;
+        background: var(--surface); border: 1.5px solid var(--line); border-radius: 999px;
+      }
+      .type-toggle button {
+        min-height: 40px; padding: 7px 16px;
+        font: inherit; font-size: 14.5px; font-weight: 800;
+        color: var(--muted); background: transparent; border: 0; border-radius: 999px; cursor: pointer;
+        font-variant-numeric: tabular-nums;
+      }
+      .type-toggle button[aria-pressed="true"] { background: var(--navy); color: #fff; }
+      @media (prefers-color-scheme: dark) {
+        .type-toggle button[aria-pressed="true"] { background: var(--gold); color: #231a00; }
+      }
+
+      .type-totals {
+        display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px;
+      }
+      .type-totals .tt {
+        background: var(--surface); border: 1px solid var(--line);
+        border-radius: 14px; padding: 12px 14px; text-align: center;
+      }
+      .type-totals .tt > span { display: block; font-size: 12.5px; font-weight: 700; color: var(--muted); word-break: keep-all; }
+      .type-totals .tt strong { display: block; margin-top: 2px; font-size: 22px; font-weight: 800; font-variant-numeric: tabular-nums; }
+      .type-totals .tt strong .unit { font-size: 13px; font-weight: 600; color: var(--muted); margin-left: 1px; }
+
+      .type-list { display: flex; flex-direction: column; gap: 8px; }
+      .type-card {
+        background: var(--surface); border: 1px solid var(--line);
+        border-radius: 16px; padding: 14px 18px 12px;
+      }
+      .type-card .tc-top {
+        display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
+      }
+      .type-card h4 { margin: 0; font-size: 17px; font-weight: 800; word-break: keep-all; }
+      .type-card .tc-total { flex: 0 0 auto; font-variant-numeric: tabular-nums; }
+      .type-card .tc-total strong { font-size: 24px; font-weight: 800; }
+      .type-card .tc-total .unit { font-size: 13px; font-weight: 600; color: var(--muted); margin-left: 1px; }
+      .type-card .tc-total .pct {
+        margin-left: 8px; padding: 3px 9px; border-radius: 999px;
+        background: var(--gold-soft); font-size: 13px; font-weight: 800;
+      }
+      .type-card .tc-bar {
+        height: 10px; margin: 9px 0 11px; border-radius: 999px;
+        background: var(--surface-2); overflow: hidden;
+      }
+      .type-card .tc-bar i { display: block; height: 100%; border-radius: 999px; background: var(--bar); }
+      .type-card.major .tc-bar i { background: var(--gold); }
+      .type-card .tc-rows { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 0; }
+      .type-card .tc-rows div { text-align: center; background: var(--surface-2); border-radius: 10px; padding: 7px 2px 6px; }
+      .type-card .tc-rows dt { font-size: 11.5px; font-weight: 700; color: var(--muted); word-break: keep-all; }
+      .type-card .tc-rows dd { margin: 1px 0 0; font-size: 15.5px; font-weight: 800; font-variant-numeric: tabular-nums; }
+      .type-card .tc-rows dd .p { font-size: 12px; font-weight: 700; color: var(--muted); margin-left: 3px; }
+      .type-card .tc-rows dd.na { color: var(--muted); font-weight: 600; }
+
+      .type-notes {
+        margin-top: 20px; background: var(--surface);
+        border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px;
+      }
+      .type-notes h3 { margin: 0 0 8px; font-size: 15.5px; font-weight: 800; }
+      .type-notes p { margin: 6px 0 0; color: var(--muted); font-size: 13.5px; line-height: 1.65; text-align: justify; word-break: break-all; }
+      .type-notes p strong { color: var(--ink); }
+      .type-notes a { color: var(--navy-2); font-weight: 700; text-decoration: none; }
+      @media (prefers-color-scheme: dark) { .type-notes a { color: var(--gold); } }
+      .type-notes a:hover { text-decoration: underline; }
+      @media (prefers-reduced-motion: reduce) {
+        .type-overlay { transition: none; }
+        .trend-svg .tl { transition: none; }
+        .trend-bar-wrap.in { animation: none; }
+      }
+
+      /* ---------- Mobile ---------- */
+      @media (max-width: 760px) {
+        .wrap { padding: 14px 12px 40px; }
+        .hero { padding: 24px 20px 20px; border-radius: 20px; }
+        .stats { grid-template-columns: repeat(2, 1fr); gap: 16px 12px; }
+        .col-head { display: none; }
+        .row {
+          grid-template-columns: 48px 1fr auto;
+          grid-template-areas:
+            "rank school total"
+            "detail detail detail"
+            "history history history";
+          gap: 10px 12px;
+          padding: 14px 16px;
+        }
+        .rank { grid-area: rank; }
+        .rank .num { min-width: 38px; height: 38px; font-size: 16px; }
+        .school { grid-area: school; min-width: 0; }
+        .school h3 { font-size: 18px; }
+        .total { grid-area: total; text-align: right; }
+        .total strong { font-size: 28px; }
+        .detail { grid-area: detail; }
+        .history {
+          grid-area: history;
+          border-top: 1px solid var(--line);
+          padding-top: 10px;
+        }
+        .history .track { height: 28px; }
+        .history .bar { width: 20px; }
+        .filters select { font-size: 14.5px; padding-left: 10px; }
+        .map-sheet { padding: 14px 12px 36px; }
+        .map-frame { padding: 4px; border-radius: 16px; }
+        .map-info { padding: 14px 16px; gap: 12px; }
+        .map-info .mi-main h3 { font-size: 18px; }
+        .map-info .mi-total strong { font-size: 28px; }
+        .map-legend { gap: 10px; }
+        .map-compass { right: 12px; top: 12px; }
+        .map-rotate-btns { left: 12px; bottom: 12px; }
+        .map-reset { right: 12px; bottom: 12px; }
+        .type-entry { padding: 16px; gap: 12px; }
+        .type-entry .te-title { font-size: 17.5px; }
+        .type-entry .te-go { padding: 9px 13px; }
+        .type-sheet { padding: 14px 12px 36px; }
+        .type-summary { grid-template-columns: repeat(2, 1fr); }
+        .trend { padding: 16px 14px 12px; }
+        .type-card { padding: 13px 14px 11px; }
+        .type-card .tc-total strong { font-size: 21px; }
+      }
+      @media print {
+        .toolbar, .reset-btn, .map-overlay, .map-hint, .type-entry, .type-overlay { display: none !important; }
+        body { background: #fff; }
+        .row, .notes { break-inside: avoid; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <header class="hero">
+        <p class="eyebrow">2027학년도 · 서울대학교 수시 최초합격</p>
+        <h1>고교별 합격실적 <span class="accent">톱100</span></h1>
+        <p class="sub">합격자 3명 이상인 고등학교 112개교(공동순위 포함)의 2027학년도 수시 최초합격 실적과 최근 4개년 추이를 한눈에 볼 수 있습니다.</p>
+        <div class="stats" id="statsCard" role="button" tabindex="0" aria-haspopup="dialog"
+             aria-label="지도에서 학교별 합격자 수 막대 보기">
+          <div class="stat"><strong>112<span class="unit">개교</span></strong><span>3명 이상 합격 고교</span></div>
+          <div class="stat"><strong>691<span class="unit">명</span></strong><span>112개교 합격자 합계</span></div>
+          <div class="stat"><strong>대원외고 29<span class="unit">명</span></strong><span>1위 · 서울 광진구</span></div>
+          <div class="stat"><strong>서울 40 · 경기 25</strong><span>시·도별 최다 (개교)</span></div>
+          <span class="map-hint">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11Z"/><circle cx="12" cy="10" r="2.8"/></svg>
+            지도에서 학교별 막대 보기
+            <span class="chev" aria-hidden="true">›</span>
+          </span>
+        </div>
+      </header>
+
+      <p class="source-line">출처: 베리타스알파 <a href="https://www.veritas-a.com/news/articleView.html?idxno=644022" target="_blank" rel="noopener">“[단독] 2027 서울대 수시최초 톱100”</a></p>
+
+      <button class="type-entry" id="typeEntry" type="button" aria-haspopup="dialog">
+        <span class="te-main">
+          <span class="te-kicker">서울대학교 입학본부 보도자료</span>
+          <span class="te-title">고교 유형별 합격 현황</span>
+          <span class="te-sub">일반고·자사고·영재고 등 9개 유형 · 전형별 인원과 비율 (2025~2027학년도)</span>
+        </span>
+        <span class="te-go">보기 <span aria-hidden="true">›</span></span>
+      </button>
+
+      <div class="toolbar">
+        <div class="searchbox">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+          <input id="q" type="search" inputmode="search" autocomplete="off"
+                 placeholder="학교 이름으로 검색 (초성도 가능)"
+                 aria-label="학교 검색" />
+          <button class="clear-btn" id="clearBtn" type="button" aria-label="검색어 지우기">✕</button>
+        </div>
+        <div class="filters">
+          <label><span class="cap">시·도</span><select id="sidoSel" aria-label="시·도 필터"></select></label>
+          <label><span class="cap">고교 유형</span><select id="typeSel" aria-label="고교 유형 필터"></select></label>
+          <label><span class="cap">정렬</span>
+            <select id="sortSel" aria-label="정렬">
+              <option value="rank">순위순</option>
+              <option value="stage">1단계 합격 많은 순</option>
+              <option value="students">고3 학생수 적은 순</option>
+              <option value="name">학교 이름순</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <div class="meta-row">
+        <p class="count" aria-live="polite"><strong id="countNum">112</strong>개교 표시 중 <span id="countNote"></span></p>
+        <button class="reset-btn" id="resetBtn" type="button">검색·필터 초기화</button>
+      </div>
+
+      <div class="col-head" aria-hidden="true">
+        <span style="text-align:center">순위</span>
+        <span>고교명</span>
+        <span class="c-total">2027 계</span>
+        <span class="c-detail">재학생 · 졸업생 · 1단계 · 고3 학생수</span>
+        <span class="c-history">연도별 수시최초 합격자</span>
+      </div>
+
+      <section class="list" id="list" aria-label="고교별 합격실적 목록"></section>
+
+      <div class="empty" id="empty">
+        <p>찾는 학교가 없습니다</p>
+        <span>학교 이름의 일부나 초성으로 다시 검색해 보세요.<br />이 표에는 합격자 3명 이상인 112개교만 실려 있습니다.</span>
+      </div>
+
+      <section class="med-out" id="medOut" hidden aria-label="톱100 목록 밖 서울대 의대 수시 합격 고교">
+        <h2>목록 밖 <span class="accent">의대 합격교</span> <span id="medOutCount"></span></h2>
+        <p class="med-out-sub">서울대 수시 합격자가 3명 미만이라 위 톱100 목록에는 없지만, 의대 수시 합격자가 있는 학교입니다. 모두 의대 1명입니다.</p>
+        <div class="med-out-grid" id="medOutGrid"></div>
+        <p class="med-out-note" id="medOutNote"></p>
+      </section>
+
+      <section class="med">
+        <h2>서울대 의대 수시 합격 고교</h2>
+        <p>학교 이름 옆 <strong>‘의대 2명’·‘의대 1명’ 배지</strong>는 베리타스알파 조사로 확인된 서울대 의대 수시 최초합격자 수입니다. 의대 수시 선발인원 96명 중 70명(59개교)이 파악됐고, 이 가운데 44개교는 위 목록에, 15개교는 목록 밖에 있습니다. 목록 밖 15개교는 위 목록 아래에 따로 표시했습니다.</p>
+        <p>전국 1,794개 고교를 대상으로 한 공문 조사에서 학교가 직접 확인해 준 실적만 집계한 값으로, 회신이 없거나 비공개인 고교는 빠져 있어 실제 합격자보다 적을 수 있습니다. 경기고 3명은 조사에 응하지 않아 입시업계를 통해 알려진 값이라 위 집계(70명)에 포함하지 않았습니다.</p>
+        <p class="source">출처: 베리타스알파
+          <a href="https://www.veritas-a.com/news/articleView.html?idxno=644182" target="_blank" rel="noopener">“[단독] 2027 서울대 의대 수시 합격 고교.. 하나 상산 능인 등 11개교 ‘2명’”</a>
+        </p>
+      </section>
+
+      <section class="notes">
+        <h2>조사 기준</h2>
+        <ul>
+          <li>팩스/우편 공문을 통한 전국 1794개 고교 전수조사(예체능계 제외, 비공개 고교 제외)</li>
+          <li>최초 조사는 12월 18일 오후 6시 30분까지 회신한 고교 기준이며, 이후 추가 제보로 대광고(5명)·경구고(3명)(12월 21일), 성남고(4명)(12월 22일), 경문고(4명)(12월 23일)가 반영되고 계성고가 5명으로 정정돼 112개교·691명입니다. 원본 표 각주는 12월 23일 오후 2시까지 조사된 고교 기준이며, 대광고·경구고·성남고·경문고·계성고의 1단계 합격 인원은 확인되지 않아 ‘-’로 표시했습니다.</li>
+          <li>정원내 일반/지균, 정원외 기균 합산 기준. 재학생, 졸업생 포함(졸업생 실적 미파악 고교는 재학생 실적만 포함)</li>
+          <li>1단계는 지균 포함 2027 서울대 수시 1단계 합격 인원 (베리타스알파 제보 고교 기준)</li>
+          <li>동일 인원 내 순서는 고3 학생 수(과고는 고2) 적은 순 (2026년 4월 1일 기준)</li>
+          <li>2023~2026은 해당 학년 서울대 수시최초 합격 인원으로, 수시추합 인원은 제외된 수치</li>
+          <li>‘-’는 미확인</li>
+          <li>* 인천포스코고 2024·2025년은 원본 표에서 ‘-’(미확인)였습니다. 0명이 아니라 그 해 조사에서 확인되지 않은 값으로, 베리타스알파 후속 기사에서 확인한 수시 최종(추합 포함) 7명으로 보정했습니다. 다른 연도는 수시 최초합격 기준이라 기준이 다릅니다. (2025대입 수시 7명·정시 4명·총 11명, 2024대입 수시 7명·정시 2명·총 9명 · 출처: 베리타스알파 idxno=641839, idxno=588150)</li>
+        </ul>
+        <p class="source">출처: 베리타스알파
+          <a href="https://www.veritas-a.com/news/articleView.html?idxno=644022" target="_blank" rel="noopener">“[단독] 2027 서울대 수시최초 톱100.. 대원외고 ‘톱’ 하나 한영외/충남삼성 명덕외 톱5”</a>
+        </p>
+      </section>
+    </main>
+
+    <div class="map-overlay" id="mapOverlay" role="dialog" aria-modal="true"
+         aria-labelledby="mapTitle" hidden>
+      <div class="map-sheet">
+        <div class="map-head">
+          <div>
+            <h2 id="mapTitle">지도 <span class="accent">학교별 합격자</span></h2>
+            <p>2027학년도 서울대 수시 최초합격자 수입니다. 인원이 많을수록 막대가 높고, 막대를 누르면 학교 정보가 보입니다. 한 손가락으로 끌면 시점이 3차원으로 돌고 기울어지며, 두 손가락으로 확대·축소하고 이동할 수 있습니다.</p>
+          </div>
+          <button class="map-close" id="mapClose" type="button">← 돌아가기</button>
+        </div>
+
+        <div class="map-tools">
+          <div class="map-toggle" role="group" aria-label="지도 범위">
+            <button type="button" id="modeAll" aria-pressed="true">전체 지도</button>
+            <button type="button" id="modeCapital" aria-pressed="false">수도권 확대</button>
+          </div>
+          <div class="map-legend" aria-label="막대 색상 기준">
+            <span><span class="sw" style="background:#f2b705"></span>10명 이상</span>
+            <span><span class="sw" style="background:#4a7fc9"></span>6~9명</span>
+            <span><span class="sw" style="background:#9db9dd"></span>3~5명</span>
+          </div>
+        </div>
+
+        <div class="map-frame">
+          <svg id="mapSvg" viewBox="0 0 700 1150" role="img"
+               aria-label="지도 위에 시·도 경계선과 112개교의 2027학년도 서울대 수시 최초합격자 수 입체 막대를 표시한 그림. 한 손가락으로 끌면 시점이 3차원으로 돌고 기울어지고, 두 손가락으로 확대 축소하고 이동할 수 있습니다"></svg>
+          <button class="map-compass" id="compassBtn" type="button"
+                  aria-label="시점 방향 초기화 (북쪽을 위로, 기울기 처음대로)" title="북쪽을 위로 · 기울기 초기화">
+            <span class="compass-needle" id="compassNeedle" aria-hidden="true"><b>N</b><i></i><em></em></span>
+          </button>
+          <div class="map-rotate-btns">
+            <button type="button" id="rotLeftBtn" aria-label="시점을 왼쪽으로 돌리기" title="시점 왼쪽으로">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10a8 8 0 1 1-1 6"/><path d="M3 4v6h6"/></svg>
+            </button>
+            <button type="button" id="rotRightBtn" aria-label="시점을 오른쪽으로 돌리기" title="시점 오른쪽으로">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10a8 8 0 1 0 1 6"/><path d="M21 4v6h-6"/></svg>
+            </button>
+          </div>
+          <button class="map-reset" id="mapReset" type="button">원래대로</button>
+        </div>
+
+        <div class="map-info" id="mapInfo" aria-live="polite"></div>
+
+      </div>
+    </div>
+
+    <div class="type-overlay" id="typeOverlay" role="dialog" aria-modal="true"
+         aria-labelledby="typeTitle" hidden>
+      <div class="type-sheet">
+        <div class="type-head">
+          <div>
+            <h2 id="typeTitle">고교 유형별 <span class="accent">합격 현황</span></h2>
+            <p>서울대학교 입학본부 보도자료 「2027학년도 서울대학교 수시모집 선발 결과」(2026년 12월 17일)의 [표 4] 수시모집 합격생의 고교 유형별 현황입니다. 최초 합격생 기준이며, 비율은 해당 전형(또는 전체) 합격생 가운데 그 유형이 차지하는 몫입니다.</p>
+          </div>
+          <button class="map-close" id="typeClose" type="button">← 돌아가기</button>
+        </div>
+
+        <div class="type-summary" aria-label="2027학년도 요약">
+          <div class="ts"><strong>2,237<span class="unit">명</span></strong><span>2027학년도 수시 최초 합격생</span></div>
+          <div class="ts"><strong>779<span class="unit">개교</span></strong><span>합격생 배출 고교</span></div>
+          <div class="ts"><strong>1,159<span class="unit">명 · 51.8%</span></strong><span>일반고+자공고 합산</span></div>
+          <div class="ts"><strong>80<span class="unit">개교</span></strong><span>최근 3년 합격생 없던 일반고(자공고 포함)에서 배출 · 군 지역 5개교 포함</span></div>
+        </div>
+
+        <section class="trend" aria-label="고교 유형별 2025학년도부터 2027학년도까지 그래프">
+          <div class="trend-head">
+            <h3>2025~2027 <span class="accent">한눈에</span></h3>
+            <div class="trend-toggle" role="group" aria-label="그래프 단위 선택">
+              <button type="button" data-mode="count" aria-pressed="true">인원</button>
+              <button type="button" data-mode="pct" aria-pressed="false">비율</button>
+            </div>
+          </div>
+          <p class="trend-totals" id="trendTotals"></p>
+          <div id="trendChart"></div>
+          <p class="trend-readout" id="trendReadout" aria-live="polite"></p>
+        </section>
+
+        <div class="type-tools">
+          <h3 id="typeYearTitle">2027학년도</h3>
+          <div class="type-toggle" role="group" aria-label="학년도 선택">
+            <button type="button" data-year="2027" aria-pressed="true">2027</button>
+            <button type="button" data-year="2026" aria-pressed="false">2026</button>
+            <button type="button" data-year="2025" aria-pressed="false">2025</button>
+          </div>
+        </div>
+
+        <div class="type-totals" id="typeTotals" aria-label="전형별 합격생 수"></div>
+        <section class="type-list" id="typeList" aria-label="고교 유형별 합격생 수와 비율"></section>
+
+        <section class="type-notes">
+          <h3>읽는 법</h3>
+          <p>위 꺾은선 그래프는 9개 유형의 <strong>전체 합격생</strong>을 한 그림에 겹쳐 그린 것으로, 오른쪽 이름표는 2027학년도 값입니다. 일반고와 나머지 유형의 차이가 커서 인원은 500~1,000명, 비율은 20~45% 구간을 생략해 표시했습니다. 선이나 오른쪽 이름표를 누르면 선택한 유형만 진하게 표시되고 나머지는 옅어지며, 꺾은선 그래프 아래에 그 유형의 2025~2027학년도 막대그래프가 나타납니다. 꺾은선 그래프의 빈 바탕을 누르면 막대그래프가 사라지고 전체 유형이 다시 보입니다. 아래 각 카드의 큰 숫자는 선택한 학년도의 그 유형 <strong>전체 합격생 수와 전체 대비 비율</strong>이고, 세 칸은 전형별 인원과 그 전형 안에서의 비율입니다. 카드 막대 길이는 전체 합격생 대비 비율과 같습니다(예: 일반고 49.5%면 막대가 절반쯤 찹니다).</p>
+          <p>2026·2025학년도 표에서 원문이 ‘-’로 표기한 칸은 그대로 ‘-’로 표시했습니다. ‘기타’는 보도자료의 특성화고·검정고시·기타(외국고 등)를 합친 값입니다.</p>
+          <p>출처: 서울대학교 입학본부
+            <a href="https://admission.snu.ac.kr/undergraduate/notice?md=v&amp;bbsidx=181097" target="_blank" rel="noopener">「2027학년도 서울대학교 수시모집 선발 결과 보도자료」 공지</a>
+          </p>
+        </section>
+      </div>
+    </div>
+
+    <script>
+      var DATA = [{"idx":0,"rank":1,"name":"대원외고","total":"29","cur":"27","grad":"2","stage":"45","students":"254","y26":"28","y25":"29","y24":"24","y23":"28","sido":"서울","loc":"광진구","type":"외고"},{"idx":1,"rank":2,"name":"하나고","total":"22","cur":"22","grad":"0","stage":"31","students":"208","y26":"20","y25":"25","y24":"29","y23":"42","sido":"서울","loc":"은평구","type":"자사고(전국)"},{"idx":2,"rank":3,"name":"한영외고","total":"21","cur":"21","grad":"0","stage":"23","students":"224","y26":"17","y25":"10","y24":"21","y23":"19","sido":"서울","loc":"강동구","type":"외고"},{"idx":3,"rank":3,"name":"충남삼성고","total":"21","cur":"21","grad":"0","stage":"30","students":"360","y26":"15","y25":"14","y24":"13","y23":"14","sido":"충남","loc":"아산시","type":"자사고(광역)"},{"idx":4,"rank":5,"name":"명덕외고","total":"19","cur":"18","grad":"1","stage":"26","students":"240","y26":"17","y25":"17","y24":"22","y23":"14","sido":"서울","loc":"강서구","type":"외고"},{"idx":5,"rank":6,"name":"선덕고","total":"16","cur":"15","grad":"1","stage":"25","students":"376","y26":"8","y25":"-","y24":"18","y23":"8","sido":"서울","loc":"도봉구","type":"자사고(광역)"},{"idx":6,"rank":7,"name":"대일외고","total":"15","cur":"15","grad":"-","stage":"24","students":"236","y26":"17","y25":"24","y24":"14","y23":"25","sido":"서울","loc":"성북구","type":"외고"},{"idx":7,"rank":8,"name":"한민고","total":"14","cur":"14","grad":"0","stage":"28","students":"346","y26":"9","y25":"8","y24":"15","y23":"12","sido":"경기","loc":"파주시","type":"일반고(비평준)"},{"idx":8,"rank":9,"name":"안양외고","total":"13","cur":"13","grad":"0","stage":"19","students":"237","y26":"9","y25":"11","y24":"15","y23":"14","sido":"경기","loc":"안양시","type":"외고"},{"idx":9,"rank":10,"name":"대전대성고","total":"12","cur":"12","grad":"0","stage":"21","students":"324","y26":"5","y25":"8","y24":"7","y23":"5","sido":"대전","loc":"중구","type":"자사고(광역)"},{"idx":10,"rank":11,"name":"과천외고","total":"11","cur":"10","grad":"1","stage":"19","students":"222","y26":"8","y25":"11","y24":"9","y23":"11","sido":"경기","loc":"과천시","type":"외고"},{"idx":11,"rank":11,"name":"고양외고","total":"11","cur":"11","grad":"0","stage":"22","students":"232","y26":"16","y25":"15","y24":"15","y23":"10","sido":"경기","loc":"고양시","type":"외고"},{"idx":12,"rank":11,"name":"포항제철고","total":"11","cur":"11","grad":"0","stage":"19","students":"284","y26":"8","y25":"7","y24":"7","y23":"13","sido":"경북","loc":"포항시","type":"자사고(전국)"},{"idx":13,"rank":11,"name":"이화여고","total":"11","cur":"11","grad":"-","stage":"18","students":"398","y26":"9","y25":"-","y24":"7","y23":"5","sido":"서울","loc":"중구","type":"자사고(광역)"},{"idx":14,"rank":15,"name":"단대부고","total":"10","cur":"10","grad":"-","stage":"22","students":"385","y26":"4","y25":"5","y24":"3","y23":"6","sido":"서울","loc":"강남구","type":"일반고(특구)"},{"idx":15,"rank":15,"name":"상문고","total":"10","cur":"10","grad":"0","stage":"18","students":"423","y26":"8","y25":"9","y24":"6","y23":"5","sido":"서울","loc":"서초구","type":"일반고(특구)"},{"idx":16,"rank":17,"name":"민사고","total":"9","cur":"9","grad":"0","stage":"18","students":"145","y26":"16","y25":"17","y24":"22","y23":"22","sido":"강원","loc":"횡성군","type":"자사고(전국)"},{"idx":17,"rank":17,"name":"고양국제고","total":"9","cur":"9","grad":"-","stage":"11","students":"189","y26":"13","y25":"17","y24":"13","y23":"14","sido":"경기","loc":"고양시","type":"국제고"},{"idx":18,"rank":19,"name":"청심국제고","total":"8","cur":"7","grad":"1","stage":"19","students":"123","y26":"7","y25":"6","y24":"9","y23":"7","sido":"경기","loc":"가평군","type":"국제고"},{"idx":19,"rank":19,"name":"동탄국제고","total":"8","cur":"8","grad":"0","stage":"11","students":"190","y26":"16","y25":"5","y24":"10","y23":"8","sido":"경기","loc":"화성시","type":"국제고"},{"idx":20,"rank":19,"name":"성남외고","total":"8","cur":"7","grad":"1","stage":"-","students":"191","y26":"7","y25":"-","y24":"10","y23":"8","sido":"경기","loc":"성남시","type":"외고"},{"idx":21,"rank":19,"name":"청원고","total":"8","cur":"8","grad":"0","stage":"16","students":"201","y26":"7","y25":"7","y24":"10","y23":"3","sido":"충북","loc":"청주시","type":"자공고(비평준)"},{"idx":22,"rank":19,"name":"인천포스코고","total":"8","cur":"7","grad":"1","stage":"16","students":"234","y26":"3","y25":"7*","y24":"7*","y23":"12","sido":"인천","loc":"연수구","type":"자사고(광역)","note":"’24·’25는 수시 최종(추합 포함) 기준 *"},{"idx":23,"rank":19,"name":"영동고","total":"8","cur":"8","grad":"0","stage":"14","students":"282","y26":"7","y25":"0","y24":"2","y23":"8","sido":"서울","loc":"강남구","type":"일반고(특구)"},{"idx":24,"rank":19,"name":"대전고","total":"8","cur":"8","grad":"0","stage":"11","students":"300","y26":"8","y25":"4","y24":"13","y23":"8","sido":"대전","loc":"중구","type":"자공고"},{"idx":25,"rank":19,"name":"신일고","total":"8","cur":"8","grad":"0","stage":"13","students":"307","y26":"6","y25":"5","y24":"3","y23":"3","sido":"서울","loc":"강북구","type":"자사고(광역)"},{"idx":26,"rank":19,"name":"상산고","total":"8","cur":"8","grad":"0","stage":"15","students":"338","y26":"3","y25":"5","y24":"3","y23":"-","sido":"전북","loc":"전주시","type":"자사고(전국)"},{"idx":27,"rank":19,"name":"서울고","total":"8","cur":"8","grad":"0","stage":"-","students":"414","y26":"-","y25":"-","y24":"-","y23":"-","sido":"서울","loc":"서초구","type":"일반고(특구)"},{"idx":28,"rank":19,"name":"동화고","total":"8","cur":"8","grad":"-","stage":"17","students":"458","y26":"-","y25":"8","y24":"6","y23":"6","sido":"경기","loc":"남양주시","type":"일반고(비평준)"},{"idx":29,"rank":30,"name":"경희고","total":"7","cur":"7","grad":"0","stage":"12","students":"225","y26":"7","y25":"4","y24":"3","y23":"5","sido":"서울","loc":"동대문구","type":"자사고(광역)"},{"idx":30,"rank":30,"name":"양서고","total":"7","cur":"7","grad":"-","stage":"15","students":"246","y26":"-","y25":"-","y24":"-","y23":"-","sido":"경기","loc":"양평군","type":"일반고(비평준)"},{"idx":31,"rank":30,"name":"보인고","total":"7","cur":"7","grad":"0","stage":"13","students":"348","y26":"4","y25":"7","y24":"6","y23":"4","sido":"서울","loc":"송파구","type":"자사고(광역)"},{"idx":32,"rank":30,"name":"세화여고","total":"7","cur":"7","grad":"0","stage":"15","students":"358","y26":"6","y25":"6","y24":"3","y23":"5","sido":"서울","loc":"서초구","type":"자사고(광역, 특구)"},{"idx":33,"rank":34,"name":"반포고","total":"6","cur":"6","grad":"0","stage":"-","students":"274","y26":"2","y25":"3","y24":"4","y23":"5","sido":"서울","loc":"서초구","type":"일반고(특구)"},{"idx":34,"rank":34,"name":"진선여고","total":"6","cur":"6","grad":"0","stage":"8","students":"293","y26":"4","y25":"2","y24":"-","y23":"1","sido":"서울","loc":"강남구","type":"일반고(특구)"},{"idx":35,"rank":34,"name":"중대부고","total":"6","cur":"6","grad":"0","stage":"11","students":"327","y26":"3","y25":"5","y24":"3","y23":"-","sido":"서울","loc":"강남구","type":"일반고(특구)"},{"idx":36,"rank":34,"name":"운정고","total":"6","cur":"6","grad":"0","stage":"15","students":"400","y26":"8","y25":"8","y24":"6","y23":"3","sido":"경기","loc":"파주시","type":"자공고(비평준)"},{"idx":37,"rank":34,"name":"한영고","total":"6","cur":"6","grad":"0","stage":"10","students":"412","y26":"3","y25":"0","y24":"5","y23":"5","sido":"서울","loc":"강동구","type":"일반고"},{"idx":38,"rank":39,"name":"대구국제고","total":"5","cur":"5","grad":"0","stage":"-","students":"102","y26":"2","y25":"5","y24":"4","y23":"-","sido":"대구","loc":"북구","type":"국제고"},{"idx":39,"rank":39,"name":"국립공주사대부고","total":"5","cur":"5","grad":"0","stage":"13","students":"150","y26":"4","y25":"2","y24":"7","y23":"13","sido":"충남","loc":"공주시","type":"자율학교(전국)"},{"idx":40,"rank":39,"name":"김포외고","total":"5","cur":"5","grad":"0","stage":"-","students":"179","y26":"5","y25":"4","y24":"-","y23":"4","sido":"경기","loc":"김포시","type":"외고"},{"idx":41,"rank":39,"name":"고려고","total":"5","cur":"5","grad":"-","stage":"8","students":"187","y26":"2","y25":"3","y24":"4","y23":"4","sido":"광주","loc":"북구","type":"일반고"},{"idx":42,"rank":39,"name":"대광고","total":"5","cur":"5","grad":"0","stage":"-","students":"208","y26":"1","y25":"1","y24":"2","y23":"1","sido":"서울","loc":"동대문구","type":"자사고(광역)"},{"idx":43,"rank":39,"name":"계성고","total":"5","cur":"4","grad":"1","stage":"-","students":"217","y26":"1","y25":"-","y24":"2","y23":"2","sido":"대구","loc":"서구","type":"자사고(광역)"},{"idx":44,"rank":39,"name":"광주서석고","total":"5","cur":"5","grad":"0","stage":"5","students":"218","y26":"-","y25":"-","y24":"-","y23":"-","sido":"광주","loc":"서구","type":"일반고"},{"idx":45,"rank":39,"name":"김천고","total":"5","cur":"5","grad":"0","stage":"11","students":"229","y26":"6","y25":"7","y24":"9","y23":"7","sido":"경북","loc":"김천시","type":"자사고(전국)"},{"idx":46,"rank":39,"name":"부산외고","total":"5","cur":"5","grad":"0","stage":"16","students":"239","y26":"-","y25":"14","y24":"10","y23":"6","sido":"부산","loc":"연제구","type":"외고"},{"idx":47,"rank":39,"name":"대전외고","total":"5","cur":"5","grad":"0","stage":"-","students":"252","y26":"7","y25":"13","y24":"8","y23":"8","sido":"대전","loc":"서구","type":"외고"},{"idx":48,"rank":39,"name":"영복여고","total":"5","cur":"5","grad":"0","stage":"-","students":"270","y26":"-","y25":"2","y24":"4","y23":"-","sido":"경기","loc":"수원시","type":"일반고"},{"idx":49,"rank":39,"name":"중앙고","total":"5","cur":"5","grad":"0","stage":"-","students":"291","y26":"1","y25":"2","y24":"5","y23":"4","sido":"서울","loc":"종로구","type":"자사고(광역)"},{"idx":50,"rank":39,"name":"경산여고","total":"5","cur":"5","grad":"0","stage":"-","students":"295","y26":"3","y25":"3","y24":"5","y23":"-","sido":"경북","loc":"경산시","type":"일반고(비평준)"},{"idx":51,"rank":39,"name":"대전대신고","total":"5","cur":"-","grad":"-","stage":"14","students":"333","y26":"8","y25":"7","y24":"6","y23":"3","sido":"대전","loc":"서구","type":"자사고(광역)"},{"idx":52,"rank":39,"name":"중동고","total":"5","cur":"5","grad":"0","stage":"7","students":"364","y26":"10","y25":"3","y24":"6","y23":"2","sido":"서울","loc":"강남구","type":"자사고(광역, 특구)"},{"idx":53,"rank":39,"name":"남녕고","total":"5","cur":"5","grad":"0","stage":"-","students":"397","y26":"3","y25":"4","y24":"4","y23":"4","sido":"제주","loc":"제주시","type":"일반고"},{"idx":54,"rank":39,"name":"배재고","total":"5","cur":"5","grad":"0","stage":"19","students":"430","y26":"8","y25":"11","y24":"9","y23":"6","sido":"서울","loc":"강동구","type":"자사고(광역)"},{"idx":55,"rank":56,"name":"남해해성고","total":"4","cur":"4","grad":"0","stage":"9","students":"85","y26":"-","y25":"3","y24":"7","y23":"8","sido":"경남","loc":"남해군","type":"자율학교(전국)"},{"idx":56,"rank":56,"name":"인천국제고","total":"4","cur":"4","grad":"0","stage":"10","students":"125","y26":"8","y25":"6","y24":"11","y23":"7","sido":"인천","loc":"중구","type":"국제고"},{"idx":57,"rank":56,"name":"한일고","total":"4","cur":"4","grad":"0","stage":"8","students":"127","y26":"-","y25":"5","y24":"3","y23":"7","sido":"충남","loc":"공주시","type":"자율학교(전국)"},{"idx":58,"rank":56,"name":"이화외고","total":"4","cur":"4","grad":"0","stage":"-","students":"129","y26":"-","y25":"4","y24":"3","y23":"-","sido":"서울","loc":"중구","type":"외고"},{"idx":59,"rank":56,"name":"포항동성고","total":"4","cur":"4","grad":"0","stage":"9","students":"154","y26":"2","y25":"3","y24":"4","y23":"-","sido":"경북","loc":"포항시","type":"일반고(비평준)"},{"idx":60,"rank":56,"name":"능주고","total":"4","cur":"4","grad":"0","stage":"4","students":"156","y26":"2","y25":"2","y24":"3","y23":"3","sido":"전남","loc":"화순군","type":"일반고(비평준)"},{"idx":61,"rank":56,"name":"거창대성고","total":"4","cur":"4","grad":"0","stage":"10","students":"159","y26":"5","y25":"1","y24":"5","y23":"6","sido":"경남","loc":"거창군","type":"자율학교(전국)"},{"idx":62,"rank":56,"name":"경남외고","total":"4","cur":"4","grad":"0","stage":"-","students":"186","y26":"3","y25":"4","y24":"-","y23":"2","sido":"경남","loc":"양산시","type":"외고"},{"idx":63,"rank":56,"name":"선일여고","total":"4","cur":"4","grad":"0","stage":"-","students":"193","y26":"2","y25":"3","y24":"-","y23":"-","sido":"서울","loc":"은평구","type":"일반고"},{"idx":64,"rank":56,"name":"경문고","total":"4","cur":"4","grad":"0","stage":"-","students":"213","y26":"2","y25":"2","y24":"-","y23":"-","sido":"서울","loc":"동작구","type":"일반고"},{"idx":65,"rank":56,"name":"대성고","total":"4","cur":"4","grad":"0","stage":"11","students":"222","y26":"3","y25":"1","y24":"2","y23":"2","sido":"서울","loc":"은평구","type":"일반고"},{"idx":66,"rank":56,"name":"은광여고","total":"4","cur":"4","grad":"0","stage":"5","students":"229","y26":"3","y25":"3","y24":"2","y23":"-","sido":"서울","loc":"강남구","type":"일반고(특구)"},{"idx":67,"rank":56,"name":"충남고","total":"4","cur":"4","grad":"0","stage":"-","students":"294","y26":"4","y25":"2","y24":"3","y23":"3","sido":"대전","loc":"서구","type":"자공고"},{"idx":68,"rank":56,"name":"유신고","total":"4","cur":"4","grad":"0","stage":"10","students":"295","y26":"4","y25":"3","y24":"-","y23":"-","sido":"경기","loc":"수원시","type":"일반고"},{"idx":69,"rank":56,"name":"숭덕여고","total":"4","cur":"4","grad":"0","stage":"5","students":"298","y26":"1","y25":"3","y24":"4","y23":"-","sido":"인천","loc":"남동구","type":"일반고"},{"idx":70,"rank":56,"name":"한대부고","total":"4","cur":"4","grad":"0","stage":"-","students":"304","y26":"-","y25":"0","y24":"4","y23":"6","sido":"서울","loc":"성동구","type":"자사고(광역)"},{"idx":71,"rank":56,"name":"분당대진고","total":"4","cur":"4","grad":"0","stage":"10","students":"308","y26":"2","y25":"6","y24":"4","y23":"-","sido":"경기","loc":"성남시","type":"일반고(특구)"},{"idx":72,"rank":56,"name":"성남고","total":"4","cur":"3","grad":"1","stage":"-","students":"309","y26":"-","y25":"-","y24":"-","y23":"2","sido":"서울","loc":"동작구","type":"일반고"},{"idx":73,"rank":56,"name":"중산고","total":"4","cur":"4","grad":"0","stage":"10","students":"309","y26":"3","y25":"6","y24":"3","y23":"2","sido":"서울","loc":"강남구","type":"일반고(특구)"},{"idx":74,"rank":56,"name":"화성고","total":"4","cur":"4","grad":"0","stage":"14","students":"309","y26":"5","y25":"5","y24":"3","y23":"-","sido":"경기","loc":"화성시","type":"일반고(비평준)"},{"idx":75,"rank":56,"name":"양정고","total":"4","cur":"4","grad":"0","stage":"8","students":"340","y26":"1","y25":"1","y24":"4","y23":"3","sido":"서울","loc":"양천구","type":"자사고(광역, 특구)"},{"idx":76,"rank":56,"name":"세화고","total":"4","cur":"4","grad":"0","stage":"14","students":"350","y26":"5","y25":"2","y24":"7","y23":"6","sido":"서울","loc":"서초구","type":"자사고(광역, 특구)"},{"idx":77,"rank":56,"name":"용인홍천고","total":"4","cur":"4","grad":"0","stage":"10","students":"380","y26":"4","y25":"2","y24":"-","y23":"-","sido":"경기","loc":"용인시","type":"일반고"},{"idx":78,"rank":56,"name":"제주제일고","total":"4","cur":"4","grad":"0","stage":"10","students":"393","y26":"6","y25":"7","y24":"-","y23":"1","sido":"제주","loc":"제주시","type":"일반고"},{"idx":79,"rank":56,"name":"숙명여고","total":"4","cur":"4","grad":"0","stage":"11","students":"419","y26":"4","y25":"3","y24":"7","y23":"6","sido":"서울","loc":"강남구","type":"일반고(특구)"},{"idx":80,"rank":81,"name":"충북과고","total":"3","cur":"3","grad":"0","stage":"-","students":"55","y26":"2","y25":"4","y24":"2","y23":"4","sido":"충북","loc":"청주시","type":"과고"},{"idx":81,"rank":81,"name":"경산과고","total":"3","cur":"3","grad":"0","stage":"-","students":"61","y26":"3","y25":"2","y24":"-","y23":"2","sido":"경북","loc":"경산시","type":"과고"},{"idx":82,"rank":81,"name":"창녕옥야고","total":"3","cur":"3","grad":"0","stage":"-","students":"89","y26":"3","y25":"1","y24":"2","y23":"-","sido":"경남","loc":"창녕군","type":"일반고(비평준)"},{"idx":83,"rank":81,"name":"풍산고","total":"3","cur":"3","grad":"0","stage":"6","students":"90","y26":"4","y25":"3","y24":"1","y23":"-","sido":"경북","loc":"안동시","type":"자율학교(전국)"},{"idx":84,"rank":81,"name":"성주여고","total":"3","cur":"3","grad":"0","stage":"-","students":"96","y26":"-","y25":"2","y24":"-","y23":"-","sido":"경북","loc":"성주군","type":"일반고(비평준)"},{"idx":85,"rank":81,"name":"해룡고","total":"3","cur":"3","grad":"0","stage":"3","students":"145","y26":"3","y25":"4","y24":"2","y23":"-","sido":"전남","loc":"영광군","type":"일반고(비평준)"},{"idx":86,"rank":81,"name":"충주고","total":"3","cur":"3","grad":"0","stage":"-","students":"193","y26":"1","y25":"0","y24":"1","y23":"3","sido":"충북","loc":"충주시","type":"자공고(비평준)"},{"idx":87,"rank":81,"name":"서대전고","total":"3","cur":"3","grad":"0","stage":"-","students":"194","y26":"3","y25":"1","y24":"3","y23":"-","sido":"대전","loc":"서구","type":"일반고"},{"idx":88,"rank":81,"name":"경신고","total":"3","cur":"3","grad":"-","stage":"7","students":"201","y26":"3","y25":"-","y24":"2","y23":"2","sido":"대구","loc":"수성구","type":"일반고(특구)"},{"idx":89,"rank":81,"name":"정화여고","total":"3","cur":"3","grad":"0","stage":"5","students":"227","y26":"2","y25":"1","y24":"-","y23":"-","sido":"대구","loc":"수성구","type":"일반고"},{"idx":90,"rank":81,"name":"현일고","total":"3","cur":"3","grad":"0","stage":"-","students":"227","y26":"-","y25":"-","y24":"-","y23":"-","sido":"경북","loc":"구미시","type":"일반고(비평준)"},{"idx":91,"rank":81,"name":"경구고","total":"3","cur":"3","grad":"0","stage":"-","students":"230","y26":"-","y25":"-","y24":"-","y23":"-","sido":"경북","loc":"구미시","type":"일반고(비평준)"},{"idx":92,"rank":81,"name":"오상고","total":"3","cur":"3","grad":"0","stage":"9","students":"235","y26":"5","y25":"7","y24":"2","y23":"4","sido":"경북","loc":"구미시","type":"일반고(비평준)"},{"idx":93,"rank":81,"name":"송림고","total":"3","cur":"3","grad":"0","stage":"-","students":"239","y26":"1","y25":"1","y24":"2","y23":"-","sido":"경기","loc":"성남시","type":"일반고"},{"idx":94,"rank":81,"name":"대진고","total":"3","cur":"3","grad":"0","stage":"8","students":"253","y26":"-","y25":"2","y24":"3","y23":"-","sido":"서울","loc":"노원구","type":"일반고(과중)"},{"idx":95,"rank":81,"name":"야탑고","total":"3","cur":"3","grad":"0","stage":"-","students":"256","y26":"3","y25":"3","y24":"2","y23":"1","sido":"경기","loc":"성남시","type":"일반고(특구)"},{"idx":96,"rank":81,"name":"예일여고","total":"3","cur":"3","grad":"0","stage":"6","students":"267","y26":"3","y25":"5","y24":"2","y23":"5","sido":"서울","loc":"은평구","type":"일반고(과중)"},{"idx":97,"rank":81,"name":"능인고","total":"3","cur":"3","grad":"0","stage":"-","students":"269","y26":"2","y25":"0","y24":"-","y23":"3","sido":"대구","loc":"수성구","type":"일반고(특구)"},{"idx":98,"rank":81,"name":"대구남산고","total":"3","cur":"3","grad":"0","stage":"-","students":"271","y26":"-","y25":"1","y24":"-","y23":"1","sido":"대구","loc":"수성구","type":"일반고"},{"idx":99,"rank":81,"name":"동덕여고","total":"3","cur":"3","grad":"0","stage":"4","students":"286","y26":"3","y25":"0","y24":"0","y23":"-","sido":"서울","loc":"서초구","type":"일반고"},{"idx":100,"rank":81,"name":"북일고","total":"3","cur":"3","grad":"0","stage":"16","students":"307","y26":"9","y25":"10","y24":"10","y23":"13","sido":"충남","loc":"천안시","type":"자사고(전국)"},{"idx":101,"rank":81,"name":"김포고","total":"3","cur":"2","grad":"1","stage":"11","students":"321","y26":"4","y25":"-","y24":"-","y23":"-","sido":"경기","loc":"김포시","type":"자공고(비평준)"},{"idx":102,"rank":81,"name":"세마고","total":"3","cur":"3","grad":"0","stage":"-","students":"328","y26":"-","y25":"0","y24":"-","y23":"1","sido":"경기","loc":"오산시","type":"일반고(비평준)"},{"idx":103,"rank":81,"name":"병점고","total":"3","cur":"3","grad":"0","stage":"-","students":"334","y26":"-","y25":"-","y24":"-","y23":"-","sido":"경기","loc":"화성시","type":"일반고(비평준)"},{"idx":104,"rank":81,"name":"수리고","total":"3","cur":"3","grad":"0","stage":"-","students":"350","y26":"-","y25":"-","y24":"-","y23":"-","sido":"경기","loc":"군포시","type":"일반고"},{"idx":105,"rank":81,"name":"창현고","total":"3","cur":"3","grad":"0","stage":"5","students":"353","y26":"3","y25":"3","y24":"2","y23":"-","sido":"경기","loc":"수원시","type":"일반고"},{"idx":106,"rank":81,"name":"천안고","total":"3","cur":"3","grad":"0","stage":"5","students":"355","y26":"1","y25":"0","y24":"5","y23":"3","sido":"충남","loc":"천안시","type":"일반고"},{"idx":107,"rank":81,"name":"오현고","total":"3","cur":"3","grad":"0","stage":"7","students":"364","y26":"6","y25":"4","y24":"3","y23":"3","sido":"제주","loc":"제주시","type":"일반고"},{"idx":108,"rank":81,"name":"신봉고","total":"3","cur":"3","grad":"0","stage":"-","students":"376","y26":"1","y25":"2","y24":"4","y23":"-","sido":"경기","loc":"용인시","type":"일반고"},{"idx":109,"rank":81,"name":"광문고","total":"3","cur":"-","grad":"-","stage":"8","students":"401","y26":"-","y25":"1","y24":"-","y23":"-","sido":"서울","loc":"강동구","type":"일반고"},{"idx":110,"rank":81,"name":"휘문고","total":"3","cur":"3","grad":"0","stage":"13","students":"416","y26":"5","y25":"1","y24":"3","y23":"5","sido":"서울","loc":"강남구","type":"자사고(광역, 특구)"},{"idx":111,"rank":81,"name":"진명여고","total":"3","cur":"2","grad":"1","stage":"-","students":"449","y26":"3","y25":"0","y24":"2","y23":"1","sido":"서울","loc":"양천구","type":"일반고(특구)"}];
+      var MAXV = 42; /* 막대 기준: 전 연도 최댓값(하나고 2023년 42명) */
+
+      /* 서울대 의대 수시 합격자 수 (베리타스알파 2026-12-21 조사, 학교 확인 실적만)
+         키는 '학교명|시·도' — 청원고는 충북(2명, 목록 안)과 서울(1명, 목록 밖)이 다른 학교다. */
+      var MED = {
+        '하나고|서울': 2, '단대부고|서울': 2, '상문고|서울': 2, '청원고|충북': 2,
+        '상산고|전북': 2, '보인고|서울': 2, '반포고|서울': 2, '진선여고|서울': 2,
+        '세화고|서울': 2, '정화여고|대구': 2, '능인고|대구': 2,
+        '충남삼성고|충남': 1, '대전대성고|대전': 1, '포항제철고|경북': 1, '이화여고|서울': 1,
+        '민사고|강원': 1, '인천포스코고|인천': 1, '영동고|서울': 1, '대전고|대전': 1,
+        '서울고|서울': 1, '양서고|경기': 1, '세화여고|서울': 1, '국립공주사대부고|충남': 1,
+        '대광고|서울': 1, '광주서석고|광주': 1, '영복여고|경기': 1, '대전대신고|대전': 1,
+        '중동고|서울': 1, '남녕고|제주': 1, '능주고|전남': 1, '은광여고|서울': 1,
+        '충남고|대전': 1, '성남고|서울': 1, '중산고|서울': 1, '양정고|서울': 1, '용인홍천고|경기': 1,
+        '제주제일고|제주': 1, '해룡고|전남': 1, '서대전고|대전': 1, '경구고|경북': 1,
+        '김포고|경기': 1, '세마고|경기': 1, '병점고|경기': 1, '휘문고|서울': 1
+      };
+      /* 톱100 목록 밖 의대 합격교 15개교 (모두 의대 1명).
+         only: 서울대 수시 전체 합격자 1명이 의학과 합격자인 학교 */
+      var MED_OUT = [
+        { name: '보평고', sido: '경기' }, { name: '문성고', sido: '광주' },
+        { name: '분당중앙고', sido: '경기' }, { name: '광덕고', sido: '광주' },
+        { name: '낙생고', sido: '경기' }, { name: '전주고', sido: '전북' },
+        { name: '청원고', sido: '서울' }, { name: '운유고', sido: '경기' },
+        { name: '신성여고', sido: '제주' }, { name: '오성고', sido: '대구' },
+        { name: '해운대고', sido: '부산', only: true }, { name: '광주대동고', sido: '광주', only: true },
+        { name: '서울문영여고', sido: '서울', only: true }, { name: '잠신고', sido: '서울', only: true },
+        { name: '대구여고', sido: '대구', only: true }
+      ];
+      function medOf(d) { return MED[d.name + '|' + d.sido] || 0; }
+      function medBadgeHTML(n) {
+        if (!n) return '';
+        return '<span class="med-badge' + (n >= 2 ? ' two' : '') + '" title="서울대 의대 수시 합격 ' + n + '명">' +
+          '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></svg>' +
+          '의대 ' + n + '명</span>';
+      }
+
+      var listEl = document.getElementById('list');
+      var emptyEl = document.getElementById('empty');
+      var qEl = document.getElementById('q');
+      var clearBtn = document.getElementById('clearBtn');
+      var sidoSel = document.getElementById('sidoSel');
+      var typeSel = document.getElementById('typeSel');
+      var sortSel = document.getElementById('sortSel');
+      var countNum = document.getElementById('countNum');
+      var countNote = document.getElementById('countNote');
+      var resetBtn = document.getElementById('resetBtn');
+      var medOutEl = document.getElementById('medOut');
+      var medOutGrid = document.getElementById('medOutGrid');
+      var medOutCount = document.getElementById('medOutCount');
+      var medOutNote = document.getElementById('medOutNote');
+
+      /* 필터 옵션 채우기 */
+      (function buildFilters() {
+        var counts = {};
+        DATA.forEach(function (d) { counts[d.sido] = (counts[d.sido] || 0) + 1; });
+        var sidos = Object.keys(counts).sort(function (a, b) { return counts[b] - counts[a]; });
+        sidoSel.innerHTML = '<option value="">전체</option>' + sidos.map(function (s) {
+          return '<option value="' + s + '">' + s + ' (' + counts[s] + ')</option>';
+        }).join('');
+        var types = ['외고', '국제고', '자사고', '일반고', '자공고', '자율학교', '과고'];
+        typeSel.innerHTML = '<option value="">전체</option>' + types.map(function (t) {
+          var n = DATA.filter(function (d) { return d.type.indexOf(t) !== -1; }).length;
+          return '<option value="' + t + '">' + t + ' (' + n + ')</option>';
+        }).join('');
+      })();
+
+      /* 초성 검색 */
+      var CHO = 'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ';
+      function choseong(str) {
+        var out = '';
+        for (var i = 0; i < str.length; i++) {
+          var code = str.charCodeAt(i) - 0xAC00;
+          if (code >= 0 && code < 11172) out += CHO.charAt(Math.floor(code / 588));
+          else out += str.charAt(i);
+        }
+        return out;
+      }
+      function isChoseongQuery(q) {
+        for (var i = 0; i < q.length; i++) if (CHO.indexOf(q.charAt(i)) === -1) return false;
+        return q.length > 0;
+      }
+      function matches(d, q) {
+        if (!q) return true;
+        var fields = [d.name, d.sido, d.loc, d.type, d.sido + d.loc];
+        if (medOf(d)) fields.push('의대', '의학과');
+        if (isChoseongQuery(q)) {
+          return fields.some(function (f) { return choseong(f.replace(/\s/g, '')).indexOf(q) !== -1; });
+        }
+        return fields.some(function (f) { return f.replace(/\s/g, '').indexOf(q) !== -1; });
+      }
+
+      function esc(s) {
+        return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      }
+      function highlight(name, q) {
+        if (!q || isChoseongQuery(q)) return esc(name);
+        var idx = name.indexOf(q);
+        if (idx === -1) return esc(name);
+        return esc(name.slice(0, idx)) + '<mark>' + esc(name.slice(idx, idx + q.length)) + '</mark>' + esc(name.slice(idx + q.length));
+      }
+      function cell(v) {
+        return v === '-' ? '<dd class="na" title="미확인">–</dd>' : '<dd>' + v + '</dd>';
+      }
+      function historyHTML(d) {
+        var years = [
+          { lab: '’23', v: d.y23 }, { lab: '’24', v: d.y24 },
+          { lab: '’25', v: d.y25 }, { lab: '’26', v: d.y26 },
+          { lab: '’27', v: d.total, now: true }
+        ];
+        return years.map(function (y) {
+          var na = y.v === '-';
+          var h = na ? 0 : Math.max(3, Math.round(parseInt(y.v, 10) / MAXV * 100));
+          return '<div class="yr' + (y.now ? ' now' : '') + '">' +
+            '<div class="val' + (na ? ' na' : '') + '"' + (na ? ' title="미확인"' : '') + '>' + (na ? '–' : y.v) + '</div>' +
+            '<div class="track">' + (na ? '' : '<div class="bar" style="height:' + h + '%"></div>') + '</div>' +
+            '<div class="lab">' + y.lab + '</div></div>';
+        }).join('');
+      }
+      function rowHTML(d, q) {
+        return '<article class="row">' +
+          '<div class="rank' + (d.rank <= 3 ? ' top' : '') + '"><span class="num">' + d.rank + '</span><span class="wi">위</span></div>' +
+          '<div class="school"><h3>' + highlight(d.name, q) + medBadgeHTML(medOf(d)) + '</h3>' +
+            '<p>' + esc(d.sido) + ' ' + esc(d.loc) + ' · ' + esc(d.type) + '</p>' +
+            (d.note ? '<p class="correction">' + esc(d.note) + '</p>' : '') + '</div>' +
+          '<div class="total"><strong>' + d.total + '</strong><span class="unit">명</span><small>2027 계</small></div>' +
+          '<dl class="detail">' +
+            '<div><dt>재학생</dt>' + cell(d.cur) + '</div>' +
+            '<div><dt>졸업생</dt>' + cell(d.grad) + '</div>' +
+            '<div><dt>1단계</dt>' + cell(d.stage) + '</div>' +
+            '<div><dt>고3 학생수</dt>' + cell(d.students) + '</div>' +
+          '</dl>' +
+          '<div class="history" aria-label="연도별 합격자 2023년 ' + d.y23 + ', 2024년 ' + d.y24 + ', 2025년 ' + d.y25 + ', 2026년 ' + d.y26 + ', 2027년 ' + d.total + '">' +
+            historyHTML(d) +
+          '</div>' +
+        '</article>';
+      }
+
+      function numOr(v, fallback) { return v === '-' ? fallback : parseInt(v, 10); }
+
+      function matchesOut(d, q) {
+        if (!q) return true;
+        var fields = [d.name, d.sido, '의대', '의학과'];
+        if (isChoseongQuery(q)) {
+          return fields.some(function (f) { return choseong(f).indexOf(q) !== -1; });
+        }
+        return fields.some(function (f) { return f.indexOf(q) !== -1; });
+      }
+
+      function render() {
+        var q = qEl.value.replace(/\s/g, '');
+        var sido = sidoSel.value, type = typeSel.value, sort = sortSel.value;
+        var rows = DATA.filter(function (d) {
+          return matches(d, q) &&
+            (!sido || d.sido === sido) &&
+            (!type || d.type.indexOf(type) !== -1);
+        });
+        if (sort === 'stage') rows.sort(function (a, b) { return numOr(b.stage, -1) - numOr(a.stage, -1) || a.idx - b.idx; });
+        else if (sort === 'students') rows.sort(function (a, b) { return numOr(a.students, 1e9) - numOr(b.students, 1e9) || a.idx - b.idx; });
+        else if (sort === 'name') rows.sort(function (a, b) { return a.name.localeCompare(b.name, 'ko'); });
+        else rows.sort(function (a, b) { return a.idx - b.idx; });
+
+        /* 목록 밖 의대 합격교: 고교 유형을 알 수 없어 유형 필터가 켜지면 숨긴다 */
+        var outRows = !type ? MED_OUT.filter(function (d) {
+          return matchesOut(d, q) && (!sido || d.sido === sido);
+        }) : [];
+        medOutEl.hidden = outRows.length === 0;
+        medOutCount.textContent = outRows.length ? outRows.length + '개교' : '';
+        medOutGrid.innerHTML = outRows.map(function (d) {
+          return '<div class="med-out-chip"><span><span class="mo-name">' + highlight(d.name, q) +
+            (d.only ? '*' : '') + '</span><span class="mo-sido">' + esc(d.sido) + '</span></span>' +
+            medBadgeHTML(1) + '</div>';
+        }).join('');
+        medOutNote.textContent = outRows.some(function (d) { return d.only; })
+          ? '* 서울대 수시 전체 합격자 1명이 의학과 합격자인 학교입니다.' : '';
+
+        listEl.innerHTML = rows.map(function (d) { return rowHTML(d, q); }).join('');
+        emptyEl.classList.toggle('show', rows.length === 0 && outRows.length === 0);
+        countNum.textContent = rows.length;
+        var filtered = q || sido || type;
+        countNote.textContent = filtered
+          ? '(전체 112개교 중)' + (outRows.length ? ' · 목록 밖 의대 합격교 ' + outRows.length + '개교는 아래에' : '')
+          : '';
+        resetBtn.classList.toggle('show', !!(filtered || sort !== 'rank'));
+        clearBtn.classList.toggle('show', !!qEl.value);
+      }
+
+      qEl.addEventListener('input', render);
+      sidoSel.addEventListener('change', render);
+      typeSel.addEventListener('change', render);
+      sortSel.addEventListener('change', render);
+      clearBtn.addEventListener('click', function () { qEl.value = ''; render(); qEl.focus(); });
+      resetBtn.addEventListener('click', function () {
+        qEl.value = ''; sidoSel.value = ''; typeSel.value = ''; sortSel.value = 'rank';
+        render();
+      });
+
+      /* ---------- 지도 (입체 막대) ---------- */
+      /* 소재 시·군·구 중심의 대략 좌표 [경도, 위도] */
+      var LOC = {
+        '서울|강남구': [127.047, 37.517], '서울|강동구': [127.124, 37.530],
+        '서울|강북구': [127.025, 37.640], '서울|강서구': [126.849, 37.551],
+        '서울|광진구': [127.082, 37.538], '서울|노원구': [127.056, 37.654],
+        '서울|도봉구': [127.047, 37.668], '서울|동대문구': [127.040, 37.574],
+        '서울|동작구': [126.939, 37.512],
+        '서울|서초구': [127.032, 37.483], '서울|성동구': [127.037, 37.563],
+        '서울|성북구': [127.016, 37.589], '서울|송파구': [127.106, 37.514],
+        '서울|양천구': [126.866, 37.517], '서울|은평구': [126.929, 37.603],
+        '서울|종로구': [126.979, 37.573], '서울|중구': [126.997, 37.564],
+        '경기|가평군': [127.510, 37.831], '경기|고양시': [126.832, 37.658],
+        '경기|과천시': [126.988, 37.429], '경기|군포시': [126.935, 37.361],
+        '경기|김포시': [126.716, 37.615], '경기|남양주시': [127.216, 37.636],
+        '경기|성남시': [127.138, 37.420], '경기|수원시': [127.029, 37.263],
+        '경기|안양시': [126.957, 37.394], '경기|양평군': [127.487, 37.491],
+        '경기|오산시': [127.077, 37.150], '경기|용인시': [127.178, 37.241],
+        '경기|파주시': [126.780, 37.760], '경기|화성시': [126.831, 37.199],
+        '인천|남동구': [126.731, 37.447], '인천|연수구': [126.678, 37.410],
+        '인천|중구': [126.621, 37.474],
+        '강원|횡성군': [127.985, 37.491],
+        '충북|청주시': [127.489, 36.642], '충북|충주시': [127.926, 36.991],
+        '충남|공주시': [127.119, 36.446], '충남|아산시': [127.002, 36.790],
+        '충남|천안시': [127.146, 36.815],
+        '대전|서구': [127.339, 36.355], '대전|중구': [127.421, 36.325],
+        '전북|전주시': [127.148, 35.824],
+        '광주|북구': [126.912, 35.174], '광주|서구': [126.852, 35.152],
+        '전남|영광군': [126.512, 35.277], '전남|화순군': [126.986, 35.064],
+        '경북|경산시': [128.742, 35.825], '경북|구미시': [128.344, 36.119],
+        '경북|김천시': [128.114, 36.140], '경북|성주군': [128.283, 35.919],
+        '경북|안동시': [128.729, 36.568], '경북|포항시': [129.343, 36.019],
+        '대구|북구': [128.583, 35.886], '대구|서구': [128.532, 35.871],
+        '대구|수성구': [128.630, 35.858],
+        '부산|연제구': [129.082, 35.176],
+        '경남|거창군': [127.909, 35.687], '경남|남해군': [127.892, 34.837],
+        '경남|양산시': [129.037, 35.335], '경남|창녕군': [128.492, 35.544],
+        '제주|제주시': [126.531, 33.499]
+      };
+      /* 시·도 경계 — 통계청(KOSTAT) 2018 행정구역경계(southkorea-maps 배포본)를
+         바탕으로, 2023년 대구에 편입된 군위군을 대구 경계에 합치고 경북에서 뺐다.
+         이웃 시·도가 공유하는 경계선은 한 번만 단순화해(RDP, 허용오차 0.0018도)
+         양쪽이 같은 선을 쓰므로 경계 사이에 빈 면이 생기지 않는다. 해안선도 같은
+         폴리곤의 바깥선이라 육지 윤곽과 시·도 경계가 어긋나지 않는다.
+         면적 0.0018도² 미만의 작은 섬과 지도 틀 밖 먼 섬(백령도·울릉도 등)은 뺐다.
+         각 문자열은 링 하나: 첫 점은 경도,위도(소수 3자리), 이후 점은 앞 점과의
+         차이(0.001도 단위 정수)를 ';'로 이었다. */
+      var SIDO_GEO = [
+        ['경기', '126.754,37.418;-1,5;16,5;2,20;8,3;1,4;-2,17;-10,0;-14,12;-12,3;0,22;4,6;14,3;1,21;5,15;6,-6;19,-4;3,-8;5,2;3,5;5,1;5,-3;10,0;0,-6;6,-6;-4,-15;3,-5;-5,-1;-2,-9;-7,-3;10,-8;-8,-13;3,-2;1,3;13,2;13,-4;2,8;6,0;17,12;0,-4;4,1;-1,-3;4,1;-5,-4;13,-19;-2,-2;6,-3;-4,-1;1,-4;4,-4;4,1;9,-19;6,0;19,16;12,-14;23,4;1,6;11,8;22,8;0,5;7,1;5,-11;6,-2;11,3;4,7;5,-1;3,-18;-2,-7;5,-1;6,-7;19,-2;8,8;-2,5;9,-1;7,4;6,11;5,1;7,5;11,-3;8,11;8,-2;0,7;11,-1;3,3;2,7;8,5;4,11;-3,3;-17,2;5,17;17,23;21,0;-2,16;-6,14;1,6;-10,-2;-18,-11;-20,-2;-14,-9;-2,2;-8,-3;-3,3;2,12;-3,5;16,18;-3,6;4,5;-1,12;-13,5;8,11;-1,9;-4,3;-13,0;-2,5;-1,9;5,11;-4,9;4,10;-11,1;-4,6;-18,-1;-11,-9;-3,8;-4,-2;-4,3;-9,-3;-4,9;-13,0;-5,-4;-1,-13;-17,-4;2,-13;-14,-11;6,-15;-2,-5;-9,-4;-17,-3;5,4;-6,20;-9,6;-24,-13;-10,-1;-9,4;7,-5;-1,-8;-5,-3;3,-4;-2,-7;-7,-11;0,-21;-12,-1;-3,5;-7,-8;-2,-8;-13,-1;-9,-5;-51,33;-6,-7;4,-10;-8,-3;1,-3;-7,4;-3,-3;-16,5;-5,-3;-5,0;-6,-5;-8,12;-19,0;-1,1;-10,11;-4,1;-5,-3;0,10;-11,8;-19,10;-3,4;-18,4;-7,-11;-10,0;-11,-24;-12,3;-9,-6;-1,-1;-6,-3;-6,-3;0,6;-10,1;-4,5;-5,-6;-7,5;-6,-3;-13,33;-8,6;-7,15;10,4;2,4;-4,6;-13,5;7,11;-3,19;-9,10;9,33;-13,16;7,5;-8,3;6,19;32,-12;20,-15;19,-2;14,6;18,12;37,2;8,54;-12,5;2,4;19,2;0,6;12,17;-9,5;-3,-4;-7,0;2,4;-3,4;10,2;-3,2;1,3;-7,-3;1,4;-4,2;7,10;0,10;6,5;-1,2;-10,-1;-6,5;1,15;5,6;-3,2;2,13;5,-1;5,4;6,-1;5,9;12,9;5,0;0,-4;8,-2;2,-4;9,4;9,-3;4,7;17,11;8,0;7,-6;2,2;-3,4;12,-2;6,6;-4,2;4,9;21,0;9,6;3,4;-1,6;4,3;0,6;3,0;-1,-4;13,13;14,-1;-3,3;3,5;-2,13;5,1;0,8;8,6;4,10;-10,8;-1,6;4,2;-7,6;6,8;21,8;6,13;13,5;3,4;12,-1;11,-10;12,7;18,1;3,5;5,-3;2,10;-17,11;-2,4;4,3;1,-3;12,9;3,11;-4,7;2,10;8,0;-1,6;6,0;4,6;-5,11;3,5;7,-2;3,4;13,-7;9,15;10,5;-4,4;8,-1;9,5;5,9;13,0;11,5;10,8;0,6;19,3;9,0;-3,-7;10,-3;-3,-13;4,-11;-2,-5;4,-5;17,-4;18,9;14,-4;-3,-18;11,-7;4,-8;-5,-7;9,-10;3,-2;7,2;-3,-14;3,-12;30,-23;4,-1;2,10;9,-1;5,10;17,6;3,7;5,2;2,8;17,3;5,-6;10,-2;-9,-6;-5,-10;2,-6;-11,-16;1,-13;5,1;5,-10;19,1;5,2;11,-23;8,-1;8,-4;3,11;26,6;13,11;5,-3;19,-2;3,-10;7,-1;18,13;3,-4;6,-2;5,-12;0,-40;1,-6;7,-4;-1,-12;10,-22;10,-7;25,-2;7,-6;5,3;31,0;7,-23;-2,-10;15,-5;25,-1;15,-5;4,-13;8,-3;5,-13;-5,-7;5,-15;-10,-16;2,-6;-3,-8;-3,-2;-18,2;-7,-2;-9,-7;-2,-8;-17,-7;0,-5;-10,0;-8,-5;-6,-9;0,-10;9,-5;2,-7;-16,-18;20,-22;4,-11;-11,-11;-23,-13;-4,-5;0,-10;5,-5;15,11;16,-7;14,9;3,0;2,-9;-11,-33;-2,-18;4,-7;-7,-4;-2,-6;-8,-1;0,-6;11,-8;1,-4;11,-5;6,5;16,0;4,9;14,5;3,5;4,-1;16,-9;5,1;12,-10;8,0;5,-10;12,1;4,-7;28,-16;5,-5;-3,-5;10,-5;15,5;22,-3;9,4;13,-9;17,-5;10,7;10,-6;10,-15;22,-4;12,-8;-6,-13;-32,-1;-4,-7;-10,-2;-11,-16;-4,0;-9,-8;-12,-2;0,-10;15,-1;1,-3;4,0;2,-7;8,-7;10,-4;-4,-8;2,-20;6,-14;-9,-5;-13,-32;2,-3;-7,-6;2,-12;-16,-1;-4,-3;2,-14;-3,-7;5,-12;-4,-3;9,-24;-2,-6;-16,-4;10,-24;-2,-15;-11,-18;2,-22;-4,-4;-10,-6;-9,-25;-9,0;-10,-13;-3,-12;-9,-7;0,-11;-6,-4;-19,0;-10,4;-13,11;-19,4;-1,-3;11,-11;-5,-21;3,-6;-1,-14;-23,-13;-17,1;10,-12;0,-7;-9,5;-18,1;-13,-14;5,-13;-13,-7;-16,10;-23,7;-6,-2;-3,-7;-9,-1;-14,7;-18,-2;0,-3;-11,-8;3,-4;-2,-18;-7,-1;-4,-8;-6,1;-4,-6;-8,-4;-8,2;-6,-4;-22,-3;-8,-13;17,-16;-5,-3;-10,-1;-2,-4;-6,-2;-3,-9;-18,-1;-4,5;-4,0;-9,-10;-14,-7;-11,-1;-7,-6;-13,2;7,-15;-15,-22;-9,7;0,5;-6,5;-14,5;-6,6;-9,-4;-24,12;-10,1;2,7;-10,14;-22,5;-2,6;-12,-1;-11,2;4,6;-15,1;-14,-5;-18,5;-15,-12;-1,-3;7,-3;-6,-5;-1,-6;-10,6;-12,-9;-9,3;-34,-14;-15,7;-21,0;-21,-9;-34,-9;-30,-15;-6,13;0,10;-5,5;-12,6;-20,-3;-4,16;-4,2;-5,-3;5,-6;-5,6;-4,-2;-3,9;-22,27;3,1;-2,3;-13,1;8,-1;2,5;-11,4;-2,-7;-6,2;5,5;-3,2;-17,-2;-10,12;8,6;11,1;-3,12;-6,4;-40,0;0,5;-6,3;14,17;-73,57;-3,5;-7,0;11,2;-9,19;4,5;-14,-1;-6,-4;6,4;15,2;5,6;10,1;-5,6;-9,3;-12,-4;-20,-1;11,8;-7,18;6,-5;10,13;-10,2;-7,-8;-3,1;5,6;-4,1;10,30;-2,8;-11,15;-2,14;8,11;-21,18;13,-8;12,4;3,8;-13,2;-15,-4;-3,-4;1,3;17,5;14,0;0,-15;7,-2;6,6;9,-1;-4,-6;-8,-2;8,-16;7,4;11,0;18,-6;9,1;9,-7;7,5;15,0;2,-5;6,0;1,-4;3,3;7,-1;1,-11;7,-6;4,3;-9,6;0,7;12,-2;-2,11;5,4;-2,8;5,4;15,-3;-7,9;1,17;14,-4;9,-13;8,0;7,-9;-5,8;-10,4;-3,7;-9,7;1,4;-12,2;-7,-5;-30,-2;-27,8;-2,-2;-6,2;-1,2;-26,8;-14,8;-16,1;-5,9;-55,-15;-38,-21;8,-2;-4,-3;2,-3;5,5;21,-11;-21,11;-3,-6;3,1;35,-21;1,4;12,4;6,-3;-4,-5;2,-1;2,8;-12,10;11,-9;2,-5;-7,-13;18,-29;-3,-27;-7,-6;-3,12;5,7;-17,7;-4,-16;3,17;-6,8;-1,9;-3,-6;-8,4;-1,-5;-7,1;-3,-2;-12,5;22,-12;5,-12;-10,3;-10,-14;10,14;-4,9;-1,-3;-9,-5;-4,8;-11,0;-8,-16;2,-6;-7,-6;-6,9;-12,4;-1,9;10,-1;3,4;-5,6;-10,1;2,8;25,4;-8,5;2,13;-4,12;-9,7;-2,6;-8,3;-1,3;-6,3;23,-5;0,-7;6,0;15,13;-5,8;6,-5;27,16;2,4;83,22;1,4;-5,2;3,8;14,2;-2,4;30,32;11,-4;-1,4;-7,2;10,9;18,-1;2,-3;13,-2;3,3;4,-3;6,3;2,-2;-3,11;3,1;-6,-2;2,5;-2,-5;3,-7;-4,-4;-5,3;-14,0;-2,4;-14,2', '126.757,37.056;13,4;1,4;-8,-1;-1,5;3,1;-2,10;8,23;-13,9;2,7;17,14;6,3;4,-5;8,-1;1,5;5,4;11,1;5,4;-9,2;-4,7;-4,2;-9,-4;-9,2;13,5;3,5;-6,11;9,23;-6,-14;-17,-17;-31,3;-5,-15;-11,-4;-4,-10;-13,-8;-8,1;-5,-5;4,-4;-7,-3;0,2;-5,0;-3,-6;-6,-1'],
+        ['서울', '127.092,37.650;2,-5;13,0;4,-3;1,-9;-8,-11;13,-5;1,-12;-4,-5;3,-6;-16,-18;3,-5;-2,-12;3,-3;8,3;2,-2;14,9;20,2;18,11;10,2;-1,-6;6,-14;2,-16;-21,0;-17,-23;-5,-17;17,-2;3,-3;-4,-11;-8,-5;-2,-7;-3,-3;-11,1;0,-7;-8,2;-8,-11;-11,3;-7,-5;-5,-1;-6,-11;-7,-4;-9,1;2,-5;-8,-8;-19,2;-6,7;-5,1;2,7;-3,18;-5,1;-4,-7;-11,-3;-6,2;-5,11;-7,-1;0,-5;-22,-8;-11,-8;-1,-6;-23,-4;-12,14;-19,-16;-6,0;-9,19;-4,-1;-4,4;-1,4;4,1;-6,3;2,2;-13,19;5,4;-4,-1;1,3;-4,-1;0,4;-17,-12;-6,0;-2,-8;-13,4;-13,-2;-1,-3;-3,2;8,13;-10,8;7,3;2,9;5,1;-3,5;4,15;-6,6;0,6;-10,0;-5,3;-5,-1;-3,-5;-5,-2;-3,8;-19,4;-6,6;10,8;2,-2;-2,5;18,17;-1,3;8,3;-4,10;6,7;51,-33;9,5;13,1;2,8;7,8;3,-5;12,1;0,21;7,11;2,7;-3,4;5,3;1,8;-7,5;9,-4;10,1;24,13;9,-6;6,-20;-5,-4;17,3;9,4;2,5;-6,15;14,11;-2,13;17,4;1,13;5,4;13,0;4,-9;9,3;4,-3;4,2;3,-8;11,9;18,1;4,-6;11,-1;-4,-10;4,-9;-5,-11'],
+        ['인천', '126.108,37.272;3,-1;1,-13;6,0;0,-10;10,4;10,-5;3,-9;9,1;16,-6;-11,-5;-3,-6;-2,3;-7,-3;5,-8;-21,-1;-10,-4;-7,4;6,3;-5,8;-7,-4;-3,2;4,5;-3,3;-5,1;-6,-9;-6,0;7,10;-2,16;13,18;-3,6;4,2', '126.482,37.244;0,-2;-11,-3;-3,-7;-9,-8;-6,7;-20,1;-3,24;0,3;0,-2;3,1;-5,5;8,3;-2,8;14,-2;6,5;-4,3;4,3;12,1;4,4;5,-5;13,0;10,-6;-4,-7;8,-12;-5,-4;-5,5;-6,0;1,-5;-11,-1;7,-5', '126.503,37.531;13,3;7,-4;2,-5;40,-11;12,-10;5,-15;-18,-10;-30,-4;-28,-9;-13,-11;-8,-11;-43,-23;-23,1;-6,13;-7,4;-6,-5;4,6;-9,6;-15,-6;1,-5;-4,7;-13,0;6,2;2,3;-4,10;-7,1;-5,5;3,10;7,2;7,-3;45,25;58,3;18,8;3,18;4,9', '126.724,37.593;1,-1;19,0;8,-12;6,5;5,0;5,3;16,-5;3,3;7,-4;-18,-17;2,-5;-2,2;-10,-8;-5,-15;-1,-21;-14,-3;-4,-6;0,-22;12,-3;14,-12;10,0;2,-17;-1,-4;-8,-3;-2,-20;-16,-5;1,-5;-15,-21;-18,-15;-37,4;12,-3;-31,-33;-23,-3;0,-3;12,0;-31,-2;-8,1;-2,4;1,-3;-4,-1;0,-6;-4,0;3,6;-14,0;-1,-6;-13,0;0,2;10,0;5,8;-13,0;0,8;56,0;-17,0;-1,-7;20,0;11,5;-9,2;9,-2;2,3;-38,23;-8,15;2,22;-12,0;10,11;25,0;2,-9;2,1;-2,12;-25,-1;4,7;-6,4;2,3;7,-2;2,3;-8,3;3,5;-3,1;-10,-16;-7,0;-1,11;4,1;-4,5;10,2;-1,3;-7,-3;-4,5;4,-5;1,7;4,2;5,-1;-2,-5;9,2;12,-4;-4,5;7,-1;-13,5;11,0;-9,3;-4,7;-5,-1;3,-7;-6,-3;-9,4;1,4;10,12;4,-3;-5,-3;12,4;3,2;-8,-3;-2,4;15,5;13,-10;-11,11;14,3;-2,8;-8,0;-4,-7;-22,-1;-2,37;-4,0;-2,16;10,5;-6,8;-9,-1;-3,3;0,6;-14,18;23,8;6,3;1,1;9,6;12,-3;11,24;10,0;7,11;18,-4;3,-4;19,-10;11,-8;0,-10;5,3;4,-1', '126.330,37.746;-12,-16;1,-17;24,-16;23,-2;13,-13;-6,-16;-30,-16;-2,-6;-15,13;3,13;-10,12;-30,13;-3,6;-17,10;6,1;7,-3;6,5;1,28;4,3;12,1;13,6;6,0', '126.266,37.815;29,-13;18,0;9,2;2,4;9,-11;-3,-3;1,-4;-16,-16;-24,-11;-12,6;-19,-5;-12,2;-6,-2;-2,-6;-8,-7;-27,18;-1,3;13,6;6,10;-4,8;5,4;-1,5;15,11;19,-1;8,3', '126.439,37.825;17,-17;32,-18;18,-7;7,-12;-1,-9;14,-14;-1,-8;-11,-14;-1,-9;4,-9;8,-6;-4,-6;-4,-21;6,-7;9,-3;1,-4;-10,-5;4,-9;-5,-1;4,-1;5,-9;4,-14;5,3;4,-7;-24,-7;-5,-14;9,1;-6,-6;7,-2;1,-3;-9,-7;-6,2;-8,8;11,3;-1,6;-2,-3;-7,0;-24,9;-2,-6;-14,-4;-2,-6;-6,4;-9,1;-42,0;-17,9;-4,5;-14,5;7,3;1,3;-4,12;-8,4;25,6;7,-1;13,12;-7,24;-16,14;3,6;-5,4;-27,4;-8,11;1,25;5,1;-4,4;2,17;-2,25;-3,3;20,11;17,6;5,16;22,-1;13,10;9,-2'],
+        ['강원', '129.363,37.146;-22,-1;-1,2;-7,-6;-8,1;-7,-9;-17,-6;-6,-7;0,-6;-10,3;-14,-1;-5,-14;-17,-6;-9,-11;-15,-11;8,-10;-4,-7;4,-13;5,-5;-13,6;-12,-2;-8,2;-10,-4;-10,1;-1,7;-14,11;-4,9;-22,8;-5,5;-12,2;-4,7;-15,2;-12,7;-26,-12;1,-4;-5,-5;1,-5;-3,-6;-7,-3;-3,5;-3,-2;-9,3;-5,5;-5,-1;-8,3;-4,-1;-31,7;-30,-6;-6,3;-7,13;-14,-3;-9,1;-8,-8;2,-5;-7,-13;-12,-8;-2,-13;-17,8;-2,-7;-5,-2;-8,5;-17,3;-11,14;-4,1;-3,11;-16,1;-5,-3;-8,3;-1,8;-13,1;-6,4;-6,-4;4,-8;-8,-5;-5,-11;-8,5;-5,-13;9,-12;2,-6;-8,-6;-1,-4;-19,12;-16,4;-10,-5;-9,2;-11,12;-6,0;-7,6;-18,2;-6,4;-24,10;0,6;-5,6;-17,-10;-5,2;1,4;-10,-5;-18,3;-12,9;-8,-3;-16,3;-7,10;-17,4;-4,10;-13,12;-6,-2;-13,-14;-27,2;-6,-5;-10,4;-5,-7;-5,-2;-1,10;-6,8;-12,7;-10,2;8,11;-3,7;-17,11;-8,-6;-12,4;-4,-6;-8,7;-15,1;-6,-8;-4,3;-2,-5;-14,-2;-5,-8;-10,-4;-3,5;-13,3;-7,6;-9,12;17,13;9,-3;8,2;-2,11;14,4;3,10;13,0;6,17;-15,9;-8,-6;-21,-2;-4,-4;-16,-3;-17,22;-7,-3;-7,2;-8,-1;-9,12;-5,2;0,4;-5,0;-2,3;-7,0;-27,-16;-1,-14;-9,-6;-10,3;-3,5;-9,3;-1,6;-8,0;-8,5;-16,-29;-35,-13;-14,1;-19,-5;-7,2;-6,11;11,14;-8,8;-8,2;-5,20;-10,6;-14,2;-7,4;-17,-2;-5,-5;-12,-3;-8,-7;-6,0;-17,-16;10,-18;-1,-6;5,-12;-3,-7;1,-6;-9,-11;-10,4;-6,-2;-10,-17;-4,6;-8,5;-15,3;-10,-3;-1,-6;-8,5;-6,-7;-22,-1;-8,-5;-27,-4;-25,16;-9,12;-11,43;4,4;-2,22;11,18;2,15;-10,24;16,4;2,6;-9,24;4,3;-5,12;3,7;-2,14;4,3;16,1;-2,12;7,6;-2,3;13,32;9,5;-6,14;-2,20;4,8;-10,4;-8,7;-2,7;-4,0;-1,3;-15,1;0,10;12,2;9,8;4,0;11,16;10,2;4,7;32,1;6,13;-12,8;-22,4;-10,15;-10,6;-10,-7;-17,5;-13,9;-9,-4;-22,3;-15,-5;-10,5;3,5;-5,5;-28,16;-4,7;-12,-1;-5,10;-8,0;-12,10;-5,-1;-16,9;-4,1;-3,-5;-14,-5;-4,-9;-16,0;-6,-5;-11,5;-1,4;-11,8;0,6;8,1;2,6;7,4;-4,7;2,18;11,33;-2,9;-3,0;-14,-9;-16,7;-15,-11;-5,5;0,10;4,5;23,13;11,11;-4,11;-20,22;16,18;-2,7;-9,5;0,10;6,9;8,5;10,0;0,5;17,7;2,8;9,7;7,2;18,-2;3,2;3,8;-2,6;10,16;-5,15;5,7;-5,13;-8,3;-4,13;-15,5;-25,1;-15,5;2,10;-7,23;-31,0;-5,-3;-7,6;-25,2;-10,7;-10,22;1,12;-7,4;-1,6;0,40;-5,12;-6,2;-3,4;-18,-13;-7,1;-3,10;-19,2;-5,3;-13,-11;-26,-6;-3,-11;-8,4;-8,1;-11,23;-5,-2;-19,-1;-5,10;-5,-1;-1,13;11,16;-2,6;5,10;9,6;-10,2;-5,6;-17,-3;-2,-8;-5,-2;-3,-7;-17,-6;-5,-10;-9,1;-2,-10;-4,1;-30,23;-3,12;3,14;-7,-2;-3,2;-9,10;5,7;-4,8;-11,7;3,18;-14,4;-18,-9;-17,4;-4,5;2,5;-4,11;3,13;-10,3;3,7;-9,0;16,15;16,3;5,15;8,2;15,-12;56,15;6,2;2,5;23,7;12,-6;31,-1;13,-8;2,-5;6,4;22,1;16,11;18,-5;19,13;9,-4;12,1;26,-7;4,-5;14,-5;8,1;-2,9;6,0;7,-10;10,-1;7,-9;6,0;9,-7;18,4;35,23;21,4;7,5;14,1;3,-3;14,3;6,-3;1,-8;14,0;4,-3;0,2;24,-1;6,3;7,-4;13,1;8,2;8,10;14,-2;1,-5;30,14;-1,-3;7,-6;10,4;8,-3;13,14;15,-26;25,-19;17,4;11,6;8,-2;17,5;13,-8;7,4;9,-3;23,-1;31,-9;5,-6;13,-7;10,-14;6,6;11,-3;13,14;-3,4;5,20;13,1;0,-4;12,1;3,-5;23,3;15,6;31,21;9,-5;12,1;9,10;13,0;17,21;9,-3;8,12;15,2;5,-5;6,13;7,6;6,10;15,7;-3,5;3,4;37,21;16,36;8,7;-6,12;5,8;-2,4;9,9;-2,25;1,33;3,5;-3,6;2,4;-5,8;28,9;5,8;15,4;3,-9;12,-14;18,-17;4,-1;0,-4;8,-4;3,-10;6,1;0,-9;-6,-2;7,-10;0,-4;7,-7;5,-1;-6,-10;3,-7;6,-2;-2,-4;5,-9;9,-4;1,-11;10,-5;0,-5;17,-16;-8,-7;4,4;-1,2;-7,-4;2,-13;20,-30;34,-29;2,-4;-6,-5;6,-8;0,-9;16,-15;2,-7;-2,2;0,-6;14,-14;8,-3;-4,-4;0,-9;7,-10;0,-6;6,-4;-4,3;-1,-3;5,-13;26,-28;4,-9;12,-6;1,-7;-2,3;-6,0;-3,-8;-9,-4;-1,-6;11,-1;0,9;7,1;-3,-1;1,-4;11,-14;6,-2;-5,-4;0,-3;-4,0;6,-29;13,-16;5,-2;5,-10;28,-25;5,-2;-3,0;12,-16;-1,-7;11,-12;41,-33;8,0;-7,-10;2,-5;24,-24;9,-3;0,-2;0,2;-4,-1;0,-3;1,-4;5,0;-3,-6;14,-15;12,-6;-3,-2;6,-11;40,-28;-3,0;5,-5;1,-13;-3,8;-2,-10;21,-22;26,-21;2,-7;-3,3;-1,-3;4,-5;68,-55;10,-3;-5,2;-1,-6;38,-27;7,-14;21,-21;38,-30;-1,-10;3,-6;-13,-16;2,-8;6,-8;12,-4;-10,3;0,-5;6,-1;13,-14;42,-27;7,-21;-4,-8;3,-11;-4,13;-5,-3;3,-13;11,-11;-3,-6;12,-14;14,-7;-13,6;-5,-3;5,-5;-12,-5;3,-3;18,9;-4,-4;6,-1;13,-16;28,-20;9,-24;-5,6;-4,0;10,-22;24,-20;29,-16;6,0;-6,-7;0,-10;11,-17;5,-3;0,-12;5,-5;-3,1;1,-5;19,-12;8,1;5,-9;-2,-9;11,-7;6,1;2,3;1,-8;9,-2;-1,-17;13,-8;1,-6;7,-1;1,-9;7,-3;-14,-6;-2,-4;6,-14;-4,-16;5,-19;-5,-2;2,-4;5,3;8,-7;-6,-3'],
+        ['충북', '127.288,36.894;15,22;-7,15;13,-2;7,6;11,1;14,7;9,10;4,0;4,-5;18,1;3,9;6,2;2,4;10,1;5,3;-17,16;8,13;22,3;6,4;8,-2;8,4;4,6;6,-1;4,8;7,1;2,18;-3,4;11,8;0,3;18,2;14,-7;9,1;3,7;6,2;23,-7;16,-10;13,7;-5,13;13,14;18,-1;9,-5;0,7;-10,12;17,-1;23,13;1,14;-3,6;5,21;-11,11;1,3;19,-4;13,-11;10,-4;19,0;6,4;0,11;9,7;3,12;10,13;9,0;9,25;10,6;11,-43;9,-12;25,-16;27,4;8,5;22,1;6,7;8,-5;1,6;10,3;15,-3;8,-5;4,-6;10,17;6,2;10,-4;9,11;-1,6;3,7;-5,12;1,6;-10,18;17,16;6,0;8,7;12,3;5,5;17,2;7,-4;14,-2;10,-6;5,-20;8,-2;8,-8;-11,-14;6,-11;7,-2;19,5;14,-1;35,13;16,29;8,-5;8,0;1,-6;9,-3;3,-5;10,-3;9,6;1,14;27,16;7,0;2,-3;5,0;0,-4;5,-2;9,-12;8,1;7,-2;7,3;17,-22;16,3;4,4;21,2;8,6;15,-9;-6,-17;-13,0;-3,-10;-14,-4;2,-11;-8,-2;-9,3;-17,-13;9,-12;7,-6;13,-3;3,-5;10,4;5,8;14,2;2,5;4,-3;6,8;15,-1;8,-7;4,6;12,-4;8,6;17,-11;3,-7;-8,-11;10,-2;12,-7;6,-8;1,-10;5,2;5,7;10,-4;6,5;27,-2;13,14;6,2;13,-12;4,-10;17,-4;7,-10;16,-3;8,3;12,-9;18,-3;10,5;-1,-4;5,-2;17,10;5,-6;0,-6;24,-10;-14,-13;-5,-11;-10,4;-1,4;-14,4;-1,-10;-23,1;-6,-8;-10,-2;-3,-3;8,-9;-2,-6;-14,-10;-2,-8;-12,-6;-28,-5;0,-9;-9,-5;1,-3;-21,-8;-1,-5;-8,0;-10,-6;-4,-4;-3,-13;-18,-7;3,-13;-7,-14;-11,-11;1,-4;-4,-8;12,-3;12,-10;1,-16;-7,-10;-8,-4;-2,-10;-11,-12;-38,2;-15,-12;-4,0;-11,10;-19,5;-18,0;0,6;-20,12;-9,10;-5,11;-40,16;-3,-7;-4,-2;-1,-8;5,-5;-2,-5;-23,5;-3,-3;6,-28;-2,-7;-30,5;-14,5;-18,0;-11,11;-8,0;0,-5;-4,-3;-20,-4;-3,-14;-13,-3;-1,-7;-3,0;-6,2;1,5;-11,9;-7,4;-7,0;-2,-10;-4,-2;1,-12;-9,-11;-1,-11;-13,-16;0,-7;36,-26;5,-10;-3,-4;-21,0;-17,11;-11,3;-6,8;-6,-2;-7,-11;-15,1;-9,4;-7,9;-13,6;-4,-14;-5,-3;1,-12;-16,-2;-5,-15;-35,3;-7,-3;-5,-8;-8,-1;14,-3;3,3;9,0;13,-4;5,-10;12,1;2,-14;7,-2;0,-6;-5,-6;2,-8;-4,-14;-8,-4;1,-12;-5,-2;-1,8;-7,6;-5,11;-17,3;-1,11;-7,7;-2,10;-6,-2;-13,-19;-14,-2;4,-3;-3,-6;2,-5;8,-6;-8,-1;-9,-5;-9,5;-11,0;-3,-5;-20,-6;-2,-7;2,-9;7,-5;11,-3;8,-7;6,3;7,-4;15,1;8,-3;10,-9;3,-8;-3,-8;6,-6;26,-9;1,-15;3,-6;-8,-9;-9,-5;-9,0;-4,-5;-1,-5;6,-2;1,-5;-4,-9;4,-5;-10,-21;3,-11;-2,-6;10,0;0,-2;-10,-16;-9,-3;2,-8;-3,-2;13,-2;8,-11;-4,-9;4,0;7,-11;-8,-14;-13,-3;-4,-7;-13,-6;-3,-10;-4,-2;-5,-8;6,-9;-1,-7;6,-20;9,3;22,-3;7,15;14,12;4,-15;23,-8;7,-9;9,-2;2,-10;6,0;5,-5;11,-2;7,5;-1,4;4,5;10,-1;3,4;6,-1;9,6;10,-5;7,1;7,-6;14,-5;-1,-5;-6,0;-4,-9;-6,-3;9,-11;3,-11;8,-2;1,-10;7,-5;-19,-7;-15,13;-14,2;-12,-2;-5,-7;-15,-2;3,-2;-6,-8;9,-10;-1,-7;7,-6;0,-6;7,-4;-10,-8;1,-18;-21,-11;-2,-5;4,-10;-11,-13;4,-7;-1,-13;-25,-19;-6,-2;-13,5;-11,-7;-3,-8;-18,-3;-2,-8;-6,-5;-11,1;-13,15;-4,1;-19,-5;-11,-6;-20,-3;-11,-11;-6,2;-18,-5;-5,3;3,10;-8,-1;-7,6;-6,-5;-6,7;-16,0;-6,4;-11,-1;-7,11;0,13;-4,-1;-2,5;-19,-12;3,-9;-12,-4;-7,18;-5,2;-4,9;-7,1;-6,14;-15,12;2,15;-6,3;-3,7;-4,-1;-7,6;-10,10;2,11;11,15;-1,9;-8,8;5,8;-6,10;8,10;-2,13;-18,15;-10,1;-6,-6;-19,-2;5,12;-12,5;-2,8;-9,-3;-9,-7;-25,-3;-5,13;2,6;-4,4;4,7;-1,5;10,10;-8,14;8,9;-4,6;3,4;-2,4;7,6;-2,14;21,14;5,15;-2,11;0,4;0,4;14,10;15,-3;6,3;-14,11;-4,10;-13,0;-5,4;-9,-1;-5,-12;-8,-1;-12,25;14,18;-3,4;-14,-3;-9,4;6,20;-14,-3;-6,-9;-1,-9;-12,-7;-7,1;-8,6;-29,-1;-7,4;4,22;-8,11;15,4;-2,14;-11,11;3,3;8,0;-4,13;-5,5;-16,0;-1,6;-4,2;-1,5;-5,5;5,3;0,5;-20,-6;-11,2;-9,-2;-2,9;-9,6;-6,7;-15,-1;-6,3;5,5;2,10;-6,7;1,5;-6,7;0,4;-4,2;0,9;-3,2;-10,-3;-3,6;7,2;6,17;11,3;5,6;3,14;-23,9;7,6;16,8;-2,3;4,16;8,1;10,10;10,-6;5,5;-10,13;3,6;16,1;7,7;10,0;3,-3;14,1;10,-11;8,-2;7,10;9,2;0,3;-7,12;-10,2;-8,7;6,17;-19,15;-15,3;-9,5;-4,7;-19,2;2,24;-30,5;-1,3;5,7;-3,15'],
+        ['충남', '126.375,36.597;-4,-7;5,-3;-1,-8;-7,-3;-4,1;-5,-5;4,-5;12,-2;-1,-7;5,-9;-4,-7;12,-18;-2,-3;-7,-2;3,-5;13,1;-3,-6;6,2;1,-4;4,-2;1,-6;-4,-2;0,-9;4,2;3,-2;4,4;-1,-17;8,-10;-11,-12;16,-7;-1,-6;11,-3;-4,-5;7,-12;-13,-10;5,-11;-6,1;-3,6;-6,-1;-1,8;-11,-1;-3,7;-7,3;-10,-1;1,-5;-5,-4;-14,4;-5,8;-6,1;7,14;4,1;3,-3;-1,4;-10,1;-9,-3;-15,2;3,5;-4,12;2,7;-7,3;8,16;-2,16;9,5;-6,-1;-1,6;-4,2;3,17;-3,26;-14,16;-2,14;7,1;4,-3;0,16;17,9;8,-3;1,5;10,2;7,-2;2,-10', '126.910,36.902;30,15;34,9;21,9;21,0;15,-7;34,14;9,-3;12,9;10,-6;1,6;6,5;-7,3;1,3;15,12;18,-5;14,5;15,-1;-4,-6;11,-2;12,1;2,-6;22,-5;10,-14;-2,-7;10,-1;24,-12;9,4;6,-6;14,-5;6,-5;0,-5;9,-7;20,-9;3,-15;-5,-7;1,-3;30,-5;-2,-24;19,-2;4,-7;9,-5;15,-3;19,-15;-6,-17;8,-7;10,-2;7,-12;0,-3;-9,-2;-7,-10;-8,2;-10,11;-14,-1;-3,3;-10,0;-7,-7;-16,-1;-3,-6;10,-13;-5,-5;-10,6;-10,-10;-8,-1;-4,-16;2,-3;-16,-8;-7,-6;-7,0;-5,4;-8,-3;-7,1;-7,4;-5,-1;-10,11;-11,3;-1,6;-16,3;-5,7;-18,4;-11,-1;-9,5;-5,-1;-2,-6;-8,-1;-5,-8;-17,-9;8,-4;6,-15;14,1;1,5;4,-6;3,-12;-9,-14;6,-8;-6,-3;-2,-8;5,-9;-1,-9;3,-3;-6,0;-4,-5;6,-3;0,-10;10,-3;7,-8;9,1;2,-5;7,3;-2,-7;4,-6;7,2;8,-5;-5,-11;-9,-2;-7,-12;5,-7;-7,-2;-6,1;-6,-9;9,-15;-12,-9;8,-10;-5,-5;4,-4;11,0;7,-4;-5,-10;2,-4;6,-9;5,-1;2,-6;-7,-7;4,-6;-3,-6;16,-6;3,-1;9,-12;2,2;13,-4;9,-12;8,2;0,5;4,3;19,-2;-4,-28;3,-12;-3,-10;-7,-4;8,-16;-10,-4;-4,-4;3,-6;-8,-4;0,-31;-6,1;-7,-6;12,-15;22,-11;11,0;-9,-7;-4,-6;3,-16;10,-6;2,-7;3,-1;6,1;1,7;11,-9;7,-8;1,-9;11,-3;-4,-7;4,-11;14,15;2,10;14,11;-4,8;5,17;-4,12;0,2;2,11;9,3;18,-9;-4,-12;5,-8;-4,-9;12,-1;12,-15;-3,-5;21,-8;5,-6;7,-4;15,6;-2,6;6,6;10,2;-2,8;9,3;1,4;10,3;5,5;25,3;9,7;9,3;2,-8;12,-5;-5,-12;19,2;6,6;10,-1;18,-15;2,-13;-8,-10;6,-10;-5,-8;8,-8;1,-9;-11,-15;-2,-11;10,-10;7,-6;4,1;3,-7;6,-3;-2,-15;15,-12;6,-14;-14,-1;-3,-3;-2,-25;12,3;2,-7;7,-3;-5,-2;-7,2;-5,-7;-12,0;5,-6;3,-11;-5,-7;-3,0;-4,11;-7,0;-10,14;-7,1;-8,-4;-9,8;-14,2;-5,5;-16,3;1,-6;5,-2;2,-7;-3,-6;4,-8;-8,-4;4,-13;-12,-10;-17,-5;-8,7;-5,-1;-6,-8;-12,3;-8,7;-4,-4;-8,0;-7,9;-4,14;-8,2;-2,20;-15,-6;-7,-8;-6,-1;-6,-5;-9,8;-16,6;2,8;-4,4;0,6;-14,14;4,11;-5,3;3,7;-5,6;3,7;-12,9;7,10;-4,8;-7,3;-6,11;-15,1;-4,-11;-4,-1;-10,7;-3,-1;-5,-2;-3,-10;-19,-6;-23,6;-6,-12;1,-6;8,-8;-6,-4;-6,2;-14,13;-9,-1;-14,4;-5,-9;1,-4;-4,-2;-7,2;-9,7;-13,-11;-15,1;-3,5;-11,-2;-6,-7;-2,-14;-9,-3;-21,12;-12,-4;-15,13;-14,4;0,16;-4,10;4,2;2,8;-7,2;0,3;-11,5;0,11;-2,0;-3,-8;-16,-1;-9,12;-3,-3;-7,5;-7,-4;-17,1;-18,8;-6,1;-16,-5;-9,-9;-12,-7;-9,1;-13,6;-10,-5;-14,-28;-1,-24;-5,-24;-27,-9;-20,-3;-15,-16;-58,-8;-6,-14;-6,-12;-6,3;-7,-3;-15,5;-32,4;-10,-4;-5,6;3,9;-2,9;7,2;-10,13;-9,4;-5,9;-14,-2;0,22;-7,4;-5,-3;5,6;9,-2;14,6;-2,6;-5,-3;-4,2;-5,-1;1,7;-12,3;-8,-6;-4,5;-1,9;-5,2;-11,17;-15,9;-6,2;-14,-12;-1,7;-10,10;-26,7;-12,-2;-6,-9;3,-12;5,0;-6,0;-9,4;-1,26;7,0;1,-2;7,3;9,-1;9,10;-2,16;14,16;-8,18;-1,19;11,11;-3,3;3,9;6,0;2,4;-8,13;-2,-3;-3,2;2,5;-9,15;-6,3;-5,-1;-2,9;-12,17;1,5;11,-2;5,7;23,4;7,8;10,4;0,2;-14,2;-36,26;-9,-1;7,6;-1,-2;-21,-2;-6,3;9,30;11,7;-5,4;11,2;11,10;15,3;-6,5;-25,-13;-4,1;3,11;-13,10;2,5;-3,5;4,3;-9,10;-2,14;3,24;6,11;-13,11;-3,0;5,-2;-8,3;-2,-3;3,-3;-4,2;3,4;-5,9;7,12;-7,17;0,6;-9,12;-32,11;-12,-3;-1,3;6,3;-2,6;-28,4;-10,5;-3,-4;-2,3;3,3;-6,-2;-2,3;-10,-4;-2,-4;-14,-3;-5,3;-2,-3;2,-4;-14,-12;-7,-12;-7,7;-4,-2;0,-4;-11,-4;-9,9;6,8;-2,17;-4,3;3,2;3,-9;9,5;3,18;-7,20;-10,14;-4,2;-14,-2;0,10;-5,12;12,10;-2,10;3,6;-3,7;8,3;-3,3;-6,-3;-12,-12;-5,0;-2,-4;-3,4;-13,0;-1,-10;6,-2;-1,-3;-8,-2;0,-6;-22,-2;-1,-5;-9,-3;-3,-11;-15,4;-5,-2;-5,4;-15,-2;-4,2;-1,18;-4,5;16,5;-3,3;6,6;17,-3;12,-8;12,-1;11,6;5,11;-8,5;-16,-5;3,-1;1,5;7,5;2,10;-6,-4;-10,1;-13,9;3,1;-1,5;-19,5;-6,-3;-19,-1;9,-6;0,-17;-7,-2;-19,-21;-4,0;1,6;6,4;-5,8;4,1;0,5;8,7;-3,8;3,1;-3,4;-9,1;0,11;-10,9;5,0;-1,-4;4,5;11,0;-2,4;6,-2;-4,11;8,-3;7,7;-4,5;5,0;3,8;-7,5;11,2;1,3;-6,3;7,0;5,9;-1,4;-15,8;10,0;-5,8;6,-3;3,6;1,-7;11,-1;-5,-10;5,-7;4,1;-3,-13;5,-2;9,4;-4,6;6,4;-1,4;-12,4;16,11;8,13;-3,4;-4,-2;-2,9;-6,0;7,5;1,5;-6,5;-9,3;4,3;11,-2;5,3;6,16;5,-2;-2,-3;6,0;9,6;28,8;3,-1;-4,-4;29,-11;4,4;3,-3;8,2;-7,3;-1,3;10,22;-5,7;1,16;-5,11;1,7;9,0;7,8;3,0;-1,-10;-12,-5;13,-1;5,-6;-8,-14;8,-12;-10,-11;13,-14;6,-2;0,-11;12,-1;-5,-6;-8,2;-5,-3;-1,-11;-9,-9;1,-4;-8,-7;-1,-11;22,-5;-2,-5;-11,-2;-8,-6;-13,1;-2,-7;8,-4;-2,-14;6,-2;4,5;-1,5;9,7;13,-1;4,6;6,-5;9,1;-11,14;1,6;-6,2;-3,5;7,5;0,9;7,6;5,-2;11,0;-5,-15;5,-2;6,-11;11,-3;1,4;-7,8;-1,7;12,9;2,10;-8,9;14,5;20,-1;2,3;-5,4;1,5;9,-2;5,6;-3,5;6,-8;9,5;9,0;1,4;-5,4;-16,1;1,6;-7,5;0,3;8,-2;5,3;1,14;-3,-6;-7,5;-4,-4;-9,3;-7,-8;1,3;-8,7;-2,8;-12,2;-8,-8;-2,6;4,5;-3,3;-8,0;-1,8;-17,0;4,7;-2,6;2,-6;7,-1;19,1;7,-8;7,9;10,-2;2,3;-3,4;-10,0;4,6;-5,3;-10,-4;-3,4;-12,-2;-10,4;-9,0;-3,15;4,-3;5,1;15,7;7,7;2,-5;19,2;3,3;29,2;0,-2;6,0;3,8;-3,-5;13,-1;7,-4;-1,-2;15,-1;2,-8;16,8;-10,13;11,8;-2,3;20,29;6,0;3,5;21,-6;9,-11;-1,-4;15,-9;19,2;2,-1;-5,-2;4,-5;71,-27;51,-4;11,2;5,-4;5,3;14,-7;18,-4;5,-3;5,3;-2,-1;5,0;33,-12;-3,-8;14,-24;-2,-6;10,-12;4,6;5,-4;6,-31;10,-7;36,-9;20,7;23,2;5,4', '126.488,36.509;3,-1;8,15;7,1;5,-5;13,1;17,-16;22,2;-4,18;2,-13;-8,-5;-11,3;-13,12;-16,2;0,5;-11,4;-18,-15;0,-7', '126.615,36.488;-16,-11;-10,-2;-15,8;-3,1;-2,-5;-2,5;-6,0;0,-6;-16,-6;-11,-12;1,-3;-8,-1;-1,-9;7,-7;6,3;0,6;10,1;3,5;-2,10;6,3;1,-7;-4,-8;6,-2;7,1;2,20;7,3;4,-3;13,-3;19,11'],
+        ['대전', '127.525,36.384;0,-4;2,-11;-5,-15;-21,-14;2,-14;-7,-6;2,-4;-3,-4;4,-6;-8,-9;8,-14;-10,-10;1,-5;-4,-7;4,-4;-2,-6;5,-13;-5,-5;-10,-3;-1,-4;-9,-3;2,-8;-10,-2;-6,-6;2,-6;-15,-6;-7,4;-5,6;-21,8;3,5;-12,15;-12,1;4,9;-5,8;4,12;-18,9;-9,-3;-2,-11;0,-2;4,-12;-5,-17;4,-8;-14,-11;-2,-10;-14,-15;-4,11;4,7;-11,3;-1,9;-7,8;-11,9;-1,-7;-6,-1;-3,1;-2,7;-10,6;-3,16;4,6;9,7;-11,0;-22,11;-12,15;7,6;6,-1;0,31;8,4;-3,6;4,4;10,4;-8,16;7,4;3,10;-3,12;4,28;9,1;5,7;15,2;5,-5;6,3;4,-1;12,6;7,16;8,4;6,8;-2,7;7,12;-5,8;1,6;9,0;15,11;12,-8;8,-11;-4,-22;7,-4;29,1;8,-6;7,-1;12,7;1,9;6,9;14,3;-6,-20;9,-4;14,3;3,-4;-14,-18;12,-25;8,1;5,12;9,1;5,-4;13,0;4,-10;14,-11;-6,-3;-15,3;-14,-10'],
+        ['세종', '127.285,36.691;23,-9;-3,-14;-5,-6;-11,-3;-6,-17;-7,-2;3,-6;10,3;3,-2;0,-9;4,-2;0,-4;6,-7;-1,-5;6,-7;-2,-10;-5,-5;6,-3;15,1;6,-7;9,-6;2,-9;9,2;11,-2;20,6;0,-5;-5,-3;5,-5;1,-5;4,-2;1,-6;16,0;5,-5;4,-13;-8,0;-3,-3;11,-11;2,-14;-15,-4;-12,8;-15,-11;-9,0;-1,-6;5,-8;-7,-12;2,-7;-6,-8;-8,-4;-7,-16;-12,-6;-4,1;-6,-3;-5,5;-15,-2;-5,-7;-9,-1;-19,2;-4,-3;0,-5;-8,-2;-9,12;-13,4;-2,-2;-9,12;-3,1;-16,6;3,6;-4,6;7,7;-2,6;-5,1;-6,9;-2,4;5,10;-7,4;-11,0;-4,4;5,5;-8,10;12,9;-9,15;6,9;6,-1;7,2;-5,7;7,12;9,2;5,11;-8,5;-7,-2;-4,6;2,7;-7,-3;-2,5;-9,-1;-7,8;-10,3;0,10;-6,3;4,5;6,0;-3,3;1,9;-5,9;2,8;6,3;-6,8;9,14;-3,12;-4,6;-1,-5;-14,-1;-6,15;-8,4;17,9;5,8;8,1;2,6;5,1;9,-5;11,1;18,-4;5,-7;16,-3;1,-6;11,-3;10,-11;5,1;7,-4;7,-1;8,3;5,-4'],
+        ['전북', '127.638,36.068;7,-1;4,-9;5,-2;7,-18;12,4;-3,9;19,12;2,-5;4,1;0,-13;7,-11;11,1;6,-4;16,0;6,-7;6,5;7,-6;8,1;-3,-10;5,-3;18,5;6,-2;11,11;20,3;11,6;19,5;4,-1;13,-15;11,-1;-1,-14;3,-7;-3,-5;17,-10;-3,-7;6,-2;6,-21;9,-8;-5,-8;-24,-12;0,-10;6,-4;-3,-5;-5,0;-11,-6;-9,2;-2,-9;-7,-7;3,-9;-9,-5;-3,-10;-15,2;-13,-14;-10,5;-20,-8;-15,-13;-11,-1;-14,7;-6,-9;1,-8;-9,-14;-5,-1;-6,-15;-19,-8;-15,-11;-6,-10;-9,3;-4,-2;-4,-8;-1,-51;-4,-4;-8,-2;-7,-11;-2,-20;-11,-9;0,-7;-9,-11;6,-17;9,-11;-14,-3;-8,-7;-1,-9;-5,-4;4,-11;-15,-10;-11,-20;6,-1;22,-17;6,1;6,-3;4,2;-3,-11;8,-5;0,-7;10,-13;6,-2;3,-11;-16,-9;0,-19;8,-10;8,3;8,-4;9,1;4,-3;-9,-10;1,-9;-6,-13;-14,-11;-10,-4;-11,-14;1,-8;-16,-11;2,-10;11,-14;-2,-9;-13,-8;-3,-7;-19,-9;-9,0;-10,10;-25,9;-1,6;-10,2;-7,9;-7,2;-15,11;-16,0;-8,6;-7,1;-17,-4;-10,0;-3,3;-10,-6;-10,-7;-12,-23;-16,-15;0,-6;-8,-5;-5,2;-4,8;-22,10;-23,-7;-8,-8;-13,-2;-23,9;-30,-2;-24,21;-11,2;-5,-5;-5,-13;-8,-1;-19,10;1,11;-25,-9;-14,-13;-2,-6;-15,-1;-4,-5;-21,-4;-25,12;-12,0;-6,6;-11,0;-8,5;8,7;1,11;10,-4;8,4;-3,5;3,6;-5,6;6,8;-7,5;0,6;-6,7;-9,-6;-10,3;1,4;-13,11;0,5;15,-1;5,3;-2,5;7,20;-7,6;-8,1;-2,33;-11,-3;-10,-6;-11,6;-3,-1;0,-11;-5,-12;-10,-3;-3,-10;-11,1;-1,-8;6,-20;-13,-5;-9,2;-19,-2;-5,5;3,6;-16,-4;3,8;-4,6;-7,-1;-1,5;-5,1;1,9;-7,5;8,6;-5,2;-3,5;-13,3;-3,5;-11,6;-19,4;-11,-4;3,16;-12,2;-3,6;-5,1;-9,-3;0,-15;-22,-1;-10,3;-17,-4;-16,-16;-8,2;-3,-4;6,-8;8,-5;2,-19;-5,-1;-13,-13;-14,-3;8,-5;2,-12;-1,-6;-9,-10;-17,-2;-6,-15;-7,1;-6,-7;-20,7;-13,-23;-9,-1;3,-2;-2,-5;-19,1;-22,15;-6,-6;-13,0;-4,-13;8,1;-4,-17;-8,3;-4,6;-9,0;-13,4;-18,-7;-3,1;0,4;-7,3;-2,10;-7,2;7,21;-8,14;-9,-3;-7,-9;-3,0;3,23;-11,5;-3,7;-6,1;14,9;1,16;-12,10;-4,8;-7,-4;-19,3;-3,7;-17,-2;7,16;-8,1;10,0;23,30;23,42;6,-10;6,-2;-3,6;4,1;5,8;15,8;7,-1;1,3;15,-1;1,-6;2,-1;4,8;2,-1;-1,4;7,-1;4,6;21,2;14,-4;-3,-7;3,-4;3,14;13,14;3,12;10,-2;2,5;7,2;16,-4;24,-20;1,-5;2,2;-11,12;-1,6;9,4;-8,6;-7,11;-7,-6;-30,7;-17,-2;-10,4;-8,-2;-11,2;-17,-5;-12,1;-18,-7;-11,2;-2,7;-4,-9;-12,5;0,2;-7,0;-5,10;-9,6;-9,1;-3,-4;1,7;-7,4;3,9;7,0;-1,4;-5,0;5,5;0,3;-2,4;-5,-2;-4,5;7,2;1,3;15,2;11,10;21,11;8,10;4,2;1,-3;7,15;23,8;-24,28;-3,2;1,-3;-4,5;-6,2;-40,81;7,3;-4,-2;37,-76;7,-7;5,0;26,-33;9,-4;2,-8;3,5;-3,2;12,8;3,6;13,8;14,21;18,13;-2,32;-6,6;10,12;6,0;2,-5;14,-2;44,6;10,-1;-15,28;-2,16;-7,1;-8,47;-7,-5;-27,0;-11,3;0,5;-1,-5;-9,2;-8,-3;3,5;-3,38;5,11;-1,3;-22,5;-6,0;0,-45;-12,0;12,0;0,18;-16,-1;-7,-13;3,-3;-3,1;5,12;-5,19;-25,-1;1,-2;-7,1;-35,-86;2,-5;-3,-8;-25,-24;-10,2;2,5;-3,1;-7,-4;2,-5;-3,-3;-5,0;0,6;-6,1;7,2;-4,4;7,-2;-8,5;-3,6;12,3;7,-8;14,-2;16,16;-6,8;12,1;34,85;1,6;-3,0;-1,-5;-3,3;5,8;-5,0;-3,4;-1,24;-8,3;9,-2;1,-7;3,0;0,8;87,5;5,-3;0,-5;6,0;-2,7;19,1;17,5;25,0;23,11;22,-11;6,1;13,7;9,19;-14,1;6,14;58,8;15,16;20,3;27,9;5,24;1,24;14,28;10,5;13,-6;9,-1;12,7;9,9;16,5;6,-1;18,-8;17,-1;7,4;7,-5;3,3;9,-12;16,1;3,8;2,0;0,-11;11,-5;0,-3;7,-2;-2,-8;-4,-2;4,-10;0,-16;14,-4;15,-13;12,4;21,-12;9,3;2,14;6,7;11,2;3,-5;15,-1;13,11;9,-7;7,-2;4,2;-1,4;5,9;14,-4;9,1;14,-13;6,-2;6,4;-8,8;-1,6;6,12;23,-6;19,6;3,10;5,2;3,1;10,-7;4,1;4,11;15,-1;6,-11;7,-3;4,-8;-7,-10;12,-9;-3,-7;5,-6;-3,-7;5,-3;-4,-11;14,-14;0,-6;4,-4;-2,-8;16,-6;9,-8;6,5;6,1;7,8;15,6;2,-20;8,-2;4,-14;7,-9;8,0;4,4;8,-7;12,-3;6,8;5,1;8,-7;17,5;12,10;-4,13;8,4;-4,8;3,6;-2,7;-5,2;-1,6;16,-3;5,-5;14,-2;9,-8;8,4;7,-1;10,-14;7,0;4,-11;3,0;5,7;-3,11;-5,6;12,0;5,7;7,-2;5,2;-7,3;-2,7;-12,-3;2,25;3,3'],
+        ['전남', '126.550,34.177;5,-3;0,-6;15,2;3,-9;3,7;7,2;9,-3;6,1;12,-6;11,3;-3,-14;-2,-2;-13,12;3,-13;-3,-2;-8,15;-5,1;-2,-5;-9,0;1,-5;-6,-3;2,-4;-11,-1;-1,-9;-5,0;-16,-9;-7,0;-10,-4;-7,4;-7,-4;2,7;-9,10;4,6;-5,3;6,5;-6,7;12,6;0,4;16,6;7,6', '126.654,34.198;14,-4;2,-5;15,-7;-6,-6;-23,-4;1,-8;6,1;5,-3;2,-14;9,3;4,-2;-3,-9;-3,-1;0,4;-5,2;-3,-2;3,-12;-6,-4;4,-6;-10,-10;-2,4;-8,0;3,3;-3,12;-6,0;-6,-8;-1,9;-6,7;2,4;-5,4;2,4;6,0;5,11;11,9;-17,10;7,4;-9,4;10,-1;5,6;-2,0;0,5', '126.890,34.217;7,-5;13,1;2,-7;-8,-4;8,-7;-4,-12;17,8;3,-1;-7,-5;4,-10;-5,-6;-2,-11;-9,-7;-4,4;-10,0;-14,-5;-3,2;3,3;-8,5;-2,6;-6,0;-6,-4;-3,-11;-4,10;-4,2;12,8;-5,2;-4,-4;-4,5;6,5;1,-3;4,2;-5,8;8,9;0,3;-4,1;14,5;5,9;8,0;0,3', '126.568,34.234;-3,-4;9,-8;5,6;10,-5;6,4;12,-3;1,-5;16,-13;-2,-6;-11,-4;-5,5;-3,-1;8,-8;5,-9;-2,-2;-16,2;0,8;-11,0;-3,-10;7,-7;-3,-1;-27,6;1,10;-14,0;-1,4;10,2;-2,5;4,3;-6,3;7,0;5,6;-6,3;-2,-5;-2,2;2,6;8,0;2,5;-3,4;-3,-1;1,7;-4,-2;-5,2', '126.839,34.312;-10,14;-24,0;-7,-3;-4,-8;-3,7;-11,6;-28,7;10,3;16,-6;9,14;15,-12;14,2;4,3;-1,9;16,11;13,-15;8,7;3,-7;7,6;6,-1;9,-13;15,9;3,-3;-2,-9;-4,-3;-5,4;-8,-5;-1,-3;7,-3;-3,-12;-11,-1;3,4;-5,7;-4,1;-4,-2;5,-6;-11,-3;-1,-4;-13,-8;-5,7', '127.030,34.340;2,4;-13,9;-6,3;-6,-7;-21,10;3,3;7,-5;11,0;4,7;-3,3;3,2;4,-3;2,3;-5,4;2,4;15,-5;1,9;2,-6;8,-7;5,0;-3,-5;3,-3;-2,-3;2,-6;14,3;7,7;10,1;0,-4;10,-1;-3,-6;6,-2;2,-5;10,-6;-7,-2;-7,7;-19,4;-6,-6;17,-4;-2,-5;-2,-1;-6,3;-12,-4;-1,-7;-6,2;-7,-8;-1,-9;-3,3;-2,14;14,4;3,8;-3,4;-9,0;-5,-1;-4,-8;-4,2;4,4', '126.694,34.398;16,-4;4,-6;6,-1;0,-3;9,-4;4,-12;-3,-6;2,-11;6,-2;1,-5;-3,-1;15,-17;-3,-5;6,-5;15,1;3,-6;-10,-11;16,-12;-7,-1;-11,6;-2,-3;-10,2;-14,13;-2,-4;6,-14;-6,0;-15,10;-14,0;-8,-5;-9,10;-7,2;4,3;-7,9;-6,0;-1,7;-11,5;-5,-1;0,4;-3,-3;-4,0;3,6;-4,6;0,13;-4,9;5,5;-7,15;10,12;9,0;7,5;2,-3;4,0;0,5;5,-1;10,2', '126.943,34.393;-1,-7;-7,-2;13,-7;0,-9;-10,-2;-9,4;-5,-4;0,-5;-7,-5;-9,2;-1,-5;-13,7;-5,-1;0,6;-19,3;-6,5;8,25;-10,9;5,4;7,-4;-3,-5;7,-3;4,8;12,-11;3,1;-3,4;2,3;4,-6;4,4;4,0;-2,-2;7,-4;-1,-4;9,3;1,-3;9,-1;4,1;8,11;0,10;8,-9', '126.833,34.437;1,-6;5,3;6,-3;-1,-10;-16,2;-4,-4;16,-8;10,7;3,-5;-4,-6;8,1;2,-11;5,-1;2,-6;-11,3;-8,-3;-14,-6;-3,-6;-7,9;-4,-5;-14,4;-12,-4;-8,-12;-5,-1;2,-6;-6,-6;5,-4;-13,4;-1,7;12,18;-22,1;-7,-3;8,14;10,5;-4,10;6,4;5,10;13,10;29,1;-2,2;4,3;15,5', '127.479,34.464;6,3;5,-1;-7,-6;11,-1;4,8;3,-5;4,2;0,9;16,-15;0,-4;16,-6;-3,-4;4,-13;-7,-8;-11,4;-19,-12;-9,-3;-5,1;0,5;7,7;-1,6;-7,2;-3,4;-4,-4;-4,0;-12,11;1,3;9,-5;9,0;3,6;-14,5;-4,-3;-3,3;-4,-1;-8,-6;-2,3;8,4;-6,16;3,7;12,-5;6,-7', '127.217,34.495;14,-10;-1,-3;5,-6;-13,-21;-4,-18;-6,-2;-3,-6;-42,6;-6,-1;2,-5;-5,-2;-4,4;-10,-2;-3,-9;-4,8;-12,3;-1,5;-8,3;0,9;-7,0;-2,-6;-8,1;1,7;6,5;-13,16;3,3;5,-5;4,1;2,5;6,1;4,4;-1,4;-5,1;10,5;3,0;4,-12;8,1;0,-6;6,0;5,2;2,5;8,-2;6,2;16,11;4,-1;6,4;7,-1;3,-5', '127.466,34.544;7,0;6,-8;-6,-6;-13,0;-1,-4;12,-3;5,-8;-9,3;-9,-4;7,-6;0,5;7,-4;7,1;6,-5;2,4;4,-1;8,-5;3,-8;4,-3;-13,-8;-4,1;2,3;-2,2;-5,-6;-7,-1;-7,4;-10,-3;3,-4;-5,-1;-1,2;-4,-2;-4,9;-8,5;8,6;9,3;0,4;-6,1;4,4;-8,6;-7,-1;-7,4;9,7;5,11;7,4;-2,2;6,2', '127.770,34.530;10,-10;2,-8;-15,-2;11,-5;8,3;7,-6;-1,-5;7,-1;-9,-9;-19,0;-1,4;-3,-2;-4,2;6,1;4,8;-6,-4;-13,3;0,6;-7,-3;-12,1;-1,3;7,4;-15,6;6,11;-12,-4;-9,7;-8,1;-7,8;16,-1;14,11;14,4;18,-2;6,-11;-2,-5', '126.252,34.584;6,3;2,-2;19,-1;2,-4;-2,-2;12,0;0,-6;13,-1;6,-8;-9,-6;10,-6;4,-7;10,-4;2,7;12,5;-2,-9;8,-1;0,-4;9,-6;-3,-4;11,-3;6,-10;9,-3;0,-4;6,-4;-10,-3;0,-5;12,-15;-6,-3;-3,7;-6,-2;-6,2;-6,-4;3,-8;11,-2;-2,-7;-3,1;-9,-8;8,-14;-13,-10;-1,-6;-9,-7;-1,-5;-6,-1;2,-11;-4,-4;-5,0;0,-5;-3,1;1,2;-7,8;8,1;-6,6;0,2;5,1;-4,1;2,5;-5,4;-1,-6;-8,-3;3,-16;-11,14;-2,-1;5,-11;-7,2;-1,5;-5,0;-1,-6;5,-6;-8,-3;8,-3;5,4;2,-6;-7,-4;6,-3;5,4;2,-4;-4,-1;3,-7;-4,0;-3,-4;-4,-1;-6,5;-3,-4;3,-4;-3,-2;-9,8;5,8;-1,8;6,0;2,3;-6,3;-9,-3;0,5;-12,1;-5,-10;6,-3;1,-6;-12,3;-3,-3;-6,1;-7,-9;-4,-1;-5,5;-1,-3;-9,-4;-12,5;-6,-1;-3,-3;3,2;7,-2;5,-8;-4,2;-7,-4;-15,-1;-8,-8;1,10;-8,-6;-9,-1;-8,5;1,4;7,3;-3,1;-5,-3;-1,4;-9,0;0,-7;-4,-2;-12,2;2,5;4,0;1,2;-7,0;7,3;-3,5;8,4;1,7;-9,0;-4,-2;1,-3;-2,4;-3,-6;-11,3;-6,14;-10,7;-10,17;5,4;4,-1;-5,4;8,5;-5,5;22,13;5,-5;5,-1;-11,17;7,5;16,4;5,6;14,7;13,3;4,7;-2,3;17,19;4,-3;-5,-3;-2,-12;4,-2;13,2;3,6;-4,5;-4,-2;-2,5;14,7;11,-1;1,3;-12,8;4,1;3,5;6,-3;1,11;2,-5;8,1;15,26;-7,6;-4,-4;0,11;5,5;-7,3;3,3;9,2', '126.058,34.628;17,-2;14,-18;11,0;3,-3;-5,-8;13,-8;-8,-6;2,-4;-6,1;3,-6;-6,0;-4,-5;6,-3;4,-8;-3,-6;0,3;-16,1;3,-10;-9,-6;-11,-3;-3,3;0,-5;-7,-5;-14,1;-2,3;-9,-3;-5,6;3,7;16,-6;3,3;-2,5;15,3;-4,3;3,3;-7,2;-5,-2;-9,3;-5,-6;-7,1;4,8;13,4;20,-6;7,13;6,1;4,8;4,-1;2,4;-12,0;-10,24;-5,4;-13,-2;3,18;3,2', '126.017,34.636;13,-1;9,-5;0,-12;-6,-7;13,-9;9,3;1,-2;4,-16;4,-4;-8,-15;-6,3;-8,-3;-1,4;-7,0;-5,-7;-10,-1;-1,8;4,2;-4,2;-3,9;4,6;1,-3;7,4;-7,8;-9,-4;4,6;-4,6;6,10;-7,13', '126.160,34.669;10,-7;5,2;2,-4;-3,-4;6,0;1,2;2,-4;4,-2;-4,-8;5,-2;-3,-4;15,4;1,-7;-20,-5;-7,-8;-4,0;-2,5;-5,1;-10,-4;-1,-4;-14,-1;-8,-6;-8,2;7,6;-7,8;7,6;3,7;-8,4;-2,-4;-8,4;-4,-1;0,4;4,-3;4,7;9,-1;3,8;4,-2;16,14', '127.786,34.712;5,-9;-2,-4;-5,4;-8,-1;5,6;-2,4;-5,-8;-3,7;-7,-1;7,-8;-8,4;-4,-2;7,-10;8,5;5,-2;3,-8;-6,-8;7,-9;7,-2;3,2;2,-5;6,1;-7,-3;1,-4;12,0;-1,-3;-8,-3;0,-9;-4,-2;3,-2;3,-12;-4,-2;-4,2;2,-6;-4,-7;2,-6;-4,-4;14,-5;0,-6;6,1;-4,-9;-14,-3;-12,5;-5,-3;-9,6;-15,0;-11,12;0,6;-19,3;-7,7;13,17;-8,5;-3,-1;-2,1;7,3;5,10;5,0;16,11;7,13;11,8;-9,10;2,10;-4,6;-5,1;-10,16;3,3;16,-3;25,-11;6,-4', '125.970,34.726;9,-10;3,6;9,-3;0,-8;9,-8;13,0;1,-2;0,-3;-4,-1;-3,-12;-19,-6;0,-5;-9,-2;-1,-9;-13,-7;-11,3;3,10;-2,4;-6,-1;0,-4;-10,-3;-5,6;-1,8;-6,0;-3,-9;-3,1;2,8;-7,-1;3,10;-5,-2;0,11;2,14;18,5;13,-1;1,7;13,15', '126.105,34.767;20,4;10,-15;9,-4;6,1;0,4;7,1;6,-1;5,-5;6,1;-2,-4;-5,-2;9,-5;4,-17;3,-1;-7,-8;2,-7;-3,-8;-9,-1;-8,4;-12,-3;4,13;-11,7;-1,3;4,3;-5,2;-13,-5;-6,-9;-8,3;0,4;-12,-1;-15,-5;-3,-10;-5,3;-1,4;7,7;-10,15;0,7;5,1;-2,4;8,4;-5,13;-9,1;-4,4;5,-3;10,2;0,-4;5,0;5,3;0,8', '126.116,34.882;8,-3;7,2;0,-5;7,-1;5,6;5,-9;7,-3;2,-8;-21,1;-3,-2;2,-7;12,-4;3,-6;-2,-4;-8,-3;2,-9;-5,0;-4,5;-9,4;-4,-2;-5,-8;2,-9;6,-4;-4,-13;-11,1;-6,-5;-8,1;-3,5;5,1;0,3;-7,11;-9,2;-9,-6;9,-15;-4,-4;-11,15;-7,0;-3,5;-8,1;-4,11;5,2;2,-6;9,0;7,-9;14,6;-6,4;2,6;-16,19;14,3;9,8;25,-9;7,1;5,7;-10,7;-1,14', '126.294,34.850;-3,5;-14,1;-14,-16;-11,1;-11,7;-14,-1;-1,3;7,15;9,-6;18,-1;5,2;5,13;4,-9;5,-1;2,24;6,0;6,-6;10,6;-8,14;-4,0;-10,9;16,12;8,-2;-1,-6;9,-6;5,-2;7,6;11,-3;5,-7;9,-3;-1,-12;-4,7;-8,-1;-2,-6;-9,5;0,-7;4,-6;-13,4;-4,-5;13,-5;-12,-6;11,-6;13,3;19,0;6,-8;4,2;2,-3;2,-12;-6,-3;0,-4;6,3;2,-6;-7,-2;1,-7;-5,-1;-12,-9;-6,4;-6,-2;-11,6;0,3;9,2;1,7;6,-1;3,2;-2,7;-5,-3;-2,1;-3,8;-13,2;-5,-4;-4,7;-9,1', '126.063,34.933;5,4;8,-3;3,-3;-4,-7;1,-3;6,-2;9,2;-8,-5;1,-4;7,-1;3,-3;5,2;-13,-10;-2,-4;6,-6;9,-1;-6,-5;4,-4;-2,-3;-3,1;-6,-2;-7,5;0,-8;5,-9;-16,0;1,-6;-19,-3;-6,-7;3,-3;-5,-1;-10,14;-12,4;5,10;-7,-8;-10,-5;-10,6;-5,-2;-5,2;-5,-2;-6,1;6,4;-5,6;-5,-3;-5,1;1,4;6,-2;5,3;6,-3;4,3;5,10;5,0;8,11;8,11;-2,3;9,-5;9,2;5,6;-2,5;5,-1;1,-8;14,1;6,9;-5,18', '127.738,34.940;0,-8;27,0;19,-16;0,-29;-21,5;-1,10;-20,4;18,-3;1,5;-17,-1;-3,2;-6,-1;4,0;-2,-2;-32,7;-1,16;11,4;0,5;9,9;8,5;8,-6', '126.135,35.026;4,-4;4,3;5,-4;6,2;6,-5;6,3;0,-6;-4,-5;4,-2;0,-4;12,-7;2,-22;-16,-12;3,5;-5,4;-8,-4;-4,3;-6,-2;0,-13;-9,-7;-8,0;-2,-2;-1,4;4,0;8,16;-2,23;10,-3;1,2;-12,13;-11,-1;-2,-4;-14,0;-8,6;2,5;7,-3;6,4;2,9;9,0;4,4;-3,2;2,2;6,-3;-1,3', '126.056,35.075;1,2;-9,4;-3,-1;-3,5;14,11;-7,7;21,0;11,5;31,26;4,5;-2,4;4,-2;20,3;5,-3;4,5;17,0;-7,-3;-9,1;-7,-8;-17,-1;-7,-19;2,-4;-3,-15;6,-5;-2,-7;4,-4;-22,7;20,-11;-13,-7;8,-9;-15,-4;-1,-9;-5,0;-1,3;-21,9;3,10;-7,-3;-3,2;-7,-1;3,-13;-5,2;2,4;-3,3;-7,-2;-7,5;-5,-2;1,6;16,-3', '126.450,35.428;19,-3;7,4;4,-8;12,-10;-1,-16;-14,-9;6,-1;3,-7;11,-5;-3,-23;3,0;7,9;9,3;8,-14;-7,-21;7,-2;2,-10;7,-3;0,-4;3,-1;18,7;13,-4;9,0;4,-6;8,-3;4,17;-8,-1;4,13;13,0;6,6;22,-15;19,-1;2,5;-3,2;9,1;13,23;20,-7;6,7;7,-1;6,15;17,2;9,10;1,6;-2,12;-8,5;14,3;13,13;5,1;-2,19;-8,5;-6,8;3,4;8,-2;16,16;17,4;10,-3;22,1;0,15;9,3;5,-1;3,-6;12,-2;-3,-16;11,4;19,-4;11,-6;3,-5;13,-3;3,-5;5,-2;-8,-6;7,-5;-1,-9;5,-1;1,-5;7,1;4,-6;-3,-8;16,4;-3,-6;5,-5;19,2;9,-2;13,5;-6,20;1,8;11,-1;3,10;10,3;5,12;0,11;3,1;11,-6;10,6;11,3;2,-33;8,-1;7,-6;-7,-20;2,-5;-5,-3;-15,1;0,-5;13,-11;-1,-4;10,-3;9,6;6,-7;0,-6;7,-5;-6,-8;5,-6;-3,-6;3,-5;-8,-4;-10,4;-1,-11;-8,-7;8,-5;11,0;6,-6;12,0;25,-12;21,4;4,5;15,1;2,6;14,13;25,9;-1,-11;19,-10;8,1;5,13;5,5;11,-2;24,-21;30,2;23,-9;13,2;8,8;23,7;22,-10;4,-8;5,-2;8,5;0,6;16,15;12,23;10,7;10,6;3,-3;10,0;17,4;7,-1;8,-6;16,0;15,-11;7,-2;7,-9;10,-2;1,-6;25,-9;10,-10;0,-14;7,-4;12,-23;14,-6;5,-12;-2,-8;6,-7;2,-10;0,-12;-4,-6;4,-15;-3,-1;30,-31;11,-1;30,-24;6,-10;2,-23;19,-19;20,-9;7,-13;22,-7;7,-20;14,-14;1,-9;-7,-21;-16,-13;-5,-10;-6,-7;1,-2;7,2;7,-6;1,-20;-24,1;-5,14;14,9;-2,4;-21,-7;-20,-19;-10,-4;-5,-13;-14,11;-10,1;-9,-19;8,-9;-32,-19;-15,18;32,7;-33,-4;-6,11;-2,-3;-1,6;-15,7;-19,-4;-1,-3;0,-3;1,3;11,0;23,-24;-24,-20;14,-21;8,4;-8,-4;4,-3;3,-1;-1,3;3,1;10,-10;13,2;0,-7;-9,2;0,-6;9,-7;26,17;8,-8;10,8;15,20;4,-6;21,0;8,3;15,-11;-3,10;24,2;9,-1;3,-6;-1,-19;-7,-6;0,-8;6,-1;-7,-4;2,-15;-10,-2;-4,-8;2,-6;-12,-10;9,-14;-2,-8;5,-3;-4,2;-5,-6;9,-5;-2,-4;-5,-3;-17,3;-1,-10;-27,-9;-7,1;2,3;-4,3;-12,7;-2,-2;-9,10;1,4;-10,4;-1,7;-5,-1;-3,-6;3,-4;-5,-2;-13,-20;3,-18;-17,6;2,5;-3,1;-4,-5;1,-5;-5,2;-3,-3;1,-4;13,-7;-6,-5;1,-4;9,-4;2,3;5,-3;-11,-3;-9,5;-2,-2;16,-13;1,-11;-4,-10;7,0;4,3;2,-2;-3,-4;-7,0;7,-2;-5,-2;-2,-6;10,-2;1,-7;-8,-1;-2,7;-9,-3;0,5;-10,8;-27,9;-7,0;-6,-4;6,-17;-6,5;-10,19;-6,4;-5,0;-1,10;7,2;4,4;-14,7;3,12;6,0;-3,2;4,4;3,-2;11,1;7,-5;-9,10;-8,-3;-1,8;-5,-1;1,-5;-6,-2;4,13;-8,-3;0,2;3,7;3,-1;9,5;-3,8;6,-4;9,3;4,5;-2,3;6,1;-2,5;10,-1;2,4;-8,3;4,6;-5,10;-3,2;-3,-8;-7,-1;3,9;-3,5;-12,3;4,4;6,-2;1,4;-12,13;2,6;-4,5;-11,3;-3,-4;-5,0;-11,5;-4,-1;3,12;12,10;5,12;-9,-3;-8,4;-3,13;-4,2;-1,19;-5,-6;-23,1;0,-7;3,0;1,-4;-4,-6;2,-9;-6,-6;-19,3;-20,-8;-7,-1;-4,6;3,4;-3,-1;-3,-9;-7,-4;-9,1;-5,6;6,-10;-17,-4;-11,3;-8,9;-14,-2;-14,4;13,-8;16,-4;9,-12;8,2;19,-6;7,4;1,-3;-9,-3;-5,-6;-18,-6;0,-7;-4,1;-2,-5;4,-2;-6,0;-1,-9;7,1;10,-9;-6,-10;-17,-6;-7,-9;6,-9;0,-6;14,-8;-4,-1;2,-7;6,-4;5,0;5,-3;-5,-1;1,-2;18,-9;7,-12;5,0;-7,-3;2,-3;12,3;9,-5;-4,-10;12,6;8,-6;5,3;5,-7;-1,-4;16,-5;0,-7;-13,7;-4,-8;-4,0;-5,8;-5,-3;3,-6;12,-5;9,1;13,-4;-2,-6;3,-11;9,-10;2,-12;-6,0;-5,-3;-11,-12;1,-4;-7,5;-4,-1;0,-4;-14,7;0,10;-4,1;-5,-4;4,-4;-12,-7;-12,6;0,6;-13,-6;-9,7;-16,-3;-1,-6;5,-5;7,4;3,-1;-5,-10;-8,-5;0,-4;13,-4;5,2;4,0;-3,-2;2,-1;6,2;-6,-4;3,-2;11,5;-4,-7;6,3;5,-3;-11,-7;8,-2;1,-3;-1,-2;-7,2;-5,-8;3,-8;5,-1;-9,-2;9,-4;-6,-2;-11,9;-10,-6;3,-3;-2,-6;-11,-1;-5,5;-4,-5;-9,-1;15,-15;-4,-6;-4,2;-2,-3;-3,6;-7,-8;-12,12;-5,-2;-1,-6;-4,-6;0,6;-5,-1;0,5;-4,0;1,-7;-7,-2;-3,-3;-6,1;1,-4;5,1;6,-6;-4,-4;-9,6;-6,-7;3,-3;2,3;14,-6;3,-8;-2,-4;-10,-3;-2,4;-4,-4;-10,8;-6,-1;-1,5;10,-1;1,2;-6,7;-8,-4;2,7;-6,-2;3,8;-8,1;-12,9;-4,-3;-8,4;5,10;9,-1;-4,4;4,2;-2,5;-22,12;-4,7;-11,1;0,-7;6,0;-18,3;2,7;-9,1;-4,9;-6,-10;-5,3;-1,-2;3,-9;-4,0;0,4;-13,11;-17,-1;-6,-12;-5,7;-13,-2;-2,2;-1,-5;-5,0;-17,8;-5,-1;-2,13;-9,6;1,13;15,13;7,1;-3,4;11,6;-1,6;6,10;2,-6;8,-3;12,3;-3,9;5,7;0,17;10,6;6,10;5,2;2,6;4,-3;28,7;5,25;10,3;1,4;-7,6;4,-1;-1,8;8,2;3,10;8,0;4,4;6,-4;6,7;6,-1;-4,-7;5,-5;-2,-7;7,-3;-7,-9;-2,-13;7,-4;0,-3;21,0;8,-3;6,6;-1,11;8,8;5,17;12,4;-1,6;-6,-3;-4,2;-6,20;0,17;-11,1;-12,-3;-7,-7;-4,-12;-7,5;-8,-2;1,4;-7,4;-8,-10;-12,10;0,6;-8,11;-14,-1;-21,-20;2,-7;-5,-12;-21,-24;-7,-3;-35,1;-8,9;-11,-1;-10,-8;-7,-16;-24,-12;-16,-2;-5,-7;1,-5;-17,-16;-8,1;-10,-8;-14,-3;-30,3;-17,-3;-10,6;10,-8;27,0;0,-8;15,-7;0,-3;-12,-1;3,-6;-7,-4;0,-11;-14,-9;7,-5;12,-3;9,4;-4,-15;-5,7;-9,0;-3,-15;3,-7;-4,0;-10,-30;-7,-1;1,-5;-5,-6;6,0;-6,-1;7,-8;6,-1;2,-17;-3,-1;-1,5;-7,3;-6,-6;1,-4;-7,0;-10,14;-4,0;-1,-5;-3,1;0,-2;3,-13;6,-6;-8,-6;0,-4;-10,0;-4,6;-54,3;8,-7;8,-16;-2,-11;-10,14;-7,3;-3,-5;-2,5;-19,13;-1,-4;-5,5;-9,-5;-11,1;-3,4;-8,1;-2,3;3,11;-16,-1;-4,-6;4,6;-6,1;1,8;10,4;-6,16;1,13;-5,4;5,16;-1,12;6,6;-5,1;-1,5;-1,8;5,7;-9,9;4,5;-1,4;-6,2;-5,7;4,3;-3,15;-6,-9;1,-12;-5,-6;-4,-23;3,-9;-4,-21;5,-6;-11,-1;3,-23;5,-4;-8,-4;1,-4;-6,1;-14,-6;10,-13;6,-1;-4,-3;1,3;-4,0;-23,-29;-6,3;-10,-6;-10,1;-18,-14;-8,0;5,-6;-1,-5;-3,0;-10,11;-7,-7;-6,3;-1,-5;-4,0;2,-5;-4,-1;4,-3;-13,3;-7,-10;-5,4;-7,-4;5,-3;1,-6;-11,-7;3,-7;7,0;-3,-14;2,-6;-18,-10;7,-6;-9,-8;4,-4;-3,-12;5,-4;-9,-2;-11,7;-27,2;-14,-19;-14,-1;-3,-8;-6,-1;0,3;-5,0;-1,13;3,4;-7,6;9,5;6,10;-5,7;-6,-2;6,3;-2,19;-9,4;-9,0;-3,-8;-8,3;-16,-12;0,3;-4,-2;-6,13;4,1;7,-8;5,4;-5,6;3,-2;8,2;-11,8;5,3;-8,2;8,5;-6,-1;-3,3;12,2;13,-1;-3,8;-5,2;3,9;-2,-1;-3,4;18,-3;12,9;-9,13;6,7;-7,7;-7,-4;-2,-5;-14,2;-2,-8;-6,1;-10,14;-10,7;9,6;4,-6;4,-1;5,3;-10,7;4,11;-5,3;-4,-1;-7,7;0,5;8,0;2,3;-6,5;5,7;-6,0;-3,5;15,5;-14,16;-15,-1;1,5;17,5;-17,7;-9,-4;4,3;-4,6;2,6;-7,5;-9,-1;-5,4;3,-11;-16,0;1,-8;-17,-7;-8,7;7,4;4,8;-4,2;-2,9;-20,-2;-8,10;-4,-3;-17,6;-6,-4;-14,-1;-8,6;3,3;-4,-2;-1,2;9,11;-14,2;0,9;-4,2;-3,-9;-12,3;0,5;8,5;-8,7;-17,-3;-4,3;5,-1;6,4;10,-3;4,6;-3,4;9,-1;0,6;4,2;-4,7;-4,-2;-1,-4;-7,0;-17,11;-1,4;7,-2;1,5;-8,5;3,5;-8,6;5,9;0,3;-5,3;6,5;-2,17;3,7;3,-5;6,0;4,14;6,1;-6,9;11,31;13,4;12,-9;-3,-5;6,-2;3,5;8,-8;7,-3;2,-4;-5,0;2,-15;8,-3;9,-8;2,-5;-3,-5;11,-6;11,5;1,7;6,9;9,5;4,10;-28,12;4,7;4,0;-3,2;9,-1;5,3;0,5;-8,-4;8,6;1,9;17,5;7,-2;20,6;9,0;16,5;-9,16;-15,-7;-15,1;3,-5;-13,-5;-13,-2;4,7;-10,-9;-13,2;-3,8;-16,7;8,8;2,-4;5,4;-5,1;8,6;12,17;5,1;-3,1;5,-1;1,8;9,1;4,4;11,1;-17,26;6,11;-9,3;-5,-5;7,17;-3,5;6,-2;4,2;4,11;-14,11;-2,6;10,7;-7,1;-4,11;6,18;-14,6;1,17;-7,3;0,8;-7,-6;-1,-11;4,-7;-9,-3;-2,-3;1,-5;8,-1;5,-5;-7,-15;7,-2;-7,-8;4,-9;-2,-4;-15,2;-3,-5;-20,-1;0,12;-4,3;-4,-2;-3,3;-8,-5;-4,1;-1,6;4,0;11,9;-12,6;-2,7;-6,2;-6,8;3,8;6,3;1,8;8,3;0,-3;6,-5;8,-13;18,6;7,10;6,2;1,8;-18,4;-7,-6;-2,2;58,31;-1,13;-8,12;-23,-6;-1,-5;-4,1;-5,8;-1,3;6,3;-4,3;-9,4;-6,-1;-3,3;9,2;4,8;-10,16;-12,1;-6,-2;0,-9;-5,-2;5,-5;-16,-9;1,-2;12,-2;1,-3;-9,-10;-9,-3;6,5;-8,5;2,3;-4,5;-6,2;-4,0;-5,-8;-16,-1;3,-11;10,-4;1,-4;-9,-5;0,-7;-10,-9;-6,-1;-6,15;-5,-9;-9,-1;-3,3;0,3;5,3;-3,2;1,7;-2,3;7,6;-2,9;-10,5;-14,-2;0,-2;-10,9;-17,-5;-3,9;-6,-3;-5,8;-6,-5;-2,5;3,2;2,9;-8,8;2,8;14,7;5,-2;4,5;8,4;20,-10;8,4;14,-8;4,2;15,-4;5,5;3,-8;3,2;-2,8;-17,7;9,22;7,2;-3,4;3,4;5,3;7,-1;2,5;6,-14;28,2;1,-10;13,-1;10,15;-5,8;8,-1;12,11;1,-21;-6,-9;-1,-10;-10,-11;5,-6;-3,-10;11,-1;10,8;-2,-13;-9,-1;3,-9;4,-2;1,4;11,-4;2,4;3,-1;-1,-13;5,-3;13,16;-2,4;7,5;4,-1;-8,-19;7,-2;6,11;7,-5;-1,-5;6,-4;-11,-9;4,-3;-7,-2;-5,-5;11,-1;-2,-10;5,-5;7,2;6,-2;10,0;-9,12;2,5;24,14;8,14;6,2;-22,12;21,4;8,10;-19,6;-24,1;-19,30;-7,-3;-7,8;-6,8;0,9;-8,-2;-9,11;-7,1;1,8;-6,7;18,6;-3,8;10,11;-2,3;-23,-10;0,-6;-12,-2;-4,-3;-1,5;5,18;-4,-1;2,-6;-5,-2;-14,-1;-6,4;3,7;-2,2;-2,-7;-14,1;-3,12;11,28;5,2;8,-8;7,-1;-6,19;25,11;-14,-6;-8,3;5,9;9,6;11,0;3,-3;19,1;-2,3;-4,0;0,5;5,2;7,12;-2,6;2,16;10,16;-1,9;5,3;5,13;7,0;0,-6;3,2;15,0;7,-7;14,-1;5,-8;-4,9;-15,1;-12,15;-6,2;-4,17;-5,3;1,4;8,5;-8,-1;7,9;-3,4;13,9;-10,7;9,-6;4,3;4,-4;12,4', '126.478,34.739;-14,-2;-7,-9;-7,5;3,4;-4,1;1,6;-10,-6;-10,1;1,4;-5,1;-7,-7;6,-7;-1,-2;-23,4;-3,1;6,-2;0,7;-8,2;1,-5;-5,-1;-4,-8;75,-17;7,8', '126.846,35.068;2,4;9,7;15,-5;13,8;7,-4;3,3;10,0;8,8;8,3;11,-18;22,0;9,13;26,8;-3,11;3,4;11,4;5,8;6,2;-3,32;3,10;10,1;0,6;-21,16;-9,-3;-5,3;-4,-5;-8,2;-2,-6;-4,1;-9,12;7,9;-16,14;2,9;-3,4;-16,13;1,5;-5,5;-8,1;-6,5;-11,0;-14,-11;-11,1;1,4;-17,-6;-3,-6;-12,-4;-4,1;-9,-8;-10,3;-1,-6;-19,-8;-1,3;-9,-1;-20,10;-19,4;-2,3;9,20;-3,2;-18,-8;-5,2;-18,-30;2,-4;-3,-7;-7,0;-8,-4;-16,7;-9,-12;-1,-12;-5,3;-19,-1;19,-20;-2,-3;-16,-5;0,-12;-4,-5;-5,-1;8,-3;-1,-23;5,-8;6,2;6,-4;-2,-4;2,-2;15,3;1,4;11,-5;9,6;4,-4;7,2;12,-4;5,6;16,-12;5,-8;8,-2;3,-12;6,-9;-14,-2;-4,-3;4,-7;3,5;6,1;1,-8;5,-3;10,1;13,7;6,-3;4,-6;13,1;4,7'],
+        ['광주', '126.754,35.237;2,-3;19,-4;20,-10;9,1;1,-3;19,8;1,6;10,-3;9,8;4,-1;12,4;3,6;17,6;-1,-4;11,-1;14,11;11,0;6,-5;8,-1;5,-5;-1,-5;16,-13;3,-4;-2,-9;16,-14;-7,-9;9,-12;4,-1;2,6;8,-2;4,5;5,-3;9,3;21,-16;0,-6;-10,-1;-3,-10;3,-32;-6,-2;-5,-8;-11,-4;-3,-4;3,-11;-26,-8;-9,-13;-22,0;-11,18;-8,-3;-8,-8;-10,0;-3,-3;-7,4;-13,-8;-15,5;-9,-7;-2,-4;-24,-8;-4,-7;-13,-1;-4,6;-6,3;-13,-7;-10,-1;-5,3;-1,8;-6,-1;-3,-5;-4,7;4,3;14,2;-6,9;-3,12;-8,2;-5,8;-16,12;-5,-6;-12,4;-7,-2;-4,4;-9,-6;-11,5;-1,-4;-15,-3;-2,2;2,4;-6,4;-6,-2;-5,8;1,23;-8,3;5,1;4,5;0,12;16,5;2,3;-19,20;19,1;5,-3;1,12;9,12;16,-7;8,4;7,0;3,7;-2,4;18,30;5,-2;18,8;3,-2'],
+        ['경북', '129.450,35.651;-11,4;-4,-3;-2,5;-5,-1;-17,8;-8,-1;-3,5;-18,3;-9,-2;-9,10;-10,0;-14,-9;-6,0;-6,-11;-17,2;-7,-4;-1,-7;-7,-6;-13,8;-13,-1;-10,4;-4,5;7,31;-6,10;-23,3;-2,4;-8,2;-17,11;-9,-6;-17,9;-5,-8;-16,-1;-5,6;-10,4;-7,-3;0,-5;-2,-3;-2,-2;-7,2;-4,-6;-10,0;-23,-5;-13,-10;-7,-11;3,-5;-6,-6;0,-9;14,-14;0,-5;-5,-3;-7,5;-22,6;-10,-19;-10,4;-6,-1;-3,-5;-15,-10;-20,-11;-22,7;0,5;-20,14;-26,6;-26,-12;-8,6;-6,-3;-1,-10;-9,-13;-20,-19;-11,7;-10,-1;-14,-7;-7,0;-8,-16;-9,-6;-18,3;-11,-2;-20,9;-5,-1;-8,6;-9,-4;-12,0;-8,5;-6,11;-15,2;-10,-2;-8,4;-12,-5;-7,-8;-6,2;-28,-7;-30,13;-4,9;-8,1;-2,12;-22,9;-2,20;2,16;-6,3;-4,11;3,9;5,11;-3,3;2,6;-6,10;33,17;4,7;7,-2;10,3;8,-6;4,5;18,2;3,-9;-5,-5;7,-7;-3,-8;6,-7;4,-1;7,5;15,1;1,3;17,10;7,-2;12,2;0,5;8,5;-2,9;5,4;1,12;-9,13;-3,21;10,7;7,-2;18,12;-9,20;10,9;6,0;2,11;-5,10;4,1;11,-7;14,7;9,8;1,8;-3,4;3,10;-3,8;-1,9;3,2;-3,6;-14,7;-6,10;7,14;-6,12;5,4;3,13;-15,12;4,8;-8,10;-9,5;-17,3;-7,7;6,11;-3,7;7,8;0,14;8,9;2,8;9,-2;4,4;2,6;-6,7;21,12;1,7;7,-6;-1,-11;3,-1;12,10;23,-15;13,0;14,6;6,8;11,2;5,11;13,5;2,10;-2,9;8,8;31,-2;2,12;8,7;-10,20;-9,8;2,8;-7,1;-5,6;-12,2;-9,6;-16,2;-3,3;-8,-1;-10,-6;-9,-1;-1,-9;-9,-10;-19,4;-5,-2;-12,10;-5,0;-7,-9;-11,7;-14,-3;-4,2;-13,-1;-8,3;4,7;-6,5;-4,-2;-8,3;-7,-2;-3,-5;-12,13;-7,-4;-4,1;-10,-10;-4,1;-3,7;4,8;-3,2;4,2;-4,11;8,6;-2,3;2,10;-5,4;-27,9;-10,-1;-4,8;-19,2;-6,-5;-17,0;-7,17;-10,4;-7,-2;-3,5;-8,3;-7,-1;-4,3;-15,1;-19,7;-2,9;-19,6;-14,-13;1,-9;-6,0;-5,-6;-10,0;-5,-5;-3,-7;4,-4;12,-8;-5,-7;0,-8;-5,-2;4,-4;-2,-8;6,-9;10,-3;7,-16;26,12;5,-1;6,6;7,-1;1,-4;-6,-6;5,0;4,-4;-1,-4;5,-7;0,-8;6,-5;4,-11;10,7;3,8;7,1;14,-6;12,-17;8,-1;-5,-12;-8,1;-4,-5;3,-6;6,-4;-1,-10;5,-2;-4,-8;6,-9;9,-6;-1,-16;5,-4;1,-7;-5,-19;5,-11;14,9;4,-4;7,-1;4,12;24,2;3,4;3,-2;3,-4;-2,-6;4,-2;-5,-7;1,-7;-6,-15;-2,-13;16,-8;4,-6;-22,-5;-16,-20;-10,-3;-3,-4;-17,-1;-8,-5;-8,-1;-4,-11;-6,5;-4,9;-14,5;-2,-5;3,-13;5,-4;-1,-23;-5,-11;-21,-17;-6,-20;-6,2;-5,9;-7,-4;-6,3;-3,-3;-7,5;-3,10;8,5;3,20;-22,9;-4,-8;-8,0;-3,-3;-14,-4;-18,-27;-8,-1;-15,-34;0,-13;32,-1;34,-5;19,-7;4,-6;8,-4;2,-12;-13,-12;-29,0;0,3;-20,0;0,-3;-5,0;0,-3;-8,-4;-25,-39;8,-12;41,-22;3,-11;-3,-10;-10,-8;-10,-1;-53,13;-7,-5;6,-23;15,-14;25,-18;3,-10;0,-6;-13,-15;-16,-7;-7,2;-3,16;-10,16;-3,1;-11,-1;-8,4;-6,-2;-18,8;-8,1;-2,-5;-17,1;-2,-5;-15,-4;-3,5;-17,7;-6,-4;0,-10;-6,-2;-29,5;-4,7;-12,7;-24,-4;-1,12;4,7;15,0;5,7;21,4;0,13;-5,11;2,11;-5,11;1,6;-4,2;-5,14;-24,11;-3,7;2,7;-5,3;0,4;-5,2;-16,-2;-9,5;-7,14;1,19;-4,3;-8,-1;-14,8;-6,-1;-7,6;-14,4;-9,-7;-6,0;-3,-4;-22,6;-19,-7;-14,8;-15,22;-8,-7;-11,3;-3,5;-9,2;-9,-7;-16,1;7,8;-4,6;1,9;-7,4;-4,7;1,3;-26,-6;-9,6;-3,10;3,7;3,5;-6,4;0,10;24,12;5,8;-9,8;-6,21;-6,2;3,7;-17,10;3,5;-3,7;1,14;6,5;2,8;18,3;3,8;11,7;13,-5;6,2;25,19;1,13;-4,7;11,13;-4,10;2,5;21,11;-1,18;10,8;-7,4;0,6;-7,6;1,7;-9,10;6,8;-3,2;15,2;5,7;12,2;14,-2;15,-13;19,7;-7,5;-1,10;-8,2;-3,11;-9,11;6,3;4,9;6,0;1,5;-14,5;-7,6;-7,-1;-10,5;-9,-6;-6,1;-3,-4;-10,1;-4,-5;1,-4;-7,-5;-11,2;-5,5;-6,0;-2,10;-9,2;-7,9;-23,8;-4,15;-14,-12;-7,-15;-22,3;-9,-3;-6,20;1,7;-6,9;5,8;4,2;3,10;13,6;4,7;13,3;8,14;-7,11;-4,0;4,9;-8,11;-13,2;3,2;-2,8;9,3;10,16;0,2;-10,0;2,6;-3,11;10,21;-4,5;4,9;-1,5;-6,2;1,5;4,5;9,0;9,5;8,9;-3,6;-1,15;-26,9;-6,6;3,8;-3,8;-10,9;-8,3;-15,-1;-7,4;-6,-3;-8,7;-11,3;-7,5;-2,9;2,7;20,6;3,5;11,0;9,-5;9,5;8,1;-8,6;-2,5;3,6;-4,3;14,2;13,19;6,2;2,-10;7,-7;1,-11;17,-3;5,-11;7,-6;1,-8;5,2;-1,12;8,4;4,14;-2,8;5,6;0,6;-7,2;-2,14;-12,-1;-5,10;-13,4;-9,0;-3,-3;-14,3;8,1;5,8;7,3;35,-3;5,15;16,2;-1,12;5,3;4,14;13,-6;7,-9;9,-4;15,-1;7,11;6,2;6,-8;11,-3;17,-11;21,0;3,4;-5,10;-36,26;0,7;13,16;1,11;9,11;-1,12;4,2;2,10;7,0;7,-4;11,-9;-1,-5;6,-2;3,0;1,7;13,3;3,14;20,4;4,3;0,5;8,0;11,-11;18,0;14,-5;30,-5;2,7;-6,28;3,3;23,-5;2,5;-5,5;1,8;4,2;3,7;40,-16;5,-11;9,-10;20,-12;0,-6;18,0;19,-5;11,-10;4,0;15,12;38,-2;11,12;2,10;8,4;7,10;-1,16;-12,10;-12,3;4,8;-1,4;11,11;7,14;-3,13;18,7;3,13;4,4;10,6;8,0;1,5;21,8;-1,3;9,5;0,9;28,5;12,6;2,8;14,10;2,6;-8,9;3,3;10,2;6,8;23,-1;1,10;14,-4;1,-4;10,-4;5,11;14,13;6,-4;18,-2;7,-6;6,0;11,-12;9,-2;10,5;16,-4;19,-12;1,4;8,6;-2,6;-9,12;5,13;8,-5;5,11;8,5;-4,8;6,4;6,-4;13,-1;1,-8;8,-3;5,3;16,-1;3,-11;4,-1;11,-14;17,-3;8,-5;5,2;2,7;17,-8;2,13;12,8;7,13;-2,5;8,8;9,-1;14,3;7,-13;6,-3;30,6;31,-7;4,1;8,-3;5,1;5,-5;9,-3;3,2;3,-5;7,3;3,6;-1,5;5,5;-1,4;26,12;12,-7;15,-2;4,-7;12,-2;5,-5;22,-8;4,-9;14,-11;1,-7;10,-1;10,4;8,-2;12,2;13,-6;-5,5;-4,13;4,7;-8,10;15,11;9,11;17,6;5,14;14,1;10,-3;0,6;6,7;17,6;7,9;8,-1;7,6;1,-2;22,1;7,-9;5,-2;-4,-8;5,-7;4,-1;-6,-8;5,-9;7,-2;-4,2;-2,-3;3,-3;0,4;13,-17;31,-19;3,-6;-5,-4;-3,4;-7,-5;1,-17;-7,-8;9,-29;-1,-8;-9,-11;13,-39;-4,-10;2,-11;-4,-4;6,-18;-6,-8;13,-39;18,-19;1,-7;10,-11;5,-25;16,-21;-10,-11;9,-29;-5,-7;3,-23;-6,-3;-4,-15;-8,-7;5,5;-3,4;-21,-12;-10,-21;-10,-10;-1,-9;-5,-8;4,-19;-6,-7;2,-10;10,-15;15,-12;-5,-2;8,-5;-1,-15;5,-25;9,-1;-4,0;-2,-3;6,0;-6,-4;-3,-15;-11,-8;5,-15;-1,-19;-4,-10;3,-12;-7,-16;-15,-17;-6,-3;-2,-7;-11,-15;0,-6;-7,-5;0,-7;-9,-16;3,-11;-5,-15;3,-13;-5,-6;6,-13;-5,-5;-3,-15;9,-14;4,-1;-5,-10;6,-13;-6,-7;-8,-3;0,-10;9,-11;5,-2;0,2;6,-5;7,-16;-2,-4;3,-7;-6,-12;3,-7;28,-21;14,-2;-9,0;9,-1;0,-14;-7,0;-2,4;-2,-7;-2,2;-9,-10;0,-12;-16,-4;-6,-7;-12,0;-6,-9;5,-6;-7,4;-3,-2;3,0;1,-9;9,-13;15,11;11,-3;-10,3;30,-9;0,-3;-14,-1;-11,3;-11,-11;7,-5;4,1;-3,-3;3,-2;3,7;3,0;-1,-4;4,0;0,5;2,-4;4,0;2,9;-1,-11;-9,-6;10,5;-6,-4;3,-5;29,-10;6,2;3,10;44,23;2,11;10,6;10,15;8,0;8,15;4,3;2,9;9,1;6,-8;8,0;-1,-9;6,-7;4,-13;5,-3;-5,-6;2,-3;-4,-3;5,-2;0,-4;-5,-3;7,-8;-17,-20;0,-7;-9,-3;2,3;-4,1;-3,-4;2,-4;4,1;-7,-5;2,-11;-7,-4;3,-3;-4,-8;-11,-9;-6,-9;2,-3;-8,1;-4,-4;0,-9;8,-15;7,-5;-9,-4;4,-12;-2,-3;-7,1;-1,-8;14,-2;1,-4;-7,-4;-2,-10;-5,-3;-3,-9;4,-4;-11,-12;2,-20;-8,1;2,-4;-6,-3;0,-7;-8,-5;5,-16;-6,-14;3,-5;-10,-10;2,-13;-7,-13;3,-10;-3,5;-2,-1;2,-3;-5,-2;2,-13;-4,-13;-8,-3;1,-10;-11,-2'],
+        ['대구', '128.530,35.683;-22,-10;-1,-23;4,-4;-5,-7;-23,-4;-5,6;-7,-4;-11,4;-7,-4;-7,1;-14,-14;-9,1;-10,-8;-6,-2;-4,2;-19,-7;-2,-3;-9,1;-1,3;16,7;13,15;0,6;-3,10;-25,18;-15,14;-6,23;7,5;53,-13;10,1;10,8;3,10;-3,11;-41,22;-8,12;25,39;8,4;0,3;5,0;0,3;20,0;0,-3;29,0;13,12;-2,12;-8,4;-4,6;-19,7;-34,5;-32,1;0,13;15,34;8,1;18,27;14,4;3,3;8,0;4,8;22,-9;-3,-20;-8,-5;3,-10;7,-5;3,3;6,-3;7,4;5,-9;6,-2;6,20;21,17;5,11;1,23;-5,4;-3,13;2,5;14,-5;4,-9;6,-5;4,11;8,1;8,5;17,1;3,4;10,3;16,20;22,5;-4,6;-16,8;2,13;6,15;-1,7;5,7;-4,2;2,6;-3,4;-3,2;-3,-4;-24,-2;-4,-12;-7,1;-4,4;-14,-9;-5,11;5,19;-1,7;-5,4;1,16;-9,6;-6,9;4,8;-5,2;1,10;-6,4;-3,6;4,5;8,-1;5,12;-8,1;-12,17;-14,6;-7,-1;-3,-8;-10,-7;-4,11;-6,5;0,8;-5,7;1,4;-4,4;-5,0;6,6;-1,4;-7,1;-6,-6;-5,1;-26,-12;-7,16;-10,3;-6,9;2,8;-4,4;5,2;0,8;5,7;-12,8;-4,4;3,7;5,5;10,0;5,6;6,0;-1,9;14,13;19,-6;2,-9;19,-7;15,-1;4,-3;7,1;8,-3;3,-5;7,2;10,-4;7,-17;17,0;6,5;19,-2;4,-8;10,1;27,-9;5,-4;-2,-10;2,-3;-8,-6;4,-11;-4,-2;3,-2;-4,-8;3,-7;4,-1;10,10;4,-1;7,4;12,-13;3,5;7,2;8,-3;4,2;6,-5;-4,-7;8,-3;13,1;4,-2;14,3;11,-7;7,9;5,0;12,-10;5,2;19,-4;9,10;1,9;9,1;10,6;8,1;3,-3;16,-2;9,-6;12,-2;5,-6;7,-1;-2,-8;9,-8;10,-20;-8,-7;-2,-12;-31,2;-8,-8;2,-9;-2,-10;-13,-5;-5,-11;-11,-2;-6,-8;-14,-6;-13,0;-23,15;-12,-10;-3,1;1,11;-7,6;-1,-7;-21,-12;6,-7;-2,-6;-4,-4;-9,2;-2,-8;-8,-9;0,-14;-7,-8;3,-7;-6,-11;7,-7;17,-3;9,-5;8,-10;-4,-8;15,-12;-3,-13;-5,-4;6,-12;-7,-14;6,-10;14,-7;3,-6;-3,-2;1,-9;3,-8;-3,-10;3,-4;-1,-8;-9,-8;-14,-7;-11,7;-4,-1;5,-10;-2,-11;-6,0;-10,-9;9,-20;-18,-12;-7,2;-10,-7;3,-21;9,-13;-1,-12;-5,-4;2,-9;-8,-5;0,-5;-12,-2;-7,2;-17,-10;-1,-3;-15,-1;-7,-5;-4,1;-6,7;3,8;-7,7;5,5;-3,9;-18,-2;-4,-5;-8,6;-10,-3;-7,2;-4,-7;-33,-17;6,-10;-2,-6;3,-3'],
+        ['경남', '128.355,34.839;2,2;2,-3;-3,-6;11,0;3,2;4,-5;4,0;7,-15;3,1;-4,15;9,-7;15,11;13,2;1,-3;13,-5;0,-3;5,4;-3,1;4,-2;-2,-16;3,-8;-6,-1;-2,6;-3,-7;9,-7;-6,-6;-14,3;16,-11;-12,-10;0,-9;-3,3;-15,-3;1,6;-9,-3;-1,15;-3,1;-4,-3;-4,2;5,6;-2,4;-7,3;2,4;-7,-1;-2,-7;-1,5;-10,2;5,5;3,-1;0,3;6,-4;3,7;-5,2;6,3;-3,4;-12,3;-10,7;-11,0;-6,-7;-5,0;-5,12;7,-3;-4,7;7,-6;-2,15;4,-1;2,-11;5,4;-1,7;6,1', '128.033,34.920;-7,-16;-11,-12;-5,-25;10,-3;4,2;-2,16;9,7;-1,3;6,5;3,0;-3,-4;3,-1;9,5;0,-3;-7,-1;0,-4;7,1;2,-3;-2,-5;11,2;-1,-5;6,-1;-1,-3;4,-1;-2,-13;-8,-2;-4,-6;10,2;-2,-10;15,-1;3,-5;6,-3;2,-8;-9,0;0,4;-6,4;-7,-5;-10,8;-9,-3;-22,11;0,-8;-5,4;-2,-5;-16,-2;-13,0;-19,7;2,5;-6,5;-3,11;1,7;14,8;1,6;4,0;8,9;0,8;13,13;14,6', '127.904,34.861;10,-13;3,-13;8,-4;5,4;11,-7;3,-18;10,-5;12,4;-8,5;20,6;-3,3;2,3;13,6;29,-2;0,3;12,1;3,-7;7,-4;10,3;16,-8;-4,-2;3,-3;-5,-7;2,-6;-8,2;-4,-6;4,-4;5,4;-11,-15;1,-8;5,-4;1,-23;-7,-3;2,-3;-9,-2;-7,-7;-1,-7;11,-10;9,1;6,-6;-3,-1;-3,4;-1,-4;-10,-1;1,-5;-8,1;1,4;-7,2;-4,-3;1,-3;-7,-1;6,16;-11,6;-8,-3;4,-5;-4,-5;-8,6;-6,-3;-1,5;-3,1;-5,-2;4,-6;-4,-3;-15,4;-3,-3;-9,-1;-4,7;6,2;-9,8;5,5;-7,0;-4,16;4,19;7,7;-6,5;-21,-2;-10,-7;-9,0;-6,-4;2,-11;5,-4;-1,-6;4,-4;-7,-12;-15,-6;-16,5;-18,1;5,5;-3,4;-7,0;4,4;-3,7;-4,2;-3,-3;-8,2;-3,7;7,2;-1,9;9,1;0,6;8,2;-9,-1;-1,4;6,3;-9,-3;2,6;-11,7;0,10;-5,5;2,4;-5,0;0,6;-15,17;0,14;-5,5;4,1;-2,5;8,9;0,7;3,1;5,-3;2,3;2,5;-4,2;7,10;-9,1;0,2;2,-2;5,2;-5,7;16,-5;0,9;3,-5;17,-1;2,4;-8,6;-5,-1;6,3;-5,3;1,6;6,0;-5,6;12,3;-1,5;6,6;20,5;12,-6;4,2;3,-4;4,3;4,-3;0,3;7,-1;-4,-7;10,-9;-7,2;0,-7;5,-5;-4,-4;3,-4;-6,-6;3,-9;-11,-3;-5,-5;-8,0;-3,-11', '128.674,34.787;-4,-6;-12,-7;-7,5;-6,-1;-7,-14;12,-14;-3,-4;6,-4;9,0;1,3;6,0;12,-5;1,-3;-4,1;-3,-2;1,-7;-5,2;1,8;-5,-4;-5,4;-8,1;-3,-6;-11,2;-11,-5;1,4;-3,2;-7,-7;6,-2;5,-8;11,-5;-4,-7;-12,6;-16,-12;-20,7;-13,-6;2,12;9,2;-3,6;18,3;4,6;-5,5;-5,-2;-21,4;2,14;4,3;-2,6;21,2;0,3;-9,4;6,6;-16,-1;-7,3;-8,-6;-3,-7;-9,1;-2,9;8,2;8,8;-12,3;-3,-5;-11,-9;-2,4;4,6;-6,2;7,1;6,6;3,-4;7,1;16,3;6,4;1,20;10,10;-8,4;-1,5;-7,6;8,-2;2,6;-16,7;-11,-11;2,-10;-24,3;-3,-7;-4,4;-9,-1;4,-3;-7,-2;6,-2;1,-4;-8,2;4,-6;-8,-9;-5,1;-2,9;-8,6;0,9;4,2;-7,-2;-16,7;-4,9;3,6;-5,0;0,13;-3,4;4,12;7,4;8,13;5,-2;5,3;-4,1;-1,4;10,-2;-7,6;7,-4;9,3;12,14;5,-4;5,1;-1,-2;7,-8;25,-13;7,4;-4,7;10,4;-4,1;-1,4;2,-5;9,2;3,-9;5,0;-1,8;2,-11;4,0;-2,11;2,-11;7,4;-2,-9;5,4;7,-11;6,1;2,7;-8,7;-1,8;-2,2;-3,-2;-4,1;3,8;-7,2;-4,6;-2,-1;-12,13;2,10;5,-4;4,2;3,7;-2,8;8,4;5,-4;-6,-8;12,5;15,-2;1,6;10,-8;4,1;2,-3;2,5;-4,1;0,3;3,13;5,-1;5,3;-6,2;0,6;10,1;3,-2;-7,6;0,4;7,-2;4,3;3,-11;5,-1;3,3;-3,7;-6,2;1,2;8,0;0,6;-2,2;-4,-5;-9,4;5,5;0,8;4,1;-1,10;10,2;-10,6;4,1;7,-2;8,-9;6,2;-1,5;7,-5;6,0;8,-13;-2,-9;-6,-3;-5,2;-5,-3;-1,-4;6,-1;0,-5;-13,2;-1,-2;2,-5;6,0;-6,-11;2,-7;7,-2;4,-6;9,-1;1,-3;-3,-3;12,-12;-1,-9;-6,4;-5,-5;5,-3;-2,-11;6,-7;-4,-6;-6,4;-4,-2;7,-10;-10,-2;-2,-8;-8,0;-2,-12;6,7;-5,-6;4,-1;-2,-4;10,6;1,-4;-4,-4;5,-4;16,19;-6,7;6,-7;8,2;2,-4;4,-1;13,9;-14,-16;5,-10;-11,-6;-4,1;0,4;-5,-2;5,-11;5,-3;1,-8;-10,-1;-7,8;-16,-11;1,-6;7,-5;11,10;-2,-2;7,-8;-8,-4;4,-10;6,-3;9,-12;3,-12;-4,-1;-8,7;-18,2;5,6;-5,11;-4,1;-10,-7;3,-8;-9,-1;-2,2;4,9;-19,6;-7,-3;3,-5;-3,-13', '127.759,34.967;5,10;16,13;7,21;-1,9;-14,14;-7,20;-22,7;-7,13;-20,9;-19,19;-2,23;-6,10;-30,24;-11,1;-30,31;3,1;-4,15;4,6;0,12;-2,10;-6,7;2,8;-5,12;-14,6;-12,23;-7,4;0,14;9,0;19,9;3,7;13,8;2,9;-11,14;-2,10;16,11;-1,8;11,14;10,4;14,11;6,13;-1,9;9,10;-4,3;-9,-1;-8,4;-8,-3;-8,10;0,19;16,9;-3,11;-6,2;-10,13;0,7;-8,5;3,11;-4,-2;-6,3;-6,-1;-22,17;-6,1;11,20;15,10;-4,11;5,4;1,9;8,7;14,3;-9,11;-6,17;9,11;0,7;11,9;2,20;7,11;8,2;4,4;1,51;4,8;4,2;9,-3;6,10;15,11;19,8;6,15;5,1;9,14;-1,8;6,9;14,-7;11,1;15,13;20,8;10,-5;13,14;15,-2;3,10;9,5;-3,9;7,7;2,9;9,-2;11,6;5,0;-3,-7;3,-10;9,-6;26,6;-1,-3;4,-7;7,-4;-1,-9;4,-6;-7,-8;16,-1;9,7;9,-2;3,-5;11,-3;8,7;15,-22;14,-8;19,7;22,-6;3,4;6,0;9,7;14,-4;7,-6;6,1;14,-8;8,1;4,-3;-1,-19;7,-14;9,-5;16,2;5,-2;0,-4;5,-3;-2,-7;3,-7;24,-11;5,-14;4,-2;-1,-6;5,-11;-2,-11;5,-11;0,-13;-21,-4;-5,-7;-15,0;-4,-7;1,-12;24,4;12,-7;4,-7;29,-5;6,2;0,10;6,4;17,-7;3,-5;15,4;2,5;17,-1;2,5;8,-1;18,-8;6,2;8,-4;11,1;3,-1;10,-16;3,-16;7,-2;1,-3;9,-1;2,3;19,7;4,-2;6,2;10,8;9,-1;14,14;7,-1;7,4;11,-4;7,4;5,-6;23,4;5,7;-4,4;1,23;22,10;-3,-9;4,-11;6,-3;-2,-16;2,-20;22,-9;2,-12;8,-1;4,-9;30,-13;28,7;6,-2;7,8;12,5;8,-4;10,2;15,-2;6,-11;8,-5;12,0;9,4;8,-6;5,1;20,-9;11,2;18,-3;9,6;8,16;7,0;14,7;10,1;11,-7;20,19;9,13;1,10;6,3;8,-6;26,12;26,-6;20,-14;0,-5;22,-7;20,11;6,-4;14,-3;2,-13;-6,-16;-11,-4;-14,-13;-23,-7;10,-14;8,6;9,-10;-3,-14;13,1;1,-5;4,-1;43,9;1,-5;-6,-7;2,-6;38,-16;14,-2;3,-15;13,-11;1,-7;21,-17;25,-14;22,3;7,4;5,-7;-2,-8;11,-5;8,-10;-16,-16;-1,-2;-1,-3;-2,1;-5,-7;5,-6;0,-10;-21,-14;-9,2;-19,10;-32,5;15,-13;2,-5;-8,-6;-3,-7;2,-6;-12,-12;-3,-13;-23,-4;-14,-12;-4,3;-12,1;-11,-21;-17,3;-17,-3;-1,-11;-18,-29;-10,-4;-27,-5;-8,0;-5,3;-24,-12;-7,7;-4,-2;0,2;-4,-3;3,-3;-11,-4;-11,1;-7,-4;-9,-8;12,-20;-1,-10;-8,2;-1,-2;9,-11;-7,-2;2,-7;-4,-2;-7,8;7,5;-5,5;-21,-3;-3,-7;-7,1;-8,-3;-12,4;-21,-1;7,-17;5,1;8,-10;12,-5;6,2;5,-7;0,-7;5,-3;-1,-7;-7,-4;-11,0;-3,-5;-1,-4;-5,-2;8,3;6,-4;-10,-7;-7,0;0,-5;-27,0;-3,7;8,9;10,0;3,4;-4,2;-11,-2;4,4;-3,11;-6,-1;-4,-9;-7,-4;-2,5;-7,1;3,-7;18,0;-5,-16;-6,1;0,-18;-9,-5;-2,5;4,4;-2,9;-8,0;-5,4;-9,-4;4,7;-6,-2;-4,6;8,11;-5,-1;-10,-9;2,4;-6,3;-11,-2;-1,12;-3,-3;-7,2;-3,-3;1,-4;-5,1;-1,-3;-7,6;1,5;-3,-1;9,3;6,7;-1,9;-7,7;4,1;-1,4;-5,0;2,-3;-5,7;3,6;-11,-1;-9,-5;7,-16;-12,-7;-7,18;-15,-1;-2,9;1,3;4,-2;0,5;-9,-1;-1,-4;-11,2;-7,-12;2,-3;8,0;-10,0;-3,7;-9,-2;3,6;5,1;-6,7;2,10;-6,-2;-12,14;-4,25;19,13;15,0;10,7;-16,-6;-31,-2;-21,-26;5,-10;10,-2;6,-8;-3,-1;1,-2;7,-4;-7,-3;7,0;0,-3;-6,-5;6,0;6,-5;-10,-12;-8,10;-7,-7;10,-6;12,6;6,-1;-1,-8;-13,-4;2,-2;11,1;4,-17;14,-8;-5,-2;10,-2;6,-7;-23,-2;-2,-6;2,-2;6,2;1,-3;-4,-1;3,-1;14,4;10,-3;0,-2;-33,-13;-28,-2;4,7;19,9;-10,3;1,-3;-7,-5;-11,5;-8,-3;-1,3;5,1;-3,5;1,6;17,5;2,4;-33,6;-4,-4;2,7;-7,1;8,6;-5,4;-7,-3;0,2;2,-2;2,2;-2,4;2,4;-3,3;-8,-14;-3,-3;-7,1;-2,-7;-12,0;-10,9;-12,2;1,-7;-4,-2;-1,2;-9,-4;-12,8;-8,-2;-3,-8;18,-11;13,-3;-3,-6;-8,6;-7,-10;-8,2;-14,-2;0,-5;-11,-12;-6,2;-7,-2;2,5;-5,2;-16,-9;-12,-2;-1,-5;-7,4;-2,-5;-10,2;12,-8;4,1;2,-4;-7,-6;-6,1;2,-5;4,-2;-9,-2;2,-5;21,0;0,16;-5,3;5,-3;20,10;9,0;15,4;5,-1;1,4;12,2;-9,8;3,7;8,4;7,-8;9,5;0,8;13,-10;-7,-11;7,-3;-3,-5;-14,3;-6,-3;12,-6;3,-6;2,7;10,-4;-5,-9;19,-8;2,-5;-7,-4;-3,-7;-7,7;-4,-8;2,-3;-7,-3;2,-5;-14,5;6,-8;-3,-2;-29,7;-11,-2;-12,4;-8,-3;-1,-8;4,-2;8,3;16,-2;10,-7;-3,-7;3,-3;-15,-11;1,-12;-5,-5;11,-9;-8,-3;1,-14;-3,2;-8,-6;3,-6;5,0;-4,-2;-4,-10;6,-8;-3,-11;12,4;2,7;-4,1;1,3;14,0;-7,5;5,7;7,3;-13,9;2,1;13,2;-1,-5;9,-5;-7,-4;5,-3;5,2;2,-8;7,2;2,-4;-6,-3;2,-3;-5,-13;-6,2;0,8;-5,0;0,-6;-3,-1;4,-9;-6,3;-3,-2;5,-9;0,-10;-11,-4;-7,2;-1,-4;7,-1;-5,-2;-7,2;-3,4;0,-4;-7,0;-13,-7;-3,3;-3,-1;-4,-6;-4,6;-7,0;-1,3;6,1;-1,4;-6,1;-5,-4;-5,4;5,0;1,2;-8,4;2,3;6,-1;7,6;-1,3;3,-1;2,3;8,0;0,-5;4,4;17,-3;1,6;-4,3;-10,0;0,-3;-19,3;0,5;5,1;-3,2;-7,-3;4,9;-4,7;-5,2;3,-8;-4,-1;-6,3;7,-13;-2,-3;-6,4;-5,-3;-7,1;1,9;-4,-1;-4,8;-1,-14;-6,1;-1,8;-8,1;4,-5;-9,-2;-3,5;3,5;-11,-6;-8,14;-11,6;11,9;13,-2;17,2;6,-4;9,3;-3,8;4,3;-9,2;5,3;-7,2;-9,-5;3,6;0,-3;3,0;6,9;-3,7;-9,-4;7,4;-2,8;-7,-2;-3,3;3,8;-11,0;-2,6;-4,-4;2,-6;-2,-2;4,-7;-6,-1;0,-5;-5,4;-2,-6;-8,0;1,-14;5,-3;-7,-2;2,-4;-3,1;-8,-4;-8,6;-1,-8;3,-4;-9,-1;-1,-3;-2,4;5,1;0,5;-5,2;1,2;-6,-2;2,6;-10,12;3,-3;8,3;-1,9;-5,-2;-4,3;-2,-4;-5,5;-4,0;-3,-5;1,7;-19,-2;-4,5;-5,-7;-7,3;-2,-6;-3,4;-9,-3;7,-5;-5,1;5,-8;-8,-13;7,-12;-1,-6;-14,0;2,7;-4,5;-2,-11;-6,5;1,5;-4,1;-3,-3;5,-8;-8,2;1,4;-4,2;-2,-4;3,-2;-11,12;-4,-5;-6,1;3,-5;-8,3;0,-9;-8,-6;-12,17;-7,1;0,-3;-11,-3;8,3;-10,11;9,3;-6,-1;-1,3;9,4;5,-2;5,2;-16,-1;-5,3;-3,-5;-2,6;-13,-9;5,9;-8,2;-6,-5;-2,4;-17,2;-15,12;-10,17;20,11;2,8;-8,6;-5,14;1,6;10,13;-7,9;-5,-4;2,-5;-5,8;7,7;-3,7;4,9;-5,2;1,8;6,10;16,11;-7,4;-8,-6;-11,1;5,-1;1,-4;-8,-3;2,-6;-9,-6;0,-5;5,-2;-5,-16;-6,-6;-14,5;13,8;-9,9;4,-10;-5,-2;-5,7;-1,-2;-16,4;-4,-10;-7,-4;12,0;0,6;8,-1;-2,-6;15,-10;-1,-9;10,-3;2,-5;-5,-13;-7,4;0,-14;-4,2;1,4;-5,-4;2,6;-4,6;-5,-4;2,-8;-6,5;-1,-4;4,-4;-4,-4;-5,-1;-10,10;0,7;-6,-1;-3,3;-7,-11;-4,3;-6,-3;6,-3;-5,-1;5,-4;-12,3;-6,3;5,3;-8,7;9,7;-6,-1;6,3;0,3;-18,10;-4,-4;3,-5;-6,-8;4,-4;-6,0;4,-4;6,0;-7,0;2,-8;-5,4;-6,-2;4,-11;-2,-1;-1,3;-7,-2;-5,-15;-8,-1;-2,-4;-2,4;-3,-6;-7,-2;-19,1;-8,-2;-4,6;2,6;-5,4;-1,-6;-2,3;-4,-1;5,-3;-1,-7;-13,3;-3,4;7,-8;-7,-2;-7,3;4,-7;-16,-7;3,-11;-6,-1;6,1;-3,8;-8,-1;-5,12;-8,1;-9,11;-3,12'],
+        ['부산', '128.829,35.090;6,-4;-2,-28;9,-4;4,5;5,-17;-2,-8;-6,-3;-8,-15;0,-5;6,-4;-4,-7;3,-3;-10,-8;-3,1;3,5;-8,0;0,6;-4,3;5,1;-3,4;6,1;1,4;-22,10;8,0;3,4;-8,4;4,3;0,6;-6,6;-9,3;0,4;6,1;-12,-2;0,9;3,1;1,-3;11,1;-1,6;27,4;0,7;-20,0;0,5;7,0', '128.821,35.097;3,5;11,0;7,4;1,7;-5,3;0,7;-5,7;-6,-2;-12,5;-8,10;-5,-1;-7,17;21,1;12,-4;8,3;7,-1;3,7;21,3;5,-5;-7,-5;7,-8;4,2;-2,7;7,2;-9,11;1,2;8,-2;1,10;-12,20;9,8;7,4;11,-1;11,4;-3,3;4,3;0,-2;4,2;7,-7;24,12;5,-3;8,0;27,5;10,4;18,29;1,11;17,3;17,-3;11,21;12,-1;4,-3;14,12;23,4;3,13;12,12;-2,6;3,7;8,6;-2,5;-15,13;32,-5;19,-10;9,-2;21,14;0,10;-5,6;5,7;2,-1;18,-9;16,1;5,4;9,-1;2,4;7,-3;8,3;16,-22;-1,-9;4,-5;-5,-10;22,-7;3,-4;1,-6;-2,-2;-1,8;-4,-12;-9,1;-4,1;2,3;-6,4;-14,-5;-6,-7;-4,-9;3,-14;-4,-3;2,-5;-3,-9;-4,-4;-7,1;-2,-8;-7,1;-2,-3;5,-5;13,3;1,-14;-8,-2;5,-3;-7,-3;2,-7;-6,-10;-4,-3;-8,6;0,-6;-5,-5;8,-9;0,-6;-5,-2;-2,-11;-4,-1;-3,3;-15,-8;-7,-19;-7,-1;-5,-4;-18,4;-8,-2;-6,-6;3,7;-7,-5;-4,2;-3,6;-5,1;-3,-1;4,-6;-14,-1;-4,-3;1,-11;-9,-7;4,2;5,-3;-5,-7;8,9;8,-16;-5,-19;-8,1;-3,3;-3,-2;5,-3;-6,-6;5,6;-3,3;-9,-7;3,-2;-10,2;-2,15;-3,-5;-15,0;-9,5;8,8;-4,1;3,4;-8,1;1,6;-10,-11;-4,3;3,2;-2,3;-4,-5;6,-5;-8,1;4,-5;-7,-4;3,-1;-2,-2;-5,2;4,-4;-6,1;0,-7;-13,-3;0,-18;-8,-2;4,-4;1,-8;-6,-9;-5,-1;0,11;-5,8;-1,13;-3,2;-1,-6;-8,4;5,-27;3,-9;6,1;-7,-1;-1,-4;-7,1;-4,13;-3,2;-12,-3;1,-4;9,-2;-3,-3;-10,-1;8,-7;-5,1;-7,-9;2,12;-9,5;-6,23;4,1;-4,-1;-3,10;6,24;-7,1;-6,-21;-12,-12;-2,4;4,20;6,11;-6,1;-3,-17;-17,-5;-1,-8;-17,-1;6,32;5,7;-8,2;-9,-12;-5,-29;-15,2;3,2;-1,6;-3,-6;-29,-1;-4,6'],
+        ['울산', '129.450,35.651;-8,-6;-1,-13;3,-8;10,-8;-3,2;-1,-3;8,-1;0,-6;5,-1;2,-21;-12,-8;6,-20;-7,-14;2,-16;-15,1;0,-9;1,2;6,0;2,4;2,-1;-4,-13;2,-3;-15,2;-1,-6;10,2;2,-4;-10,-3;-2,-7;9,3;4,-4;-5,-1;-9,-13;0,6;-6,1;0,-4;-5,1;-5,-2;1,-4;-4,-4;-6,0;-2,15;4,6;-5,7;-7,1;0,12;-19,25;1,-10;-6,-4;4,-2;-1,-4;11,-2;1,-14;-16,-1;-8,3;5,-6;11,2;12,-14;0,-8;-1,8;-4,-1;-5,-13;-7,-2;3,-4;-2,-4;-7,2;-5,-4;7,-2;-1,-4;-14,5;-5,9;-19,18;8,-7;-2,-6;10,-9;3,-16;10,0;-1,-5;-5,-2;1,-3;10,3;4,8;5,-2;-8,-10;8,-6;-7,0;-5,-5;-9,1;11,-2;0,-10;-8,-2;0,-3;7,1;0,-4;-3,-4;-6,-1;1,-8;-8,-4;-2,-12;0,-3;10,-3;0,-5;6,-3;1,-5;-3,-4;-14,-3;-4,5;-6,-1;-3,-8;-10,-2;-1,-7;-5,0;-3,-8;-6,-3;1,3;-3,-1;-3,4;-22,7;5,10;-4,5;1,9;-16,22;-8,-3;-7,3;-2,-4;-9,1;-5,-4;-16,-1;-18,9;1,3;1,2;16,16;-8,10;-11,5;2,8;-5,7;-7,-4;-22,-3;-25,14;-21,17;-1,7;-13,11;-3,15;-14,2;-38,16;-2,6;6,7;-1,5;-43,-9;-4,1;-1,5;-13,-1;3,14;-9,10;-8,-6;-10,14;23,7;14,13;11,4;6,16;-2,13;-14,3;-6,4;15,10;3,5;6,1;10,-4;10,19;22,-6;7,-5;5,3;0,5;-14,14;0,9;6,6;-3,5;7,11;13,10;23,5;10,0;4,6;7,-2;2,2;2,3;0,5;7,3;10,-4;5,-6;16,1;5,8;17,-9;9,6;17,-11;8,-2;2,-4;23,-3;6,-10;-7,-31;4,-5;10,-4;13,1;13,-8;7,6;1,7;7,4;17,-2;6,11;6,0;14,9;10,0;9,-10;9,2;18,-3;3,-5;8,1;17,-8;5,1;2,-5;4,3'],
+        ['제주', '126.902,33.515;-2,-5;10,0;3,-7;-4,-8;2,-5;-7,-2;-2,-6;3,-3;7,0;0,-5;8,-5;5,3;-4,-7;2,-9;9,8;-4,3;1,6;6,1;1,4;1,-14;8,-4;1,-4;-3,-1;-11,5;-10,-11;0,-9;15,-11;-8,-6;-6,3;1,8;-8,0;2,-7;-10,-21;-5,-4;5,-4;-2,-7;-22,-7;-13,-12;2,-4;-6,-4;1,-10;-8,-7;-3,-9;-13,-5;1,-7;5,-1;-2,-5;-4,-1;-8,-10;-14,-4;-6,3;-8,-6;-2,4;-14,-3;-14,4;-6,-7;-6,-1;-1,-7;-5,-1;-17,-13;-10,4;-2,-3;-5,0;-27,-8;-21,0;0,-4;-20,7;3,-5;-19,-3;2,-4;-4,-5;-20,-7;-2,-8;-13,-3;-5,-5;-14,10;-3,-2;-5,3;-9,-2;-2,-3;4,-4;-3,-3;2,3;-9,7;-2,-4;5,-4;-13,6;-7,-2;-4,3;-7,-3;-12,2;-11,-11;-11,-1;-2,3;-6,0;-14,-4;-2,-5;-13,8;0,6;-5,4;-15,-4;-4,2;-4,-4;-5,0;-11,9;-9,1;-23,-10;-11,-1;-2,-4;-6,1;0,-2;-5,8;-2,-3;-16,2;-16,-4;7,3;-1,4;-6,2;-12,-5;-7,-10;-3,2;-8,-5;-8,-18;5,-8;-7,-1;-3,5;-9,-3;1,-2;-5,-2;-10,5;1,10;-7,1;4,-3;-4,0;-5,13;-3,-2;-7,3;-7,14;-15,8;-16,3;-21,14;-3,8;-10,7;0,8;-7,4;-1,6;6,6;-3,9;4,9;-1,6;-4,2;3,6;-4,3;5,5;0,4;5,0;-3,2;4,-2;7,3;3,13;22,9;1,4;7,3;2,7;8,8;12,-1;2,6;3,-1;10,7;2,8;7,0;-4,0;-2,7;3,-3;7,4;-2,6;-3,-6;-6,0;6,1;2,7;4,-1;-1,13;10,-2;6,7;21,5;10,13;-2,6;5,4;9,-3;9,3;7,-3;16,11;15,0;17,11;5,0;3,-5;7,-1;7,2;2,5;11,1;6,5;1,-2;17,5;7,-2;2,7;9,-1;1,4;3,-1;-1,3;17,2;3,6;8,4;21,-5;3,4;14,-3;0,4;3,-1;8,3;-1,7;4,-5;7,-1;-6,-2;3,-1;9,2;3,5;3,-4;4,3;5,-2;1,3;10,-3;13,13;5,-3;11,3;21,-2;0,9;4,1;6,10;5,-3;-2,-4;5,4;14,-10;7,2;4,7;6,-4;5,0;10,5;17,1;3,4;11,3;8,-6;8,1;-7,2;1,2;17,-3;5,2;0,6;3,1;10,-1;0,-4;4,5;5,-1;14,-10;16,6;14,-2;1,-16;12,-9;11,-2;9,-7;10,6;22,-4;13,-6;-5,-3']
+      ];
+
+      var SIDO_RINGS = SIDO_GEO.map(function (sd) {
+        return [sd[0], sd.slice(1).map(function (ring) {
+          var toks = ring.split(';');
+          var first = toks[0].split(',');
+          var x = Math.round(parseFloat(first[0]) * 1000);
+          var y = Math.round(parseFloat(first[1]) * 1000);
+          var pts = [[x / 1000, y / 1000]];
+          for (var i = 1; i < toks.length; i++) {
+            var d = toks[i].split(',');
+            x += parseInt(d[0], 10); y += parseInt(d[1], 10);
+            pts.push([x / 1000, y / 1000]);
+          }
+          return pts;
+        })];
+      });
+      /* 지역 명칭은 시·도별로 각각 표시한다. 네 번째 값이 1이면 좁은
+         특별시·광역시·특별자치시라 작은 글자로 표시한다 */
+      var REGIONS = [
+        ['경기', 127.50, 37.28], ['서울', 126.99, 37.565, 1], ['인천', 126.66, 37.55, 1],
+        ['강원', 128.25, 37.75], ['충북', 127.85, 36.85],
+        ['충남', 126.95, 36.55], ['대전', 127.43, 36.40, 1], ['세종', 127.28, 36.56, 1],
+        ['전북', 127.15, 35.72], ['전남', 126.95, 34.95], ['광주', 126.89, 35.21, 1],
+        ['경북', 128.95, 36.40], ['대구', 128.58, 35.93, 1],
+        ['경남', 128.35, 35.25], ['부산', 129.10, 35.12, 1], ['울산', 129.24, 35.56, 1],
+        ['제주', 126.53, 33.32]
+      ];
+      var CAPITAL_REGIONS = [
+        ['경기', 127.58, 37.58], ['서울', 126.99, 37.565], ['인천', 126.66, 37.55]
+      ];
+      var MODES = {
+        all:     { w: 700, h: 1150, lon0: 125.88, lon1: 130.12, lat0: 32.95, lat1: 38.82,
+                   barW: 9.5, hBase: 10, hUnit: 7.6, jitter: 1, valMin: 15, nameRank: 1 },
+        capital: { w: 700, h: 640, lon0: 126.32, lon1: 127.78, lat0: 36.92, lat1: 38.02,
+                   barW: 13, hBase: 12, hUnit: 10, jitter: 2.1, valMin: 13, nameRank: 2 }
+      };
+      var TIERS = [
+        { min: 10, front: '#f2b705', side: '#c78f00', top: '#ffd94d' },
+        { min: 6,  front: '#4a7fc9', side: '#335e9c', top: '#7ba6dd' },
+        { min: 0,  front: '#9db9dd', side: '#7393bd', top: '#c3d5ee' }
+      ];
+
+      var mapOverlay = document.getElementById('mapOverlay');
+      var mapSvg = document.getElementById('mapSvg');
+      var mapInfo = document.getElementById('mapInfo');
+      var mapClose = document.getElementById('mapClose');
+      var statsCard = document.getElementById('statsCard');
+      var modeAllBtn = document.getElementById('modeAll');
+      var modeCapitalBtn = document.getElementById('modeCapital');
+      var mapMode = 'all';
+      var mapSelected = 0; /* 대원외고 */
+      var mapAnim = null;
+      var mapResetBtn = document.getElementById('mapReset');
+      /* 3D 시점 상태: az=방위각(수직축 둘레 오빗), el=고도각(기울기, 90이면 바로 위에서 봄)
+         확대·이동은 화면 변환 translate(tx,ty) scale(k)로 따로 적용한다 */
+      var DEFAULT_EL = 52;
+      var view = { k: 1, tx: 0, ty: 0, az: 0, el: DEFAULT_EL };
+      var VIEW_MIN = 1, VIEW_MAX = 6;
+      var EL_MIN = 18, EL_MAX = 82;
+      var currentProgressOf = function () { return 1; };
+      function normRot(deg) {
+        deg = deg % 360;
+        if (deg > 180) deg -= 360;
+        if (deg <= -180) deg += 360;
+        return deg;
+      }
+      function clampView() {
+        var m = MODES[mapMode];
+        view.k = Math.max(VIEW_MIN, Math.min(VIEW_MAX, view.k));
+        view.az = normRot(view.az);
+        view.el = Math.max(EL_MIN, Math.min(EL_MAX, view.el));
+        view.tx = Math.max(m.w - m.w * view.k, Math.min(0, view.tx));
+        view.ty = Math.max(m.h - m.h * view.k, Math.min(0, view.ty));
+      }
+      function viewTransform() {
+        return 'translate(' + view.tx.toFixed(2) + ' ' + view.ty.toFixed(2) +
+               ') scale(' + view.k.toFixed(4) + ')';
+      }
+      var compassNeedle = document.getElementById('compassNeedle');
+      function applyView() {
+        clampView();
+        var g = document.getElementById('mapViewport');
+        if (g) g.setAttribute('transform', viewTransform());
+        if (compassNeedle) {
+          /* 북쪽 방향이 화면에서 가리키는 각도 */
+          var az = view.az * Math.PI / 180, el = view.el * Math.PI / 180;
+          var deg = Math.atan2(Math.sin(az), Math.cos(az) * Math.sin(el)) * 180 / Math.PI;
+          compassNeedle.style.transform = 'rotate(' + deg.toFixed(2) + 'deg)';
+        }
+        mapResetBtn.classList.toggle('show',
+          view.k > 1.01 || Math.abs(view.az) > 0.5 || Math.abs(view.el - DEFAULT_EL) > 0.5);
+      }
+      function resetView() {
+        view.k = 1; view.tx = 0; view.ty = 0; view.az = 0; view.el = DEFAULT_EL;
+        drawMap(currentProgressOf);
+        applyView();
+      }
+      /* 화면 점 (px,py) 아래 지점을 고정한 채 확대·축소 */
+      function zoomAt(px, py, newK) {
+        var sx = (px - view.tx) / view.k, sy = (py - view.ty) / view.k;
+        view.k = Math.max(VIEW_MIN, Math.min(VIEW_MAX, newK));
+        view.tx = px - view.k * sx;
+        view.ty = py - view.k * sy;
+        applyView();
+      }
+      /* 시점 오빗/틸트: 화면 중심 아래 지면 지점이 제자리에 남도록 이동을 보상한다 */
+      function orbitBy(dAz, dEl) {
+        var m = MODES[mapMode];
+        var cx = m.w / 2, cy = m.h / 2;
+        var ground = groundPointAtScene((cx - view.tx) / view.k, (cy - view.ty) / view.k,
+                                        view.az, view.el, computeFit(view.az, view.el));
+        view.az = normRot(view.az + dAz);
+        view.el = Math.max(EL_MIN, Math.min(EL_MAX, view.el + dEl));
+        var ns = scenePoint(ground[0], ground[1], 0, view.az, view.el,
+                            computeFit(view.az, view.el));
+        view.tx = cx - view.k * ns[0];
+        view.ty = cy - view.k * ns[1];
+        drawMap(currentProgressOf);
+        applyView();
+      }
+      var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      function project(lon, lat, m) {
+        return [
+          36 + (lon - m.lon0) / (m.lon1 - m.lon0) * (m.w - 72),
+          36 + (m.lat1 - lat) / (m.lat1 - m.lat0) * (m.h - 72)
+        ];
+      }
+      /* 시·도 경계를 모드별 지면 좌표로 한 번만 바꿔 두고, 화면 맞춤용
+         볼록 껍질(육지 전체를 감싸는 최소 다각형)도 함께 구해 둔다 */
+      var landGroundCache = {};
+      function landGround(mode) {
+        if (landGroundCache[mode]) return landGroundCache[mode];
+        var m = MODES[mode];
+        var sidos = SIDO_RINGS.map(function (sd) {
+          return [sd[0], sd[1].map(function (ring) {
+            var flat = new Float64Array(ring.length * 2);
+            ring.forEach(function (pt, i) {
+              var p = project(pt[0], pt[1], m);
+              flat[i * 2] = p[0] - m.w / 2;
+              flat[i * 2 + 1] = p[1] - m.h / 2;
+            });
+            return flat;
+          })];
+        });
+        var pts = [];
+        sidos.forEach(function (sd) {
+          sd[1].forEach(function (flat) {
+            for (var i = 0; i < flat.length; i += 2) pts.push([flat[i], flat[i + 1]]);
+          });
+        });
+        pts.sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; });
+        function cross(o, a, b) {
+          return (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+        }
+        var lower = [], upper = [], i, p;
+        for (i = 0; i < pts.length; i++) {
+          p = pts[i];
+          while (lower.length >= 2 &&
+                 cross(lower[lower.length - 2], lower[lower.length - 1], p) <= 0) lower.pop();
+          lower.push(p);
+        }
+        for (i = pts.length - 1; i >= 0; i--) {
+          p = pts[i];
+          while (upper.length >= 2 &&
+                 cross(upper[upper.length - 2], upper[upper.length - 1], p) <= 0) upper.pop();
+          upper.push(p);
+        }
+        var hull = lower.slice(0, -1).concat(upper.slice(0, -1));
+        landGroundCache[mode] = { sidos: sidos, hull: hull };
+        return landGroundCache[mode];
+      }
+      function tierOf(total) {
+        for (var i = 0; i < TIERS.length; i++) if (total >= TIERS[i].min) return TIERS[i];
+        return TIERS[TIERS.length - 1];
+      }
+      /* 같은 소재지 학교는 인원 많은 순으로 중심에서 나선형으로 벌린다 */
+      var jitterOf = (function () {
+        var groups = {};
+        DATA.forEach(function (d) {
+          var k = d.sido + '|' + d.loc;
+          (groups[k] = groups[k] || []).push(d);
+        });
+        var map = {};
+        Object.keys(groups).forEach(function (k) {
+          var g = groups[k].slice().sort(function (a, b) {
+            return parseInt(b.total, 10) - parseInt(a.total, 10) || a.idx - b.idx;
+          });
+          g.forEach(function (d, i) {
+            if (i === 0) { map[d.idx] = [0, 0]; return; }
+            var ang = i * 2.39996; /* 황금각 */
+            var r = 6.5 + i * 3.4;
+            map[d.idx] = [Math.cos(ang) * r, Math.sin(ang) * r * 0.72];
+          });
+        });
+        return map;
+      })();
+
+      function barPoints(d, m) {
+        var c = LOC[d.sido + '|' + d.loc];
+        if (!c) return null;
+        var p = project(c[0], c[1], m);
+        var j = jitterOf[d.idx] || [0, 0];
+        var x = p[0] + j[0] * m.jitter;
+        var y = p[1] + j[1] * m.jitter;
+        var margin = m === MODES.capital ? 0 : 30; /* 수도권 판 밖 막대는 그리지 않는다 */
+        if (x < -margin || x > m.w + margin || y < -margin || y > m.h + margin) return null;
+        return { x: x, y: y, total: parseInt(d.total, 10) };
+      }
+
+      /* ----- 3D 투영 -----
+         지면 좌표: gx=동쪽, gy=남쪽 (지도 평면 px, 중심 기준), z=높이.
+         방위각만큼 수직축 둘레로 돌린 뒤 고도각만큼 기울여 직교 투영한다. */
+      function barsForMode(m) {
+        var bars = [];
+        DATA.forEach(function (d) {
+          var b = barPoints(d, m);
+          if (b) bars.push({
+            d: d, gx: b.x - m.w / 2, gy: b.y - m.h / 2, total: b.total,
+            h: m.hBase + b.total * m.hUnit
+          });
+        });
+        return bars;
+      }
+      function rawProject(gx, gy, z, az, el) {
+        var a = az * Math.PI / 180, e = el * Math.PI / 180;
+        var x1 = gx * Math.cos(a) - gy * Math.sin(a);
+        var y1 = gx * Math.sin(a) + gy * Math.cos(a);
+        return [x1, y1 * Math.sin(e) - z * Math.cos(e),
+                y1 * Math.cos(e) + z * Math.sin(e)]; /* 셋째 값: 보는 쪽으로의 깊이 */
+      }
+      /* 시점이 바뀌어도 전체가 화면에 들어오도록 배율·중심을 맞춘다 (막대 전체 높이 기준) */
+      function computeFit(az, el) {
+        var m = MODES[mapMode];
+        var raw = [];
+        if (mapMode === 'capital') {
+          [[-m.w / 2, -m.h / 2], [m.w / 2, -m.h / 2],
+           [-m.w / 2, m.h / 2], [m.w / 2, m.h / 2]].forEach(function (c) {
+            raw.push(rawProject(c[0], c[1], 0, az, el));
+          });
+        } else {
+          /* 육지 전체(제주·섬 포함)의 볼록 껍질이 화면에 들어오게 맞춘다.
+             판 두께(아래로 16)만큼의 여유도 함께 넣는다 */
+          landGround(mapMode).hull.forEach(function (g) {
+            raw.push(rawProject(g[0], g[1], 0, az, el));
+            raw.push(rawProject(g[0], g[1], -16, az, el));
+          });
+        }
+        barsForMode(m).forEach(function (b) {
+          raw.push(rawProject(b.gx, b.gy, 0, az, el));
+          raw.push(rawProject(b.gx, b.gy, b.h, az, el));
+        });
+        var minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+        raw.forEach(function (r) {
+          if (r[0] < minX) minX = r[0];
+          if (r[0] > maxX) maxX = r[0];
+          if (r[1] < minY) minY = r[1];
+          if (r[1] > maxY) maxY = r[1];
+        });
+        var pad = 26;
+        var scale = Math.min((m.w - pad * 2) / (maxX - minX),
+                             (m.h - pad * 2) / (maxY - minY));
+        return { scale: scale, cx: (minX + maxX) / 2, cy: (minY + maxY) / 2 };
+      }
+      function scenePoint(gx, gy, z, az, el, fit) {
+        var m = MODES[mapMode];
+        var r = rawProject(gx, gy, z, az, el);
+        return [m.w / 2 + (r[0] - fit.cx) * fit.scale,
+                m.h / 2 + (r[1] - fit.cy) * fit.scale, r[2]];
+      }
+      /* 화면(장면) 좌표 아래 지면(z=0) 지점을 역투영한다 */
+      function groundPointAtScene(sx, sy, az, el, fit) {
+        var m = MODES[mapMode];
+        var x1 = (sx - m.w / 2) / fit.scale + fit.cx;
+        var y1 = ((sy - m.h / 2) / fit.scale + fit.cy) / Math.sin(el * Math.PI / 180);
+        var a = az * Math.PI / 180;
+        return [x1 * Math.cos(a) + y1 * Math.sin(a),
+                -x1 * Math.sin(a) + y1 * Math.cos(a)];
+      }
+      function shade(hex, f) {
+        var n = parseInt(hex.slice(1), 16);
+        function ch(v) { return Math.max(0, Math.min(255, Math.round(v * f))); }
+        return 'rgb(' + ch(n >> 16) + ',' + ch((n >> 8) & 255) + ',' + ch(n & 255) + ')';
+      }
+
+      /* 지면(육지·경계·명칭)은 시점(az/el)이 같으면 막대 애니메이션 중에도
+         그대로라, 모드+시점 기준으로 만들어 둔 문자열을 재사용한다 */
+      var groundCache = {};
+      function drawMap(progressOf) {
+        if (!progressOf) progressOf = currentProgressOf;
+        var m = MODES[mapMode];
+        mapSvg.setAttribute('viewBox', '0 0 ' + m.w + ' ' + m.h);
+        var fit = computeFit(view.az, view.el);
+        /* rawProject와 같은 투영을 삼각함수 재계산 없이 수행한다 */
+        var azR = view.az * Math.PI / 180, elR = view.el * Math.PI / 180;
+        var cosAz = Math.cos(azR), sinAz = Math.sin(azR);
+        var sinEl = Math.sin(elR), cosEl = Math.cos(elR);
+        function P(gx, gy, z) {
+          var x1 = gx * cosAz - gy * sinAz;
+          var y1 = gx * sinAz + gy * cosAz;
+          return [m.w / 2 + (x1 - fit.cx) * fit.scale,
+                  m.h / 2 + (y1 * sinEl - (z || 0) * cosEl - fit.cy) * fit.scale];
+        }
+        function PL(lon, lat, z) {
+          var p = project(lon, lat, m);
+          return P(p[0] - m.w / 2, p[1] - m.h / 2, z || 0);
+        }
+        function ptsStr(pts) {
+          return pts.map(function (p) {
+            return p[0].toFixed(1) + ',' + p[1].toFixed(1);
+          }).join(' ');
+        }
+        function poly(pts, cls, extra) {
+          return '<polygon class="' + cls + '" points="' + ptsStr(pts) + '"' +
+                 (extra || '') + '/>';
+        }
+
+        var cacheKey = mapMode + '|' + view.az.toFixed(3) + '|' + view.el.toFixed(3);
+        var cached = groundCache[cacheKey];
+        if (!cached) {
+          /* 시·도 폴리곤 자체가 육지다: 이웃과 공유하는 경계선은 같은 선이라
+             사이에 빈 면이 없고, 바깥선이 곧 해안선이다. 구멍(광주를 감싼 전남,
+             시화호 등)은 evenodd 채움으로 비우고, 광주 같은 안쪽 시·도는 자기
+             폴리곤으로 채워진다. 판 두께는 같은 폴리곤을 아래(z=-16)에 깔아
+             표현하는데, 안쪽 경계에서 삐져나온 부분은 이웃 시·도 윗면이 덮는다 */
+          function sidoPath(sd, z) {
+            var d = '';
+            sd[1].forEach(function (flat) {
+              for (var i = 0; i < flat.length; i += 2) {
+                var p = P(flat[i], flat[i + 1], z);
+                d += (i === 0 ? 'M' : 'L') + p[0].toFixed(1) + ',' + p[1].toFixed(1);
+              }
+              d += 'Z';
+            });
+            return d;
+          }
+          var sidos = landGround(mapMode).sidos;
+          var groundInner =
+            sidos.map(function (sd) {
+              return '<path class="land-slab" d="' + sidoPath(sd, -16) + '"/>';
+            }).join('') +
+            sidos.map(function (sd) {
+              return '<path class="land" d="' + sidoPath(sd, 0) + '"/>';
+            }).join('');
+          var groundHtml;
+          if (mapMode === 'capital') {
+            /* 수도권 창을 지도 판(타일)처럼 잘라 보여준다. 창 안에 걸치는
+               강원·충남·충북 땅도 실제 경계대로 채워진다 */
+            var tileG = [[-m.w / 2, -m.h / 2], [m.w / 2, -m.h / 2],
+                         [m.w / 2, m.h / 2], [-m.w / 2, m.h / 2]];
+            var tilePts = tileG.map(function (c) { return P(c[0], c[1], 0); });
+            var tileSlabPts = tileG.map(function (c) { return P(c[0], c[1], -16); });
+            groundHtml =
+              '<defs><clipPath id="tileClip">' + poly(tilePts, '') + '</clipPath></defs>' +
+              poly(tileSlabPts, 'land-slab') +
+              '<g clip-path="url(#tileClip)">' + poly(tilePts, 'tile-top') +
+              groundInner + '</g>' +
+              poly(tilePts, 'tile-edge');
+          } else {
+            groundHtml = groundInner;
+          }
+          var regions = mapMode === 'all' ? REGIONS : CAPITAL_REGIONS;
+          var regionTexts = regions.map(function (r) {
+            var p = PL(r[1], r[2], 0);
+            return '<text class="region' + (r[3] ? ' region-small' : '') +
+                   '" x="' + p[0].toFixed(1) + '" y="' +
+                   p[1].toFixed(1) + '">' + r[0] + '</text>';
+          }).join('');
+          cached = { ground: groundHtml, labels: regionTexts };
+          groundCache = {};
+          groundCache[cacheKey] = cached;
+        }
+        var regionTexts = cached.labels;
+
+        var s = '<rect class="sea" x="0" y="0" width="' + m.w + '" height="' + m.h + '" rx="14"/>';
+        s += '<g id="mapViewport" transform="' + viewTransform() + '">';
+        s += cached.ground;
+
+        /* 막대 기둥: 깊이 순(먼 쪽 먼저)으로 그려 앞뒤 겹침이 시점을 따라간다 */
+        var bars = barsForMode(m);
+        bars.forEach(function (b) {
+          b.depth = rawProject(b.gx, b.gy, 0, view.az, view.el)[2];
+        });
+        bars.sort(function (a, b) { return a.depth - b.depth; });
+        var hw = m.barW / 2;
+        var azRad = view.az * Math.PI / 180;
+        /* 면 법선과 보는 방향(수평 성분)의 내적: 양수인 면만 보인다 */
+        var FACES = [
+          { n: [0, 1],  dot: Math.cos(azRad),  light: 1.02,
+            edge: [[-hw, hw], [hw, hw]] },          /* 남면 */
+          { n: [1, 0],  dot: Math.sin(azRad),  light: 0.94,
+            edge: [[hw, -hw], [hw, hw]] },          /* 동면 */
+          { n: [0, -1], dot: -Math.cos(azRad), light: 0.70,
+            edge: [[hw, -hw], [-hw, -hw]] },        /* 북면 */
+          { n: [-1, 0], dot: -Math.sin(azRad), light: 0.78,
+            edge: [[-hw, hw], [-hw, -hw]] }         /* 서면 */
+        ];
+        function groundCircle(b, r, z) {
+          var pts = [];
+          for (var i = 0; i < 24; i++) {
+            var t = i / 24 * Math.PI * 2;
+            pts.push(P(b.gx + r * Math.cos(t), b.gy + r * Math.sin(t), z));
+          }
+          return pts;
+        }
+        bars.forEach(function (b) {
+          var d = b.d, t = tierOf(b.total);
+          var prog = progressOf(d);
+          var h = Math.max(0.01, b.h * prog);
+          var sel = d.idx === mapSelected;
+          s += '<g class="bar-g" data-idx="' + d.idx + '" tabindex="0" role="button" aria-label="' +
+               esc(d.name) + ' ' + b.total + '명">';
+          s += '<title>' + esc(d.name) + ' · ' + b.total + '명 (' + esc(d.sido) + ' ' + esc(d.loc) + ')</title>';
+          s += poly(groundCircle(b, hw + 5, 0.3), '',
+                    ' fill="#0e2a5c" opacity="0.10" pointer-events="none"');
+          if (sel) {
+            s += poly(groundCircle(b, hw + 9, 0.4), '',
+                      ' fill="none" stroke="#e03131" stroke-width="2.4" ' +
+                      'vector-effect="non-scaling-stroke" pointer-events="none"');
+          }
+          var faces = FACES.filter(function (f) { return f.dot > 0.03; });
+          faces.forEach(function (f) {
+            f.depth = rawProject(b.gx + f.n[0] * hw, b.gy + f.n[1] * hw, h / 2,
+                                 view.az, view.el)[2];
+          });
+          faces.sort(function (a, c) { return a.depth - c.depth; });
+          faces.forEach(function (f) {
+            var pts = [
+              P(b.gx + f.edge[0][0], b.gy + f.edge[0][1], 0),
+              P(b.gx + f.edge[1][0], b.gy + f.edge[1][1], 0),
+              P(b.gx + f.edge[1][0], b.gy + f.edge[1][1], h),
+              P(b.gx + f.edge[0][0], b.gy + f.edge[0][1], h)
+            ];
+            s += poly(pts, '', ' fill="' + shade(t.front, f.light) +
+                      '" stroke="rgba(14,42,92,.18)" stroke-width="0.6" stroke-linejoin="round"');
+          });
+          var topPts = [[-hw, -hw], [hw, -hw], [hw, hw], [-hw, hw]].map(function (c) {
+            return P(b.gx + c[0], b.gy + c[1], h);
+          });
+          s += poly(topPts, '', ' fill="' + t.top + '"' +
+                    (sel ? ' stroke="#e03131" stroke-width="2" vector-effect="non-scaling-stroke"'
+                         : ' stroke="rgba(14,42,92,.18)" stroke-width="0.6"') +
+                    ' stroke-linejoin="round"');
+          var topC = P(b.gx, b.gy, h);
+          if (prog > 0.85 && b.total >= m.valMin) {
+            s += '<text class="bar-val" x="' + topC[0].toFixed(1) + '" y="' +
+                 (topC[1] - 8).toFixed(1) + '">' + b.total + '</text>';
+          }
+          if (prog > 0.85 && d.rank <= m.nameRank) {
+            s += '<text class="bar-name" x="' + topC[0].toFixed(1) + '" y="' +
+                 (topC[1] - 31).toFixed(1) + '">' + esc(d.name) + '</text>';
+          }
+          s += '</g>';
+        });
+        /* 지역 명칭은 막대에 가려지지 않도록 막대 위에 그린다 */
+        s += regionTexts;
+        s += '</g>';
+        mapSvg.innerHTML = s;
+      }
+
+      function animateMap() {
+        if (mapAnim) cancelAnimationFrame(mapAnim);
+        if (reduceMotion) { currentProgressOf = function () { return 1; }; drawMap(currentProgressOf); return; }
+        var start = null;
+        function frame(ts) {
+          if (!start) start = ts;
+          var t = ts - start;
+          var done = true;
+          currentProgressOf = function (d) {
+            var delay = Math.min(d.idx, 70) * 15;
+            var p = (t - delay) / 720;
+            if (p < 1) done = false;
+            p = Math.max(0, Math.min(1, p));
+            return 1 - Math.pow(1 - p, 3); /* easeOutCubic */
+          };
+          drawMap(currentProgressOf);
+          if (!done) mapAnim = requestAnimationFrame(frame);
+          else mapAnim = null;
+        }
+        mapAnim = requestAnimationFrame(frame);
+      }
+
+      function showMapInfo(d) {
+        mapInfo.innerHTML =
+          '<div class="mi-rank"><strong>' + d.rank + '</strong><span>위</span></div>' +
+          '<div class="mi-main"><h3>' + esc(d.name) + '</h3>' +
+          '<p>' + esc(d.sido) + ' ' + esc(d.loc) + ' · ' + esc(d.type) +
+          ' · 재학생 ' + d.cur + ' · 졸업생 ' + d.grad + '</p></div>' +
+          '<div class="mi-total"><strong>' + d.total + '</strong><span>명</span><small>2027 수시 최초합격</small></div>';
+      }
+      function selectBar(idx, redraw) {
+        mapSelected = idx;
+        showMapInfo(DATA[idx]);
+        if (redraw) drawMap(currentProgressOf);
+      }
+      function setMapMode(mode) {
+        mapMode = mode;
+        resetView();
+        modeAllBtn.setAttribute('aria-pressed', mode === 'all' ? 'true' : 'false');
+        modeCapitalBtn.setAttribute('aria-pressed', mode === 'capital' ? 'true' : 'false');
+        animateMap();
+      }
+      function openMap() {
+        resetView();
+        mapOverlay.hidden = false;
+        document.body.classList.add('map-lock');
+        mapOverlay.scrollTop = 0;
+        requestAnimationFrame(function () {
+          mapOverlay.classList.add('open');
+          animateMap();
+        });
+        showMapInfo(DATA[mapSelected]);
+        mapClose.focus();
+      }
+      function closeMap() {
+        mapOverlay.classList.remove('open');
+        document.body.classList.remove('map-lock');
+        if (mapAnim) { cancelAnimationFrame(mapAnim); mapAnim = null; }
+        setTimeout(function () { mapOverlay.hidden = true; }, reduceMotion ? 0 : 280);
+        statsCard.focus();
+      }
+
+      statsCard.addEventListener('click', openMap);
+      statsCard.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openMap(); }
+      });
+      mapClose.addEventListener('click', closeMap);
+      modeAllBtn.addEventListener('click', function () { setMapMode('all'); });
+      modeCapitalBtn.addEventListener('click', function () { setMapMode('capital'); });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && !mapOverlay.hidden) closeMap();
+      });
+      /* --- 손가락/마우스 제스처 ---
+         한 손가락 끌기 = 3D 시점 오빗/틸트, 두 손가락 = 핀치 줌 + 이동,
+         데스크톱 Shift+끌기·오른쪽 버튼 끌기 = 이동, 휠 = 줌 */
+      var pointers = {};       /* pointerId -> {x, y} (client 좌표) */
+      var pointerCount = 0;
+      var dragMode = null;     /* 'orbit' | 'pan' | 'pinch' */
+      var dragStart = null;
+      var dragLast = null;
+      var dragMoved = false;
+      var pinchStart = null;   /* 두 손가락 시작 상태 */
+      var suppressClickUntil = 0;
+
+      function svgPoint(clientX, clientY) {
+        var m = MODES[mapMode];
+        var r = mapSvg.getBoundingClientRect();
+        return [
+          (clientX - r.left) / r.width * m.w,
+          (clientY - r.top) / r.height * m.h
+        ];
+      }
+      function pointerList() {
+        return Object.keys(pointers).map(function (id) { return pointers[id]; });
+      }
+      function beginPinch() {
+        var pts = pointerList();
+        var a = svgPoint(pts[0].x, pts[0].y);
+        var b = svgPoint(pts[1].x, pts[1].y);
+        pinchStart = {
+          dist: Math.hypot(b[0] - a[0], b[1] - a[1]) || 1,
+          mid: [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2],
+          k: view.k, tx: view.tx, ty: view.ty
+        };
+        dragMoved = true; /* 핀치는 탭이 아니다 */
+      }
+
+      mapSvg.addEventListener('pointerdown', function (e) {
+        if (e.pointerType === 'mouse' && e.button !== 0 && e.button !== 2) return;
+        try { mapSvg.setPointerCapture(e.pointerId); } catch (err) {}
+        pointers[e.pointerId] = { x: e.clientX, y: e.clientY };
+        pointerCount++;
+        if (pointerCount === 1) {
+          dragStart = { x: e.clientX, y: e.clientY };
+          dragLast = { x: e.clientX, y: e.clientY };
+          dragMoved = false;
+          pinchStart = null;
+          dragMode = (e.shiftKey || e.button === 2) ? 'pan' : 'orbit';
+        } else if (pointerCount === 2) {
+          dragMode = 'pinch';
+          beginPinch();
+          mapSvg.classList.add('dragging');
+        }
+      });
+
+      mapSvg.addEventListener('pointermove', function (e) {
+        if (!pointers[e.pointerId]) return;
+        pointers[e.pointerId] = { x: e.clientX, y: e.clientY };
+        var m = MODES[mapMode];
+        var r = mapSvg.getBoundingClientRect();
+        if (pointerCount >= 2 && pinchStart) {
+          var pts = pointerList();
+          var a = svgPoint(pts[0].x, pts[0].y);
+          var b = svgPoint(pts[1].x, pts[1].y);
+          var dist = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
+          var mid = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+          var k = Math.max(VIEW_MIN, Math.min(VIEW_MAX, pinchStart.k * dist / pinchStart.dist));
+          /* 시작 시점 두 손가락 중심 아래 있던 지점이 지금 중심 아래 오도록 (줌+이동) */
+          var sx = (pinchStart.mid[0] - pinchStart.tx) / pinchStart.k;
+          var sy = (pinchStart.mid[1] - pinchStart.ty) / pinchStart.k;
+          view.k = k;
+          view.tx = mid[0] - k * sx;
+          view.ty = mid[1] - k * sy;
+          applyView();
+        } else if (pointerCount === 1 && dragStart) {
+          if (!dragMoved &&
+              Math.hypot(e.clientX - dragStart.x, e.clientY - dragStart.y) > 8) {
+            dragMoved = true;
+            mapSvg.classList.add('dragging');
+          }
+          if (dragMoved) {
+            var dx = e.clientX - dragLast.x, dy = e.clientY - dragLast.y;
+            if (dragMode === 'pan') {
+              view.tx += dx / r.width * m.w;
+              view.ty += dy / r.height * m.h;
+              applyView();
+            } else {
+              /* 지면을 잡아 끄는 느낌: 오른쪽으로 끌면 앞쪽(남쪽)이 따라오고,
+                 아래로 끌면 더 위에서 내려다보는 기울기가 된다 */
+              orbitBy(-dx * 0.34, dy * 0.28);
+            }
+          }
+          dragLast = { x: e.clientX, y: e.clientY };
+        }
+      });
+
+      function endPointer(e) {
+        if (!pointers[e.pointerId]) return;
+        delete pointers[e.pointerId];
+        pointerCount = Math.max(0, pointerCount - 1);
+        if (dragMoved) suppressClickUntil = Date.now() + 350;
+        if (pointerCount === 1) {
+          /* 핀치에서 한 손가락으로: 남은 손가락 기준으로 다시 잡아 튐 방지 */
+          var pts = pointerList();
+          dragStart = { x: pts[0].x, y: pts[0].y };
+          dragLast = { x: pts[0].x, y: pts[0].y };
+          dragMoved = true;
+          pinchStart = null;
+          dragMode = 'orbit';
+        } else if (pointerCount === 0) {
+          dragStart = null; dragLast = null; pinchStart = null; dragMode = null;
+          mapSvg.classList.remove('dragging');
+        }
+      }
+      mapSvg.addEventListener('pointerup', endPointer);
+      mapSvg.addEventListener('pointercancel', endPointer);
+      mapSvg.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+
+      mapSvg.addEventListener('wheel', function (e) {
+        e.preventDefault();
+        var p = svgPoint(e.clientX, e.clientY);
+        var delta = e.deltaY * (e.deltaMode === 1 ? 33 : 1);
+        zoomAt(p[0], p[1], view.k * Math.exp(-delta * 0.0016));
+      }, { passive: false });
+
+      mapResetBtn.addEventListener('click', resetView);
+      document.getElementById('rotLeftBtn').addEventListener('click', function () { orbitBy(-15, 0); });
+      document.getElementById('rotRightBtn').addEventListener('click', function () { orbitBy(15, 0); });
+      document.getElementById('compassBtn').addEventListener('click', function () {
+        orbitBy(-normRot(view.az), DEFAULT_EL - view.el); /* 확대·이동은 두고 방향·기울기만 처음대로 */
+      });
+
+      mapSvg.addEventListener('click', function (e) {
+        if (Date.now() < suppressClickUntil) return; /* 드래그/핀치 뒤 탭 무시 */
+        /* 포인터 캡처로 클릭 대상이 SVG가 되므로 좌표로 막대를 찾는다 */
+        var hit = document.elementFromPoint(e.clientX, e.clientY);
+        var g = hit && hit.closest ? hit.closest('.bar-g') : null;
+        if (!g && e.target.closest) g = e.target.closest('.bar-g');
+        if (g) selectBar(parseInt(g.getAttribute('data-idx'), 10), true);
+      });
+      mapSvg.addEventListener('keydown', function (e) {
+        if (e.key !== 'Enter' && e.key !== ' ') return;
+        var g = e.target.closest ? e.target.closest('.bar-g') : null;
+        if (g) { e.preventDefault(); selectBar(parseInt(g.getAttribute('data-idx'), 10), true); }
+      });
+
+      /* ---------- 고교 유형별 (서울대 입학본부 보도자료 [표 4]) ---------- */
+      /* 보도자료의 특성화고·검정고시·기타(외국고 등)는 '기타'로 합쳤다 */
+      var TYPE_NAMES = ['일반고', '자공고', '자사고', '과학고', '영재고', '외국어고',
+        '국제고', '예술/체육고', '기타'];
+      var TRACK_NAMES = ['지역균형', '일반전형', '기회균형(사회통합)'];
+      /* 전형 순서: 지역균형, 일반전형, 기회균형(사회통합), 계. 칸은 [인원, %], null은 원문 '-' */
+      var TYPE_DATA = {
+        '2027': {
+          totals: [523, 1534, 180, 2237],
+          rows: [
+            [[495,94.6],[14,2.7],[13,2.5],[0,0.0],[0,0.0],[0,0.0],[0,0.0],[1,0.2],[0,0.0]],
+            [[468,30.5],[31,2.0],[213,13.9],[107,7.0],[386,25.2],[175,11.4],[55,3.6],[82,5.3],[17,1.1]],
+            [[144,80.0],[7,3.9],[14,7.8],[0,0.0],[5,2.8],[3,1.7],[0,0.0],[3,1.7],[4,2.2]],
+            [[1107,49.5],[52,2.3],[240,10.7],[107,4.8],[391,17.5],[178,8.0],[55,2.5],[86,3.8],[21,0.9]]
+          ]
+        },
+        '2026': {
+          totals: [508, 1518, 178, 2204],
+          rows: [
+            [[475,93.5],[16,3.1],[17,3.3],null,null,null,null,null,null],
+            [[430,28.3],[16,1.1],[192,12.6],[111,7.3],[429,28.3],[180,11.9],[62,4.1],[87,5.7],[11,0.7]],
+            [[153,86.0],[7,3.9],[8,4.5],null,null,null,[3,1.7],[3,1.7],[4,2.2]],
+            [[1058,48.0],[39,1.8],[217,9.8],[111,5.0],[429,19.5],[180,8.2],[65,2.9],[90,4.1],[15,0.7]]
+          ]
+        },
+        '2025': {
+          totals: [501, 1503, 176, 2180],
+          rows: [
+            [[469,93.6],[12,2.4],[17,3.4],null,null,null,null,[3,0.6],null],
+            [[439,29.2],[22,1.5],[184,12.2],[136,9.0],[372,24.8],[200,13.3],[51,3.4],[86,5.7],[13,0.9]],
+            [[140,79.5],[9,5.1],[12,6.8],[4,2.3],[1,0.6],[2,1.1],[2,1.1],[2,1.1],[4,2.3]],
+            [[1048,48.1],[43,2.0],[213,9.8],[140,6.4],[373,17.1],[202,9.3],[53,2.4],[91,4.2],[17,0.8]]
+          ]
+        }
+      };
+
+      var typeOverlay = document.getElementById('typeOverlay');
+      var typeEntry = document.getElementById('typeEntry');
+      var typeClose = document.getElementById('typeClose');
+      var typeList = document.getElementById('typeList');
+      var typeTotals = document.getElementById('typeTotals');
+      var typeYearTitle = document.getElementById('typeYearTitle');
+      var typeYear = '2027';
+
+      function fmtNum(n) { return n.toLocaleString('ko-KR'); }
+
+      function renderTypes() {
+        var d = TYPE_DATA[typeYear];
+        typeYearTitle.textContent = typeYear + '학년도 · 전체 ' + fmtNum(d.totals[3]) + '명';
+        typeTotals.innerHTML = TRACK_NAMES.map(function (name, i) {
+          return '<div class="tt"><span>' + name + '</span><strong>' +
+            fmtNum(d.totals[i]) + '<span class="unit">명</span></strong></div>';
+        }).join('');
+        typeList.innerHTML = TYPE_NAMES.map(function (name, ti) {
+          var total = d.rows[3][ti];
+          var cells = TRACK_NAMES.map(function (track, ri) {
+            var c = d.rows[ri][ti];
+            if (!c) return '<div><dt>' + track + '</dt><dd class="na">-</dd></div>';
+            return '<div><dt>' + track + '</dt><dd>' + fmtNum(c[0]) +
+              '<span class="p">' + c[1].toFixed(1) + '%</span></dd></div>';
+          }).join('');
+          /* 막대 길이는 전체 합격생 대비 비율(%) 그대로 — 일반고 49.5%면 절반쯤 찬다 */
+          var width = total[1];
+          return '<article class="type-card' + (ti === 0 ? ' major' : '') + '">' +
+            '<div class="tc-top"><h4>' + name + '</h4>' +
+            '<div class="tc-total"><strong>' + fmtNum(total[0]) + '</strong>' +
+            '<span class="unit">명</span><span class="pct">' + total[1].toFixed(1) + '%</span></div></div>' +
+            '<div class="tc-bar" aria-hidden="true"><i style="width:' + width.toFixed(1) + '%"></i></div>' +
+            '<dl class="tc-rows">' + cells + '</dl></article>';
+        }).join('');
+      }
+
+      /* 2025~2027 한눈에: 전체는 꺾은선(500~1,000명·20~45% 생략).
+         유형을 누르면 꺾은선에서 그 유형만 진하게·나머지는 옅게 표시되고,
+         꺾은선 아래에 그 유형 막대그래프가 나타난다. 빈 바탕을 누르면 전체가 다시 보인다. */
+      var trendChart = document.getElementById('trendChart');
+      var trendReadout = document.getElementById('trendReadout');
+      var trendTotals = document.getElementById('trendTotals');
+      var trendMode = 'count';
+      var trendSel = null;
+      var trendBarAnimate = false;
+      var TREND_YEARS = ['2025', '2026', '2027'];
+      var TREND_SHORT = ['일반고', '자공고', '자사고', '과학고', '영재고', '외국어고',
+        '국제고', '예술/체육고', '기타'];
+      var TREND_COLORS = ['#e8a90c', '#a9713f', '#e4572e', '#7b5ea7', '#3f7fbf', '#15917b',
+        '#5da24a', '#d6417a', '#9aa3ad'];
+
+      function trendCell(year, ti) {
+        var c = TYPE_DATA[year].rows[3][ti];
+        return trendMode === 'count' ? c[0] : c[1];
+      }
+      function trendFmt(v) {
+        return trendMode === 'count' ? fmtNum(v) + '명' : v.toFixed(1) + '%';
+      }
+      function trendOrder() {
+        return TYPE_NAMES.map(function (_, ti) { return ti; }).sort(function (a, b) {
+          return TYPE_DATA['2027'].rows[3][b][0] - TYPE_DATA['2027'].rows[3][a][0];
+        });
+      }
+
+      function trendReadoutHtml() {
+        /* 유형을 선택해 상세 막대그래프가 뜨면 그 아래 설명 문구는 표시하지 않는다 */
+        if (trendSel !== null) return '';
+        return '선이나 오른쪽 이름표를 누르면 그 유형의 막대그래프가 아래에 나옵니다.';
+      }
+
+      /* 전체 유형 꺾은선: 일반고만 있는 위쪽 구간과 나머지가 몰린 아래쪽 구간 사이를 생략한다 */
+      function trendLineSvg(W, H) {
+        var isCount = trendMode === 'count';
+        var padL = 46, padR = 118, padT = 16, padB = 34;
+        var plotW = W - padL - padR, plotH = H - padT - padB;
+        var xs = [padL + 14, padL + plotW / 2, padL + plotW - 8];
+        var order = trendOrder();
+
+        var lowMax = isCount ? 500 : 20;
+        var highMin = isCount ? 1000 : 45;
+        var highMax = isCount ? 1150 : 52;
+        var lowTicks = isCount ? [0, 100, 200, 300, 400, 500] : [0, 5, 10, 15, 20];
+        var highTicks = isCount ? [1000, 1100] : [45, 50];
+        var gapH = 30;
+        var highH = Math.round(plotH * 0.2);
+        var lowH = plotH - highH - gapH;
+        var highBottom = padT + highH;
+        var lowTop = highBottom + gapH;
+        var bottom = padT + plotH;
+        var Y = function (v) {
+          if (v <= lowMax) return lowTop + lowH * (1 - v / lowMax);
+          return padT + highH * (1 - (v - highMin) / (highMax - highMin));
+        };
+
+        var svg = '<rect class="chart-bg" x="0" y="0" width="' + W + '" height="' + H + '"' +
+          (trendSel === null ? '' :
+            ' tabindex="0" role="button" aria-label="전체 고교 유형 그래프 다시 보기"') + '/>';
+        lowTicks.concat(highTicks).forEach(function (tv) {
+          var ty = Y(tv);
+          svg += '<line class="' + (tv === 0 ? 'axis' : 'grid') + '" x1="' + padL +
+            '" x2="' + (padL + plotW) + '" y1="' + ty.toFixed(1) + '" y2="' + ty.toFixed(1) + '"/>' +
+            '<text class="ylab" x="' + (padL - 7) + '" y="' + (ty + 4).toFixed(1) + '">' +
+            (isCount ? fmtNum(tv) : tv + '%') + '</text>';
+        });
+        /* 생략 구간 표시: 옅은 띠 + 점선 경계만 (사선·문구 없음) */
+        svg += '<rect class="break-band" x="' + padL + '" y="' + highBottom.toFixed(1) +
+          '" width="' + plotW + '" height="' + gapH + '"/>' +
+          '<line class="break-edge" x1="' + padL + '" x2="' + (padL + plotW) +
+          '" y1="' + highBottom.toFixed(1) + '" y2="' + highBottom.toFixed(1) + '"/>' +
+          '<line class="break-edge" x1="' + padL + '" x2="' + (padL + plotW) +
+          '" y1="' + lowTop.toFixed(1) + '" y2="' + lowTop.toFixed(1) + '"/>';
+        TREND_YEARS.forEach(function (y, yi) {
+          svg += '<text class="xlab" x="' + xs[yi].toFixed(1) + '" y="' + (H - 10) + '">' + y + '</text>';
+        });
+
+        /* 오른쪽 이름표(2027 값) 겹침 풀기: 아래쪽 몰린 유형들을 위아래로 편다 */
+        var labelY = {};
+        var gap = 17, prev = -Infinity;
+        order.forEach(function (ti) {
+          var ly = Math.max(Y(trendCell('2027', ti)), prev + gap);
+          labelY[ti] = ly; prev = ly;
+        });
+        if (prev > bottom) {
+          var next = bottom + gap;
+          for (var k = order.length - 1; k >= 0; k--) {
+            labelY[order[k]] = Math.min(labelY[order[k]], next - gap);
+            next = labelY[order[k]];
+          }
+        }
+
+        /* 선택한 유형은 맨 위에 그려 진한 선·값 표시가 옅어진 나머지에 가려지지 않게 한다 */
+        var drawOrder = order.filter(function (ti) { return ti !== trendSel; });
+        if (trendSel !== null) drawOrder.push(trendSel);
+        drawOrder.forEach(function (ti) {
+          var color = TREND_COLORS[ti];
+          var isSel = ti === trendSel;
+          var isDim = trendSel !== null && !isSel;
+          var pts = TREND_YEARS.map(function (y, yi) {
+            return xs[yi].toFixed(1) + ',' + Y(trendCell(y, ti)).toFixed(1);
+          }).join(' ');
+          var endY = Y(trendCell('2027', ti));
+          var ly = labelY[ti];
+          var g = '<g class="tl' + (isDim ? ' dim' : '') + (isSel ? ' sel' : '') +
+            '" data-ti="' + ti + '" tabindex="0" role="button" aria-pressed="' +
+            (isSel ? 'true' : 'false') + '" aria-label="' + TYPE_NAMES[ti] +
+            (isSel ? ' 선택됨, 아래에 막대그래프 표시 중' : ' 선택해 아래에 막대그래프 보기') + '">';
+          if (Math.abs(ly - endY) > 5) {
+            g += '<line x1="' + (xs[2] + 4).toFixed(1) + '" y1="' + endY.toFixed(1) +
+              '" x2="' + (xs[2] + 11).toFixed(1) + '" y2="' + ly.toFixed(1) +
+              '" stroke="' + color + '" stroke-width="1" opacity=".55"/>';
+          }
+          g += '<polyline points="' + pts + '" fill="none" stroke="transparent" stroke-width="20"/>' +
+            '<polyline points="' + pts + '" fill="none" stroke="' + color + '" stroke-width="' +
+            (isSel ? 3.8 : ti === 0 ? 3.6 : 2.4) +
+            '" stroke-linejoin="round" stroke-linecap="round"/>';
+          TREND_YEARS.forEach(function (y, yi) {
+            g += '<circle cx="' + xs[yi].toFixed(1) + '" cy="' + Y(trendCell(y, ti)).toFixed(1) +
+              '" r="' + (isSel ? 5 : 3.2) + '" style="fill:var(--surface)" stroke="' + color +
+              '" stroke-width="' + (isSel ? 2.8 : 2.2) + '"/>';
+            if (isSel) {
+              var py = Y(trendCell(y, ti));
+              /* 생략 띠에 닿는 값(비율 모드 영재고 등)은 점 아래에 표시해 띠와 겹치지 않게 */
+              var vy = (trendCell(y, ti) <= lowMax && py - 12 < lowTop + 4) ? py + 22 : py - 12;
+              g += '<text class="pt-val" text-anchor="middle" x="' + xs[yi].toFixed(1) +
+                '" y="' + vy.toFixed(1) + '">' +
+                trendFmt(trendCell(y, ti)) + '</text>';
+            }
+          });
+          /* 이름표 자리 전체를 눌러도 선택되게 투명 영역을 깐다 */
+          g += '<rect x="' + (xs[2] + 8).toFixed(1) + '" y="' + (ly - gap / 2).toFixed(1) +
+            '" width="' + (padR - 8) + '" height="' + gap + '" fill="transparent"/>' +
+            '<text class="end-label" x="' + (xs[2] + 15).toFixed(1) + '" y="' +
+            (ly + 4.5).toFixed(1) + '">' + TREND_SHORT[ti] +
+            ' <tspan class="v">' + trendFmt(trendCell('2027', ti)) + '</tspan></text></g>';
+          svg += g;
+        });
+        return svg;
+      }
+
+      /* 선택한 유형 하나의 2025~2027 막대그래프 (꺾은선 아래에 표시) */
+      function trendBarSvg(W, H) {
+        var isCount = trendMode === 'count';
+        var ti = trendSel;
+        var padL = 46, padR = 24, padT = 46, padB = 34;
+        var plotW = W - padL - padR, plotH = H - padT - padB;
+        var bottom = padT + plotH;
+        var values = TREND_YEARS.map(function (y) { return trendCell(y, ti); });
+        var maxVal = Math.max.apply(null, values) || 1;
+        /* 4·5구간 중 상한이 최대값에 가장 가깝게 붙는 눈금을 고른다 (위쪽 빈 공간 방지) */
+        var intervals = 4, step = 1, scaleMax = Infinity;
+        [4, 5].forEach(function (n) {
+          var rawStep = maxVal / n;
+          var mag = Math.pow(10, Math.floor(Math.log10(rawStep)));
+          var norm = rawStep / mag;
+          var st = (norm <= 1 ? 1 : norm <= 2 ? 2 : norm <= 2.5 ? 2.5 : norm <= 5 ? 5 : 10) * mag;
+          if (st * n >= maxVal * 1.05 && st * n < scaleMax) {
+            intervals = n; step = st; scaleMax = st * n;
+          }
+        });
+        if (!isFinite(scaleMax)) { intervals = 5; step = maxVal / 5; scaleMax = maxVal; }
+        var tickDecimals = 0;
+        while (tickDecimals < 3 &&
+               Math.abs(step * Math.pow(10, tickDecimals) -
+                        Math.round(step * Math.pow(10, tickDecimals))) > 1e-9) tickDecimals++;
+        var Y = function (v) { return padT + plotH - (v / scaleMax) * plotH; };
+        var yearColors = ['var(--y25)', 'var(--y26)', 'var(--y27)'];
+        var barW = Math.min(88, plotW / 3 * 0.52);
+
+        var svg = '<rect class="chart-bg" x="0" y="0" width="' + W + '" height="' + H +
+          '" tabindex="0" role="button" aria-label="전체 고교 유형 그래프 다시 보기"/>' +
+          '<circle cx="' + (padL + 6) + '" cy="20" r="6" fill="' + TREND_COLORS[ti] + '"/>' +
+          '<text class="bar-title" x="' + (padL + 20) + '" y="26">' + TYPE_NAMES[ti] +
+          (TYPE_NAMES[ti] === '기타' ?
+            ' <tspan class="bar-subtitle">(검정고시, 특성화고, 외국계 등)</tspan>' : '') +
+          '</text>';
+        for (var i = 0; i <= intervals; i++) {
+          var tv = step * i, ty = Y(tv);
+          svg += '<line class="' + (i === 0 ? 'axis' : 'grid') + '" x1="' + padL +
+            '" x2="' + (padL + plotW) + '" y1="' + ty.toFixed(1) + '" y2="' + ty.toFixed(1) + '"/>' +
+            '<text class="ylab" x="' + (padL - 7) + '" y="' + (ty + 4).toFixed(1) + '">' +
+            (isCount ? fmtNum(tv) : tv.toFixed(tickDecimals) + '%') + '</text>';
+        }
+        TREND_YEARS.forEach(function (y, yi) {
+          var cx = padL + plotW * (yi + 0.5) / 3;
+          var top = Y(values[yi]);
+          var x = cx - barW / 2, r = Math.min(8, Math.max(0, bottom - top));
+          svg += '<g class="trend-bar">' +
+            '<path d="M' + x.toFixed(1) + ' ' + bottom.toFixed(1) +
+            ' L' + x.toFixed(1) + ' ' + (top + r).toFixed(1) +
+            ' Q' + x.toFixed(1) + ' ' + top.toFixed(1) + ' ' + (x + r).toFixed(1) + ' ' + top.toFixed(1) +
+            ' L' + (x + barW - r).toFixed(1) + ' ' + top.toFixed(1) +
+            ' Q' + (x + barW).toFixed(1) + ' ' + top.toFixed(1) + ' ' + (x + barW).toFixed(1) + ' ' + (top + r).toFixed(1) +
+            ' L' + (x + barW).toFixed(1) + ' ' + bottom.toFixed(1) + ' Z" style="fill:' + yearColors[yi] + '"/>' +
+            '<text class="pt-val" text-anchor="middle" x="' + cx.toFixed(1) + '" y="' +
+            (top - 9).toFixed(1) + '">' + trendFmt(values[yi]) + '</text>' +
+            '<text class="bar-year" x="' + cx.toFixed(1) + '" y="' + (H - 10) + '">' + y + '</text></g>';
+        });
+        return svg;
+      }
+
+      function renderTrend() {
+        var isCount = trendMode === 'count';
+        trendTotals.innerHTML = '전체 합격생 ' + TREND_YEARS.map(function (y) {
+          return y + ' <strong>' + fmtNum(TYPE_DATA[y].totals[3]) + '명</strong>';
+        }).join(' → ');
+
+        var W = trendChart.clientWidth;
+        if (!W) return; /* 오버레이가 열릴 때 다시 그린다 */
+        var H = Math.max(360, Math.min(460, Math.round(W * 0.62)));
+        var lineLabel = '9개 고교 유형의 2025학년도부터 2027학년도까지 전체 합격생 ' +
+          (isCount ? '인원' : '비율') + ' 꺾은선 그래프. ' +
+          (isCount ? '500명에서 1,000명 사이는 생략했습니다. ' : '20%에서 45% 사이는 생략했습니다. ') +
+          '오른쪽 이름표는 2027학년도 값이며, 선이나 이름표를 누르면 그 유형만 진하게 표시되고 ' +
+          '나머지는 옅어지며 아래에 그 유형의 막대그래프가 나옵니다.' +
+          (trendSel === null ? '' :
+            ' 지금은 ' + TYPE_NAMES[trendSel] + '이 선택되어 있고, 꺾은선 그래프의 빈 바탕을 누르면 전체 유형이 다시 보입니다.');
+        var html =
+          '<svg class="trend-svg trend-line-svg' + (trendSel === null ? '' : ' returnable') +
+          '" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + lineLabel + '">' +
+          trendLineSvg(W, H) + '</svg>';
+        if (trendSel !== null) {
+          var barH = Math.max(250, Math.min(320, Math.round(W * 0.48)));
+          var barLabel = TYPE_NAMES[trendSel] + '의 2025학년도부터 2027학년도까지 전체 합격생 ' +
+            (isCount ? '인원' : '비율') + ' 막대그래프.';
+          html += '<div class="trend-bar-wrap' + (trendBarAnimate ? ' in' : '') + '">' +
+            '<svg class="trend-svg trend-bar-svg returnable" viewBox="0 0 ' + W + ' ' + barH +
+            '" role="img" aria-label="' + barLabel + '">' +
+            trendBarSvg(W, barH) + '</svg></div>';
+        }
+        trendBarAnimate = false;
+        trendChart.innerHTML = html;
+        trendReadout.innerHTML = trendReadoutHtml();
+      }
+
+      function focusTrendLine(ti) {
+        var el = trendChart.querySelector('[data-ti="' + ti + '"]');
+        if (el) el.focus({ preventScroll: true });
+      }
+      function selectTrend(ti, keepFocus) {
+        var isNew = trendSel !== ti;
+        trendSel = ti;
+        trendBarAnimate = isNew;
+        renderTrend();
+        if (keepFocus) focusTrendLine(ti);
+        /* 아래에 나타난 막대그래프가 화면 밖에 있으면 보이는 만큼만 스크롤한다 */
+        if (isNew) {
+          var wrap = trendChart.querySelector('.trend-bar-wrap');
+          if (wrap) {
+            var r = wrap.getBoundingClientRect();
+            if (r.bottom > window.innerHeight || r.top < 0) {
+              wrap.scrollIntoView({
+                block: 'nearest',
+                behavior: reduceMotion ? 'auto' : 'smooth'
+              });
+            }
+          }
+        }
+      }
+      function clearTrend(keepFocus) {
+        var prev = trendSel;
+        trendSel = null;
+        renderTrend();
+        if (keepFocus && prev !== null) focusTrendLine(prev);
+      }
+
+      trendChart.addEventListener('click', function (e) {
+        var g = e.target.closest ? e.target.closest('[data-ti]') : null;
+        if (g) {
+          /* 옅어진 다른 유형을 눌러도 그 유형으로 바로 바뀐다 */
+          selectTrend(parseInt(g.getAttribute('data-ti'), 10), false);
+          return;
+        }
+        if (trendSel !== null &&
+            !(e.target.closest && e.target.closest('.trend-bar'))) {
+          /* 꺾은선(또는 막대) 그래프의 빈 바탕을 누르면 막대가 사라지고 전체가 다시 보인다 */
+          clearTrend(false);
+        }
+      });
+      trendChart.addEventListener('keydown', function (e) {
+        if (e.key !== 'Enter' && e.key !== ' ') return;
+        var g = e.target.closest ? e.target.closest('[data-ti]') : null;
+        if (g) {
+          e.preventDefault();
+          selectTrend(parseInt(g.getAttribute('data-ti'), 10), true);
+          return;
+        }
+        if (trendSel !== null &&
+            e.target.classList && e.target.classList.contains('chart-bg')) {
+          e.preventDefault();
+          clearTrend(true);
+        }
+      });
+
+      document.querySelectorAll('.trend-toggle button').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          trendMode = btn.getAttribute('data-mode');
+          document.querySelectorAll('.trend-toggle button').forEach(function (b) {
+            b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+          });
+          renderTrend();
+        });
+      });
+
+      var trendResizeTimer = null;
+      window.addEventListener('resize', function () {
+        if (typeOverlay.hidden) return;
+        clearTimeout(trendResizeTimer);
+        trendResizeTimer = setTimeout(renderTrend, 150);
+      });
+      renderTrend();
+
+      document.querySelectorAll('.type-toggle button').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          typeYear = btn.getAttribute('data-year');
+          document.querySelectorAll('.type-toggle button').forEach(function (b) {
+            b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+          });
+          renderTypes();
+        });
+      });
+
+      function openTypes() {
+        typeOverlay.hidden = false;
+        renderTrend();
+        document.body.classList.add('map-lock');
+        typeOverlay.scrollTop = 0;
+        requestAnimationFrame(function () {
+          requestAnimationFrame(function () { typeOverlay.classList.add('open'); });
+        });
+        typeClose.focus();
+      }
+      function closeTypes() {
+        typeOverlay.classList.remove('open');
+        document.body.classList.remove('map-lock');
+        setTimeout(function () { typeOverlay.hidden = true; }, reduceMotion ? 0 : 280);
+        typeEntry.focus();
+      }
+      typeEntry.addEventListener('click', openTypes);
+      typeClose.addEventListener('click', closeTypes);
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && !typeOverlay.hidden) closeTypes();
+      });
+      renderTypes();
+
+      render();
+    </script>
+  </body>
+</html>
