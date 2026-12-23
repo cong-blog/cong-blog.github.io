@@ -105,12 +105,16 @@
       .source-line a:hover { text-decoration: underline; }
 
       /* ---------- Toolbar ---------- */
+      /* 평소에는 투명하게 둬서 위 카드의 그림자가 바탕에 그대로 이어지게 하고,
+         스크롤해 상단에 붙었을 때만 불투명 배경을 켠다 (sentinel 감지) */
+      .toolbar-sentinel { height: 1px; margin-top: 5px; }
       .toolbar {
         position: sticky; top: 0; z-index: 20;
-        background: var(--toolbar-bg);
+        background-color: transparent;
         padding: 16px 0 10px;
-        margin-top: 6px;
+        margin-top: 0;
       }
+      .toolbar.stuck { background-color: var(--toolbar-bg); }
       .searchbox { position: relative; }
       .searchbox svg {
         position: absolute; left: 16px; top: 50%; transform: translateY(-50%);
@@ -728,7 +732,7 @@
         .type-card .tc-total strong { font-size: 21px; }
       }
       @media print {
-        .toolbar, .reset-btn, .map-overlay, .map-hint, .type-entry, .type-overlay { display: none !important; }
+        .toolbar, .toolbar-sentinel, .reset-btn, .map-overlay, .map-hint, .type-entry, .type-overlay { display: none !important; }
         body { background: #fff; }
         .row, .notes { break-inside: avoid; }
       }
@@ -765,7 +769,8 @@
         <span class="te-go">보기 <span aria-hidden="true">›</span></span>
       </button>
 
-      <div class="toolbar">
+      <div class="toolbar-sentinel" id="toolbarSentinel" aria-hidden="true"></div>
+      <div class="toolbar" id="toolbar">
         <div class="searchbox">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
           <input id="q" type="search" inputmode="search" autocomplete="off"
@@ -2301,6 +2306,30 @@
         if (e.key === 'Escape' && !typeOverlay.hidden) closeTypes();
       });
       renderTypes();
+
+      /* 검색 영역이 상단에 붙었을 때만 불투명 배경을 켠다 */
+      var toolbar = document.getElementById('toolbar');
+      var toolbarSentinel = document.getElementById('toolbarSentinel');
+      if (toolbar && toolbarSentinel) {
+        if ('IntersectionObserver' in window) {
+          new IntersectionObserver(function (entries) {
+            var entry = entries[0];
+            toolbar.classList.toggle(
+              'stuck',
+              !entry.isIntersecting && entry.boundingClientRect.top < 0
+            );
+          }, { threshold: 0 }).observe(toolbarSentinel);
+        } else {
+          var syncToolbarStuck = function () {
+            toolbar.classList.toggle(
+              'stuck',
+              toolbarSentinel.getBoundingClientRect().bottom <= 0
+            );
+          };
+          window.addEventListener('scroll', syncToolbarStuck, { passive: true });
+          syncToolbarStuck();
+        }
+      }
 
       render();
     </script>
