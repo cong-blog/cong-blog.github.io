@@ -917,7 +917,10 @@
             <button type="button" id="modeAll" aria-pressed="true">전체 지도</button>
             <button type="button" id="modeCapital" aria-pressed="false">수도권 확대</button>
           </div>
-          <div class="map-legend" aria-label="막대 색상 기준">
+          <div class="map-toggle" role="group" aria-label="지도 표시 대상">
+            <button type="button" id="medOnlyBtn" aria-pressed="false">의대만 보기</button>
+          </div>
+          <div class="map-legend" id="mapLegend" aria-label="막대 색상 기준">
             <span><span class="sw" style="background:#f2b705"></span>10명 이상</span>
             <span><span class="sw" style="background:#4a7fc9"></span>6~9명</span>
             <span><span class="sw" style="background:#9db9dd"></span>3~5명</span>
@@ -1321,7 +1324,10 @@
       var statsCard = document.getElementById('statsCard');
       var modeAllBtn = document.getElementById('modeAll');
       var modeCapitalBtn = document.getElementById('modeCapital');
+      var medOnlyBtn = document.getElementById('medOnlyBtn');
+      var mapLegend = document.getElementById('mapLegend');
       var mapMode = 'all';
+      var medOnly = false; /* 지도 의대만 보기 */
       var mapSelected = 0; /* 대원외고 */
       var mapAnim = null;
       var mapResetBtn = document.getElementById('mapReset');
@@ -1488,10 +1494,14 @@
       function barsForMode(m) {
         var bars = [];
         DATA.forEach(function (d) {
+          var med = medOf(d);
+          if (medOnly && !med) return;
           var b = barPoints(d, m);
           if (b) bars.push({
-            d: d, gx: b.x - m.w / 2, gy: b.y - m.h / 2, total: b.total,
-            h: m.hBase + b.total * m.hUnit
+            d: d, gx: b.x - m.w / 2, gy: b.y - m.h / 2,
+            total: medOnly ? med : b.total,
+            h: medOnly ? m.hBase + med * m.hUnit * 6
+                       : m.hBase + b.total * m.hUnit
           });
         });
         return bars;
@@ -1678,13 +1688,13 @@
           return pts;
         }
         bars.forEach(function (b) {
-          var d = b.d, t = tierOf(b.total);
+          var d = b.d, t = medOnly ? TIERS[b.total >= 2 ? 0 : 1] : tierOf(b.total);
           var prog = progressOf(d);
           var h = Math.max(0.01, b.h * prog);
           var sel = d.idx === mapSelected;
           s += '<g class="bar-g" data-idx="' + d.idx + '" tabindex="0" role="button" aria-label="' +
-               esc(d.name) + ' ' + b.total + '명">';
-          s += '<title>' + esc(d.name) + ' · ' + b.total + '명 (' + esc(d.sido) + ' ' + esc(d.loc) + ')</title>';
+               esc(d.name) + (medOnly ? ' 의대 ' : ' ') + b.total + '명">';
+          s += '<title>' + esc(d.name) + ' · ' + (medOnly ? '의대 ' : '') + b.total + '명 (' + esc(d.sido) + ' ' + esc(d.loc) + ')</title>';
           s += poly(groundCircle(b, hw + 5, 0.3), '',
                     ' fill="#0e2a5c" opacity="0.10" pointer-events="none"');
           if (sel) {
@@ -1716,11 +1726,11 @@
                          : ' stroke="rgba(14,42,92,.18)" stroke-width="0.6"') +
                     ' stroke-linejoin="round"');
           var topC = P(b.gx, b.gy, h);
-          if (prog > 0.85 && b.total >= m.valMin) {
+          if (prog > 0.85 && (medOnly || b.total >= m.valMin)) {
             s += '<text class="bar-val" x="' + topC[0].toFixed(1) + '" y="' +
                  (topC[1] - 8).toFixed(1) + '">' + b.total + '</text>';
           }
-          if (prog > 0.85 && d.rank <= m.nameRank) {
+          if (prog > 0.85 && (medOnly ? b.total >= 2 : d.rank <= m.nameRank)) {
             s += '<text class="bar-name" x="' + topC[0].toFixed(1) + '" y="' +
                  (topC[1] - 31).toFixed(1) + '">' + esc(d.name) + '</text>';
           }
@@ -1759,7 +1769,8 @@
           '<div class="mi-rank"><strong>' + d.rank + '</strong><span>위</span></div>' +
           '<div class="mi-main"><h3>' + esc(d.name) + '</h3>' +
           '<p>' + esc(d.sido) + ' ' + esc(d.loc) + ' · ' + esc(d.type) +
-          ' · 재학생 ' + d.cur + ' · 졸업생 ' + d.grad + '</p></div>' +
+          ' · 재학생 ' + d.cur + ' · 졸업생 ' + d.grad +
+          (medOf(d) ? ' · 의대 ' + medOf(d) + '명' : '') + '</p></div>' +
           '<div class="mi-total"><strong>' + d.total + '</strong><span>명</span><small>2027 수시 최초합격</small></div>';
       }
       function selectBar(idx, redraw) {
@@ -1799,6 +1810,19 @@
         if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openMap(); }
       });
       mapClose.addEventListener('click', closeMap);
+      var LEGEND_ALL = mapLegend.innerHTML;
+      var LEGEND_MED = '<span><span class="sw" style="background:#f2b705"></span>의대 2명</span>' +
+                       '<span><span class="sw" style="background:#4a7fc9"></span>의대 1명</span>';
+      medOnlyBtn.addEventListener('click', function () {
+        medOnly = !medOnly;
+        medOnlyBtn.setAttribute('aria-pressed', medOnly ? 'true' : 'false');
+        mapLegend.innerHTML = medOnly ? LEGEND_MED : LEGEND_ALL;
+        if (medOnly && !medOf(DATA[mapSelected])) {
+          var first = DATA.filter(function (d) { return medOf(d) >= 2; })[0];
+          if (first) selectBar(first.idx, false);
+        }
+        animateMap();
+      });
       modeAllBtn.addEventListener('click', function () { setMapMode('all'); });
       modeCapitalBtn.addEventListener('click', function () { setMapMode('capital'); });
       document.addEventListener('keydown', function (e) {
