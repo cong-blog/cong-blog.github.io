@@ -4,9 +4,9 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
+<meta name="robots" content="noai, noimageai" />
 <link rel="icon" href="data:," />
 <title>서울대 2027 수시 학과별 모집인원·충원합격(추합) 현황</title>
-<meta name="robots" content="noai, noimageai" />
 <meta name="GPTBot" content="noindex, nofollow" />
 <meta name="ClaudeBot" content="noindex, nofollow" />
 <meta name="CCBot" content="noindex, nofollow" />
@@ -17,17 +17,15 @@
 <meta name="Amazonbot" content="noindex, nofollow" />
 <meta name="Applebot-Extended" content="noindex, nofollow" />
 <meta name="meta-externalagent" content="noindex, nofollow" />
-<link rel="icon" href="data:," />
-<title>서울대 2027 수시 학과별 모집인원·충원합격(추합) 현황</title>
 <meta name="description" content="서울대학교 2027학년도 수시 학과별 전체 정원·수시 모집인원과 1차·2차 충원합격(추합) 현황" />
 <meta property="og:type" content="website" />
 <meta property="og:title" content="서울대 2027 수시 학과별 모집인원·충원합격(추합) 현황" />
 <meta property="og:description" content="서울대학교 2027학년도 수시 학과별 전체 정원·수시 모집인원과 1차·2차 충원합격(추합) 현황" />
 <meta property="og:url" content="https://cong-blog.github.io/SNU-susi-chuhap.html" />
-<meta property="og:image" content="https://www.snu.ac.kr/webdata/kor/gallery/thumb/59azff1z563z284z8bez820z325z0b6zd50za06z8d.jpg" />
-<meta property="og:image:width" content="330" />
-<meta property="og:image:height" content="220" />
-<meta property="og:image:alt" content="서울대학교 정문 '샤' 주간" />
+<meta property="og:image" content="https://people.snu.ac.kr/webdata/webzine/upimages/2211/fbed551a640244752e6b0623f890ed4a_1668087016_9569.jpg" />
+<meta property="og:image:width" content="900" />
+<meta property="og:image:height" content="600" />
+<meta property="og:image:alt" content="서울대학교 정문광장과 관악산 전경" />
 <meta name="twitter:card" content="summary_large_image" />
 <style>
   :root{
@@ -35,6 +33,7 @@
     --navy:#0d2a5e; --blue:#1d4ed8; --blue-soft:#e3ebfd; --gold:#b8860b; --gold-soft:#faf0d7;
     --green:#0e7a4a; --green-soft:#dcf2e6; --red:#c0392b; --red-soft:#fbe7e4;
     --detail-bg:#e0eaf9; --detail-line:#b9cbe9; --detail-line-strong:#93aed9;
+    --grid:rgba(100,116,145,.6);
     --radius:18px;
   }
   @media (prefers-color-scheme: dark){
@@ -43,6 +42,7 @@
       --navy:#9db9f2; --blue:#7aa2f7; --blue-soft:#1c2a4d; --gold:#e3b341; --gold-soft:#332a12;
       --green:#4cc38a; --green-soft:#123324; --red:#f08a7d; --red-soft:#3a1d19;
       --detail-bg:#1e2c4d; --detail-line:#33477a; --detail-line-strong:#4a63a0;
+      --grid:rgba(180,195,225,.55);
     }
   }
   *{box-sizing:border-box}
@@ -80,6 +80,46 @@
   @media (max-width:760px){
     .summary{grid-template-columns:1fr 1fr}
     .summary .sum-card:last-child{grid-column:1/-1}
+  }
+
+  /* 그래프 */
+  .charts{display:grid; gap:14px; margin:24px 0 0}
+  .chart-card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:18px}
+  .chart-head{display:flex; align-items:baseline; gap:8px 14px; flex-wrap:wrap; margin-bottom:6px}
+  .chart-head h2{font-size:18px}
+  .chart-sub{font-size:13px; color:var(--sub)}
+  .chart-legend{display:flex; gap:14px; flex-wrap:wrap; margin-left:auto; font-size:12.5px; color:var(--sub); align-items:center}
+  .chart-legend i{display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:5px}
+  .c-row{padding:8px 0; border-top:1px solid var(--line)}
+  .c-row:first-child{border-top:none}
+  .c-line{display:flex; align-items:baseline; gap:4px 10px; flex-wrap:wrap}
+  .c-name{font-weight:700; font-size:14px; letter-spacing:-.01em}
+  .c-name .c-college{color:var(--sub); font-weight:500; font-size:11.5px; margin-left:5px}
+  .c-nums{margin-left:auto; font-size:12.5px; color:var(--sub); font-variant-numeric:tabular-nums; white-space:nowrap}
+  .c-nums b{color:var(--ink); font-weight:800}
+  .chuhap-pill{background:var(--gold-soft); color:var(--gold); border-radius:999px; padding:1px 10px; font-size:12.5px; font-weight:800; white-space:nowrap; font-variant-numeric:tabular-nums}
+  .chuhap-pill.zero{background:var(--bg); color:var(--sub); font-weight:600}
+  .c-track{position:relative; height:14px; background:var(--bg); border-radius:5px; margin-top:6px}
+  .c-fill{display:flex; height:100%; border-radius:5px; overflow:hidden}
+  /* 10명 단위 세로 눈금선: 막대 위·빈 트랙 모두에서 보이도록 중간 톤, 위아래로 살짝 연장 */
+  .gridline{position:absolute; top:-3px; bottom:-3px; width:1px; margin-left:-.5px; background:var(--grid); pointer-events:none}
+  .c-fill div{min-width:0}
+  .seg-chuhap{background:#f06423}
+  .seg-quota{background:#0d2a5e}
+  @media (prefers-color-scheme: dark){
+    .seg-chuhap{background:#ff8a4c}
+    .seg-quota{background:#4666a8}
+  }
+  .axis{position:relative; height:18px; margin-top:5px; font-size:11px; color:var(--sub); font-variant-numeric:tabular-nums}
+  .axis span{position:absolute; transform:translateX(-50%); white-space:nowrap; font-weight:600}
+  .axis span:first-child{transform:none}
+  .axis span:last-child{transform:translateX(-100%)}
+  @media (max-width:560px){
+    .chart-card{padding:14px 12px}
+    .c-name{font-size:13.5px}
+    .c-nums{font-size:11.5px}
+    .chuhap-pill{font-size:11.5px; padding:1px 8px}
+    .chart-legend{margin-left:0}
   }
 
   /* 한 표 */
@@ -256,6 +296,18 @@
       <div class="cd"><div class="v" id="cdS">–</div><div class="u">초</div></div>
     </div>
 
+    <div class="charts">
+      <div class="chart-card">
+        <div class="chart-head">
+          <h2>1차 추합 비율 상위 12개 모집단위</h2>
+          <span class="chart-sub">막대 길이 = 수시 모집 정원</span>
+          <span class="chart-legend"><span><i class="seg-quota"></i>수시 정원</span><span><i class="seg-chuhap"></i>1차 추합</span></span>
+        </div>
+        <div id="chartRatio"></div>
+        <div class="axis" id="axisRatio" aria-hidden="true"></div>
+      </div>
+    </div>
+
     <div class="controls">
       <input type="search" id="q" placeholder="모집단위·대학 검색 (예: 기계, 약학, 공과)" aria-label="모집단위 검색" />
       <select id="sort" aria-label="정렬">
@@ -320,6 +372,39 @@
   // 단과대별 전체 모집단위 수 (검색·필터와 무관하게 1개 단위 단과대를 판정)
   var COLLEGE_TOTAL = {};
   ROWS.forEach(function(r){ COLLEGE_TOTAL[r[0]] = (COLLEGE_TOTAL[r[0]] || 0) + 1; });
+
+  // 그래프: 표와 같은 ROWS에서 계산 (수치 별도 입력 없음)
+  function fmt(n){ return n.toLocaleString("ko-KR"); }
+  function axisHTML(max, step, suffix){
+    var html = "";
+    for(var v = 0; v <= max; v += step){
+      html += '<span style="left:'+(v/max*100)+'%">'+fmt(v)+suffix+'</span>';
+    }
+    return html;
+  }
+  // 추합 비율 상위 12개 모집단위, 막대는 절대값: 전체 길이=수시 정원, 금색=1차 추합 인원
+  var ratioRows = ROWS.filter(function(r){ return r[3] > 0 && r[8] > 0; })
+    .map(function(r){ return {college:r[0], unit:r[1], susi:r[3], chuhap:r[8], ratio:r[8]/r[3]}; })
+    .sort(function(a,b){ return b.ratio - a.ratio || b.chuhap - a.chuhap || a.unit.localeCompare(b.unit,"ko"); })
+    .slice(0, 12);
+  var axisMaxR = Math.ceil(Math.max.apply(null, ratioRows.map(function(r){ return r.susi; }))/10)*10;
+  // 10명 단위 세로 눈금선 (0과 축 끝 제외, 하단 축 라벨과 같은 위치)
+  var gridlines = "";
+  for(var gv = 10; gv < axisMaxR; gv += 10){
+    gridlines += '<span class="gridline" aria-hidden="true" style="left:'+(gv/axisMaxR*100)+'%"></span>';
+  }
+  document.getElementById("chartRatio").innerHTML = ratioRows.map(function(r){
+    var pct = (r.ratio*100).toFixed(1);
+    return '<div class="c-row"><div class="c-line"><span class="c-name">'+r.unit +
+      (r.college !== r.unit ? '<span class="c-college">'+r.college+'</span>' : '') + '</span>' +
+      '<span class="c-nums">수시 '+r.susi+'명 · 추합 <b>'+r.chuhap+'명</b> · <b>'+pct+'%</b></span></div>' +
+      '<div class="c-track" role="img" aria-label="'+r.unit+' 수시 정원 '+r.susi+'명 중 1차 추합 '+r.chuhap+'명, 비율 '+pct+'%">' +
+      '<div class="c-fill" style="width:'+(r.susi/axisMaxR*100).toFixed(2)+'%">' +
+      '<div class="seg-chuhap" style="width:'+(r.chuhap/r.susi*100).toFixed(2)+'%"></div>' +
+      '<div class="seg-quota" style="width:'+((r.susi-r.chuhap)/r.susi*100).toFixed(2)+'%"></div>' +
+      '</div>' + gridlines + '</div></div>';
+  }).join("");
+  document.getElementById("axisRatio").innerHTML = axisHTML(axisMaxR, 10, "명");
   function keyOf(r){ return r[0]+"|"+r[1]; }
   // 이름의 실효 폭(한글 1em, 가운뎃점·공백 약 0.35em) 기준 축소 단계
   function unitClass(name){
