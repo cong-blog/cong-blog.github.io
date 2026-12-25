@@ -4,9 +4,9 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
+<meta name="robots" content="noai, noimageai" />
 <link rel="icon" href="data:," />
 <title>서울대 2027 수시 학과별 모집인원·충원합격(추합) 현황</title>
-<meta name="robots" content="noai, noimageai" />
 <meta name="GPTBot" content="noindex, nofollow" />
 <meta name="ClaudeBot" content="noindex, nofollow" />
 <meta name="CCBot" content="noindex, nofollow" />
@@ -109,7 +109,12 @@
   .chuhap-pill{background:var(--gold-soft); color:var(--gold); border-radius:999px; padding:1px 10px; font-size:12.5px; font-weight:800; white-space:nowrap; font-variant-numeric:tabular-nums}
   .chuhap-pill.zero{background:var(--bg); color:var(--sub); font-weight:600}
   .c-track{position:relative; height:14px; background:var(--bg); border-radius:5px; margin-top:6px}
-  .c-fill{display:flex; height:100%; border-radius:5px; overflow:hidden}
+  /* 막대 애니메이션: 남색 전체 수시 정원이 좌측에서 먼저 자라나고, 끝나면 주황 추합 부분이 좌측에서 그려짐 (접속·토글 전환 시 재실행) */
+  .c-fill{position:relative; height:100%; border-radius:5px; overflow:hidden; transform-origin:left center; animation:quota-grow .65s cubic-bezier(.22,.8,.32,1) var(--d,0ms) both}
+  .c-fill .seg-chuhap{position:absolute; left:0; top:0; bottom:0; width:var(--chu-w,0%); transform-origin:left center; animation:chuhap-grow .5s cubic-bezier(.22,.8,.32,1) calc(var(--d,0ms) + 650ms) both}
+  @keyframes quota-grow{from{transform:scaleX(0)} to{transform:scaleX(1)}}
+  @keyframes chuhap-grow{from{transform:scaleX(0)} to{transform:scaleX(1)}}
+  @media (prefers-reduced-motion: reduce){ .c-fill,.c-fill .seg-chuhap{animation:none} }
   /* 세로 눈금선(비율순 10명·인원순 30명 단위): 막대 위·빈 트랙 모두에서 보이도록 중간 톤, 위아래로 살짝 연장 */
   .gridline{position:absolute; top:-3px; bottom:-3px; width:1px; margin-left:-.5px; background:var(--grid); pointer-events:none}
   .c-fill div{min-width:0}
@@ -425,15 +430,14 @@
       gridlines += '<span class="gridline" aria-hidden="true" style="left:'+(gv/axisMax*100)+'%"></span>';
     }
     chartTitle.textContent = mode === "count" ? "1차 추합 인원 상위 12개 모집단위" : "1차 추합 비율 상위 12개 모집단위";
-    chartEl.innerHTML = chartRows.map(function(r){
+    chartEl.innerHTML = chartRows.map(function(r, i){
       var pct = (r.ratio*100).toFixed(1);
       return '<div class="c-row"><div class="c-line"><span class="c-name">'+r.unit +
         (r.college !== r.unit ? '<span class="c-college">'+r.college+'</span>' : '') + '</span>' +
         '<span class="c-nums">수시 '+r.susi+'명 · 추합 <b>'+r.chuhap+'명</b> · <b>'+pct+'%</b></span></div>' +
         '<div class="c-track" role="img" aria-label="'+r.unit+' 수시 정원 '+r.susi+'명 중 1차 추합 '+r.chuhap+'명, 비율 '+pct+'%">' +
-        '<div class="c-fill" style="width:'+(r.susi/axisMax*100).toFixed(2)+'%">' +
-        '<div class="seg-chuhap" style="width:'+(r.chuhap/r.susi*100).toFixed(2)+'%"></div>' +
-        '<div class="seg-quota" style="width:'+((r.susi-r.chuhap)/r.susi*100).toFixed(2)+'%"></div>' +
+        '<div class="c-fill seg-quota" style="width:'+(r.susi/axisMax*100).toFixed(2)+'%; --chu-w:'+(r.chuhap/r.susi*100).toFixed(2)+'%; --d:'+(i*35)+'ms">' +
+        '<div class="seg-chuhap"></div>' +
         '</div>' + gridlines + '</div></div>';
     }).join("");
     axisEl.innerHTML = axisHTML(axisMax, gridStep, "명");
