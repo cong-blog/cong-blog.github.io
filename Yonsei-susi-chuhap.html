@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="robots" content="noai, noimageai" />
+<link rel="icon" href="data:," />
+<title>연세대 2027 수시 학과별 모집인원·충원합격(추합) 현황</title>
+<meta name="GPTBot" content="noindex, nofollow" />
+<meta name="ClaudeBot" content="noindex, nofollow" />
+<meta name="CCBot" content="noindex, nofollow" />
+<meta name="Google-Extended" content="noindex, nofollow" />
+<meta name="PerplexityBot" content="noindex, nofollow" />
+<meta name="anthropic-ai" content="noindex, nofollow" />
+<meta name="Bytespider" content="noindex, nofollow" />
+<meta name="Amazonbot" content="noindex, nofollow" />
+<meta name="Applebot-Extended" content="noindex, nofollow" />
+<meta name="meta-externalagent" content="noindex, nofollow" />
+<meta name="description" content="연세대학교 2027학년도 수시 학과별 모집인원과 1차·2차 충원합격(추합) 현황" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="연세대 2027 수시 학과별 모집인원·충원합격(추합) 현황" />
+<meta property="og:description" content="연세대학교 2027학년도 수시 학과별 모집인원과 1차·2차 충원합격(추합) 현황" />
+<meta property="og:url" content="https://cong-blog.github.io/Yonsei-susi-chuhap.html" />
+<meta property="og:image" content="https://www.yonsei.ac.kr/sites/sc/atchmnfl_mngr/imageSlide/73/temp_1783390737549100.jpg" />
+<meta property="og:image:width" content="1920" />
+<meta property="og:image:height" content="940" />
+<meta property="og:image:alt" content="연세대학교 언더우드관 전경" />
+<meta name="twitter:card" content="summary_large_image" />
+<style>
+  :root{
+    --bg:#eef1f7; --card:#ffffff; --ink:#131a2a; --sub:#5b6579; --line:#dde3ee;
+    --navy:#0d2a5e; --blue:#1d4ed8; --blue-soft:#f4f7fd;
+    --detail-bg:#fafcfe; --detail-line:#e6edf8; --detail-line-strong:#c9d6ee;
+    --selected-bg:#fce7d6; --selected-bg-hover:#f9dcc2; --selected-accent:#c24e0e;
+    --grid:rgba(100,116,145,.6);
+    --radius:18px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0b0f1a; --card:#151c2e; --ink:#e8ecf6; --sub:#9aa6bf; --line:#26314c;
+      --navy:#9db9f2; --blue:#7aa2f7; --blue-soft:#24365f;
+      --detail-bg:#171f33; --detail-line:#232f4a; --detail-line-strong:#33456b;
+      --selected-bg:#3a2413; --selected-bg-hover:#472c17; --selected-accent:#ff8a4c;
+      --grid:rgba(180,195,225,.55);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth; -webkit-text-size-adjust:100%; text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;
+    line-height:1.55; -webkit-font-smoothing:antialiased;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  p{text-align:justify; word-break:break-all; margin:0}
+  .wrap{max-width:1060px; margin:0 auto; padding:20px 16px 48px}
+  .label{font-size:11px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--sub)}
+  h1{font-size:clamp(24px,5vw,36px); line-height:1.2; margin:6px 0 4px; letter-spacing:-.02em}
+  h2{font-size:20px; margin:0; letter-spacing:-.01em}
+  footer .credit-line{font-size:13.5px; color:var(--sub); margin:0 0 8px; text-align:left}
+  footer .credit-line a{padding:0; font-weight:700}
+  footer .source-line{margin:0}
+
+  .summary{display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin:18px 0 26px}
+  .sum-card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:16px 18px}
+  .sum-card .num{font-size:clamp(26px,6vw,40px); font-weight:800; letter-spacing:-.03em; line-height:1.1; margin:4px 0 2px}
+  .sum-card .num small{font-size:15px; font-weight:700; color:var(--sub)}
+  .sum-card .note{font-size:13px; color:var(--sub)}
+  .sum-card.accent{background:var(--navy); border-color:var(--navy); color:#fff}
+  @media (prefers-color-scheme: dark){ .sum-card.accent{background:#1c2a4d; border-color:#2c3f6e; color:var(--ink)} }
+  .sum-card.accent .label,.sum-card.accent .note,.sum-card.accent .num small{color:rgba(255,255,255,.75)}
+  @media (prefers-color-scheme: dark){ .sum-card.accent .label,.sum-card.accent .note,.sum-card.accent .num small{color:var(--sub)} }
+  @media (max-width:760px){
+    .summary{grid-template-columns:1fr 1fr}
+    .summary .sum-card:last-child{grid-column:1/-1}
+  }
+
+  section{margin:0 0 34px; scroll-margin-top:16px}
+
+  /* 그래프 */
+  .charts{display:grid; gap:14px; margin:12px 0 0}
+  .chart-card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:18px}
+  .chart-head{display:flex; align-items:center; gap:4px 14px; flex-wrap:wrap; margin-bottom:6px}
+  .chart-title-row{display:flex; align-items:center; gap:6px; flex-wrap:nowrap; width:100%}
+  .chart-head h2{font-size:clamp(13px,3.55vw,18px); white-space:nowrap; letter-spacing:-.03em}
+  .chart-sub{font-size:13px; color:var(--sub)}
+  .chart-legend{display:flex; gap:14px; flex-wrap:wrap; margin-left:auto; font-size:12.5px; color:var(--sub); align-items:center}
+  .chart-legend i{display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:5px}
+  .seg-toggle{display:inline-flex; flex:none; background:var(--bg); border:1px solid var(--line); border-radius:999px; padding:2px; gap:1px}
+  .seg-btn{border:0; background:transparent; color:var(--sub); font:inherit; font-size:11px; font-weight:700; line-height:1.3; padding:3px 7px; white-space:nowrap; border-radius:999px; cursor:pointer}
+  .seg-btn[aria-pressed="true"]{background:#0d2a5e; color:#fff}
+  .seg-btn:focus-visible{outline:2px solid var(--blue); outline-offset:2px}
+  @media (prefers-color-scheme: dark){ .seg-btn[aria-pressed="true"]{background:#2f56b8} }
+  .c-row{padding:8px 10px; margin:0 -10px; border-top:1px solid var(--line); border-radius:12px; cursor:pointer}
+  .c-row:first-child{border-top:none}
+  .c-row:hover{background:var(--blue-soft)}
+  .c-row.open{background:var(--selected-bg)}
+  .c-row.open:hover{background:var(--selected-bg-hover)}
+  .c-row:focus-visible{outline:2px solid var(--blue); outline-offset:-2px}
+  .c-chev{flex:0 0 auto; color:var(--sub); font-size:19px; line-height:1; transition:transform .18s ease}
+  .c-row.open .c-chev{transform:rotate(90deg); color:var(--selected-accent)}
+  .c-row .detail{margin-top:10px; border:1px solid var(--detail-line); border-radius:12px; cursor:auto}
+  @media (prefers-reduced-motion: reduce){ .c-chev{transition:none} }
+  .c-line{display:flex; align-items:baseline; gap:4px 10px; flex-wrap:wrap}
+  .c-name{font-weight:700; font-size:14px; letter-spacing:-.01em}
+  .c-name .c-college{color:var(--sub); font-weight:500; font-size:11.5px; margin-left:5px}
+  .c-nums{margin-left:auto; font-size:12.5px; color:var(--sub); font-variant-numeric:tabular-nums; white-space:nowrap}
+  .c-nums b{color:var(--ink); font-weight:800}
+  .c-bars{display:grid; gap:4px; margin-top:7px}
+  .c-bar-row{display:grid; grid-template-columns:26px minmax(0,1fr) 98px; align-items:center; gap:8px}
+  .c-round{font-size:11.5px; font-weight:700; color:var(--sub); white-space:nowrap}
+  .c-val{font-size:12px; color:var(--sub); font-variant-numeric:tabular-nums; white-space:nowrap}
+  .c-val b{color:var(--ink); font-weight:800}
+  .c-track{position:relative; height:11px; background:var(--bg); border-radius:5px}
+  /* 막대 애니메이션: 남색 수시 모집인원이 좌측에서 먼저 자라나고, 끝나면 해당 차수까지 누적된 추합 부분(차수별 색)이 좌측에서 그려짐 (접속·토글 전환 시 재실행) */
+  .c-fill{position:relative; height:100%; border-radius:5px; overflow:hidden; transform-origin:left center; animation:quota-grow .65s cubic-bezier(.22,.8,.32,1) var(--d,0ms) both}
+  .c-fill .seg-chuhap{position:absolute; left:0; top:0; bottom:0; display:flex; width:var(--chu-w,0%); transform-origin:left center; animation:chuhap-grow .5s cubic-bezier(.22,.8,.32,1) calc(var(--d,0ms) + 650ms) both}
+  .c-fill .seg-chuhap>div{flex:0 0 auto}
+  @keyframes quota-grow{from{transform:scaleX(0)} to{transform:scaleX(1)}}
+  @keyframes chuhap-grow{from{transform:scaleX(0)} to{transform:scaleX(1)}}
+  @media (prefers-reduced-motion: reduce){ .c-fill,.c-fill .seg-chuhap{animation:none} }
+  .gridline{position:absolute; top:-3px; bottom:-3px; width:1px; margin-left:-.5px; background:var(--grid); pointer-events:none}
+  /* 누적 충원률이 100%를 넘으면 모집인원 위치(막대 끝)에 빨간 눈금선 */
+  .quota-mark{position:absolute; top:-4px; bottom:-4px; width:2px; margin-left:-1px; border-radius:1px; background:#d92d20; pointer-events:none; z-index:1}
+  @media (prefers-color-scheme: dark){ .quota-mark{background:#ff6b5e} }
+  .c-fill div{min-width:0}
+  .seg-chuhap1{background:#f06423}
+  .seg-chuhap2{background:#0f8b8d}
+  .seg-quota{background:#0d2a5e}
+  @media (prefers-color-scheme: dark){
+    .seg-chuhap1{background:#ff8a4c}
+    .seg-chuhap2{background:#2fb3b5}
+    .seg-quota{background:#4666a8}
+  }
+  .axis-row{display:grid; grid-template-columns:26px minmax(0,1fr) 98px; gap:8px}
+  .axis{position:relative; height:18px; margin-top:5px; font-size:11px; color:var(--sub); font-variant-numeric:tabular-nums}
+  .axis span{position:absolute; transform:translateX(-50%); white-space:nowrap; font-weight:600}
+  .axis span:first-child{transform:none}
+  .axis span:last-child{transform:translateX(-100%)}
+  @media (max-width:560px){
+    .chart-card{padding:14px 12px}
+    .chart-head h2{font-size:clamp(11.5px,3.2vw,18px)}
+    .seg-btn{font-size:10.5px; padding:3px 6px}
+    .c-row{padding:8px 6px; margin:0 -6px}
+    .c-name{font-size:13.5px}
+    .c-nums{font-size:11.5px}
+    .c-bar-row,.axis-row{grid-template-columns:24px minmax(0,1fr) 90px; gap:6px}
+    .c-val{font-size:11px}
+    .axis{font-size:10px}
+  }
+
+  /* 그래프 위 검색·단과대학 선택 */
+  .controls{display:grid; gap:8px}
+  .controls input[type=search],.controls select{
+    min-height:42px; padding:9px 14px; border:1px solid var(--line); border-radius:12px;
+    background:var(--card); color:var(--ink); font-size:15px; font-family:inherit;
+  }
+  .search-row{display:flex; gap:8px; min-width:0; width:100%}
+  .controls .search-row select{flex:0 0 170px; width:170px; min-width:0}
+  .search-row input[type=search]{flex:1 1 0; min-width:0}
+  .controls input[type=search]:focus-visible,.controls select:focus-visible{outline:2px solid var(--blue); outline-offset:2px}
+  .count-line{font-size:13px; color:var(--sub); margin-top:8px}
+  #chart.no-anim .c-fill,#chart.no-anim .c-fill .seg-chuhap{animation:none}
+  /* 펼침 세부 */
+  .detail{background:var(--detail-bg); padding:14px 16px 16px; text-align:left; overflow:hidden; width:100%; box-sizing:border-box; border-top:1px solid var(--detail-line)}
+  .d-label{font-size:11px; font-weight:700; letter-spacing:.1em; color:var(--sub); margin-bottom:8px}
+  .d-grid{display:grid; grid-template-columns:40% 20% 20% 20%; width:100%; box-sizing:border-box; font-size:13.5px}
+  .d-cell{padding:7px 8px; text-align:center; font-variant-numeric:tabular-nums; border-top:1px solid var(--detail-line); min-width:0; box-sizing:border-box}
+  .d-cell.jeonhyeong{text-align:left; padding-left:2px; word-break:keep-all}
+  .d-cell.d-head{border-top:none; color:var(--sub); font-weight:700; font-size:11.5px; letter-spacing:.06em; white-space:nowrap}
+  .d-cell.d-head.jeonhyeong{text-align:left}
+  .d-cell.zero{color:var(--sub)}
+  .d-cell.sum{font-weight:800; border-top:2px solid var(--detail-line-strong)}
+  .d-note{font-size:12px; color:var(--sub); margin-top:8px}
+  .empty{padding:28px 16px; text-align:center; color:var(--sub); font-size:14px}
+  @media (max-width:560px){
+    .detail{padding:12px 10px 14px}
+    .d-grid{font-size:13px}
+    .d-cell{padding:6px 5px}
+  }
+  .note-box{font-size:14px; color:var(--sub)}
+  .note-box b{color:var(--ink)}
+
+  footer{border-top:1px solid var(--line); padding-top:16px; font-size:13px; color:var(--sub)}
+  footer ul{margin:2px 0 0; padding:0; list-style:none; display:grid; gap:1px; line-height:1.4}
+  footer a{color:var(--blue); text-decoration:none; display:inline-block; padding:2px 0}
+  footer a:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <h1>연세대 2027 수시 학과별 모집인원·충원합격(추합) 현황</h1>
+  </header>
+
+  <div class="summary">
+    <div class="sum-card">
+      <div class="label">수시 모집인원</div>
+      <div class="num">2,173<small>명</small></div>
+      <div class="note">67개 모집단위 · 특수교육 정원외 13명 제외</div>
+    </div>
+    <div class="sum-card">
+      <div class="label">1차 충원합격</div>
+      <div class="num">1,041<small>명</small></div>
+      <div class="note">66개 모집단위에서 충원 · 2026년 12월 24일 00:00 발표</div>
+    </div>
+    <div class="sum-card accent">
+      <div class="label">2차 충원합격</div>
+      <div class="num">560<small>명</small></div>
+      <div class="note">64개 모집단위에서 충원 · 2026년 12월 24일 20:00 발표</div>
+    </div>
+  </div>
+
+  <section id="graph">
+    <div class="controls">
+      <div class="search-row">
+        <select id="college" aria-label="단과대학 선택">
+          <option value="">단과대학</option>
+        </select>
+        <input type="search" id="q" placeholder="모집단위·대학 검색 (예: 기계, 약학, 공과)" aria-label="모집단위 검색" />
+      </div>
+    </div>
+    <div class="count-line" id="countLine"></div>
+    <div class="charts">
+      <div class="chart-card">
+        <div class="chart-head">
+          <div class="chart-title-row">
+            <h2 id="chartTitle">1·2차 추합</h2>
+            <span class="seg-toggle" role="group" aria-label="그래프 정렬 기준"><button type="button" class="seg-btn" data-mode="ratio" aria-pressed="true">비율순</button><button type="button" class="seg-btn" data-mode="count" aria-pressed="false">인원순</button><button type="button" class="seg-btn" data-mode="rate" aria-pressed="false">충원률순</button></span>
+          </div>
+          <span class="chart-legend"><span><i class="seg-quota"></i>수시 모집인원</span><span><i class="seg-chuhap1"></i>1차 추합</span><span><i class="seg-chuhap2"></i>2차 추합</span></span>
+        </div>
+        <p class="chart-sub" style="margin:2px 0 6px">막대 길이 = 수시 모집인원 · 차수 막대는 해당 차수까지 누적 추합 · 과를 누르면 전형별 세부 표시</p>
+        <div id="chart"></div>
+        <div class="axis-row" aria-hidden="true"><span></span><div class="axis" id="axis"></div><span></span></div>
+      </div>
+    </div>
+
+    <p class="note-box" style="margin-top:10px">수시 모집인원 합계 <b>2,173명</b>은 특수교육대상자전형 정원외 13명(모집단위별 1명 이내, 모집단위별 배정 없음)을 제외한 값이며, 1차 충원 1,041명에는 특수교육대상자 5명이 포함돼 있습니다. 1차·2차 충원은 각 차수 발표 인원으로, 1차 충원 합격자가 미등록하면 같은 자리가 2차에서 다시 발표될 수 있어 <b>1·2차 합계가 고유 인원은 아닙니다</b>. 그래프의 과를 누르면 전형별 모집인원과 누적 추합·충원률이 펼쳐집니다.</p>
+  </section>
+
+  <footer>
+    <p class="credit-line">구성: <a href="https://blog.naver.com/congblog" target="_blank" rel="noopener">blog.naver.com/congblog</a></p>
+    <p class="credit-line source-line">출처 · 연세대학교 입학처</p>
+    <ul>
+      <li><a href="https://admission.yonsei.ac.kr/seoul/admission/html/counsel/dataView.asp?BBS_NO=3505&amp;s_code=BBS_SUBJECT&amp;s_data=&amp;s_page=1" target="_blank" rel="noopener">2027학년도 신입학 수시모집요강 게시 페이지 (통합자료실)</a></li>
+      <li><a href="http://www2.yonsei.ac.kr/entrance/2027/susi/upload/2027_susi_plan.pdf" target="_blank" rel="noopener">2027학년도 신입학 수시모집요강 PDF</a></li>
+    </ul>
+    <p style="margin-top:10px; text-align:left">최종 내용은 입학처 공지가 우선합니다.</p>
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  // [대학, 모집단위, 계열, 수시 모집인원, 1차 추합, 2차 추합, 전형별 모집인원(8), 전형별 1차(9), 전형별 2차(9)]
+  // 전형 순서: 추천형, 활동우수형, 국제형 국내고, 국제형 해외고/검정고시, 국제인재, 기회균형, 논술전형, 체육인재, 특수교육대상자(모집인원은 모집단위별 배정 없음)
+  // 연세대 입학처 수시모집요강 + 1차·2차 충원 합격자 현황 공식 표 전사 (합계 검산 완료: 수시 2,173 · 1차 1,041 · 2차 560)
+  var TYPES = ["추천형","활동우수형","국제형 국내고","국제형 해외고/검정고시","국제인재","기회균형","논술전형","체육인재","특수교육대상자"];
+  var ROWS = [["문과대학", "국어국문학과", "인문", 24, 7, 5, [7, 10, 0, 0, 0, 3, 4, 0], [3, 2, 0, 0, 0, 1, 1, 0, 0], [1, 3, 0, 0, 0, 1, 0, 0, 0]], ["문과대학", "중어중문학과", "인문", 18, 6, 5, [5, 7, 0, 0, 0, 2, 4, 0], [3, 3, 0, 0, 0, 0, 0, 0, 0], [3, 2, 0, 0, 0, 0, 0, 0, 0]], ["문과대학", "영어영문학과", "인문", 37, 19, 10, [12, 15, 0, 0, 0, 5, 5, 0], [7, 10, 0, 0, 0, 2, 0, 0, 0], [4, 5, 0, 0, 0, 1, 0, 0, 0]], ["문과대학", "독어독문학과", "인문", 17, 6, 4, [4, 7, 0, 0, 0, 2, 4, 0], [0, 6, 0, 0, 0, 0, 0, 0, 0], [1, 3, 0, 0, 0, 0, 0, 0, 0]], ["문과대학", "불어불문학과", "인문", 19, 7, 2, [5, 8, 0, 0, 0, 2, 4, 0], [2, 5, 0, 0, 0, 0, 0, 0, 0], [0, 2, 0, 0, 0, 0, 0, 0, 0]], ["문과대학", "노어노문학과", "인문", 17, 8, 3, [4, 7, 0, 0, 0, 2, 4, 0], [3, 2, 0, 0, 0, 1, 1, 0, 1], [1, 2, 0, 0, 0, 0, 0, 0, 0]], ["문과대학", "사학과", "인문", 23, 11, 2, [7, 9, 0, 0, 0, 3, 4, 0], [4, 5, 0, 0, 0, 2, 0, 0, 0], [0, 1, 0, 0, 0, 1, 0, 0, 0]], ["문과대학", "철학과", "인문", 19, 11, 2, [5, 8, 0, 0, 0, 2, 4, 0], [2, 7, 0, 0, 0, 2, 0, 0, 0], [1, 1, 0, 0, 0, 0, 0, 0, 0]], ["문과대학", "문헌정보학과", "인문", 17, 7, 5, [4, 7, 0, 0, 0, 2, 4, 0], [1, 5, 0, 0, 0, 1, 0, 0, 0], [2, 3, 0, 0, 0, 0, 0, 0, 0]], ["문과대학", "심리학과", "인문", 20, 9, 1, [5, 8, 0, 0, 0, 3, 4, 0], [3, 4, 0, 0, 0, 2, 0, 0, 0], [1, 0, 0, 0, 0, 0, 0, 0, 0]], ["상경대학", "경제학부", "인문", 73, 43, 18, [25, 32, 0, 0, 0, 11, 5, 0], [15, 23, 0, 0, 0, 5, 0, 0, 0], [5, 11, 0, 0, 0, 2, 0, 0, 0]], ["상경대학", "응용통계학과", "통합", 23, 8, 4, [6, 11, 0, 0, 0, 4, 2, 0], [3, 3, 0, 0, 0, 1, 1, 0, 0], [3, 0, 0, 0, 0, 1, 0, 0, 0]], ["경영대학", "경영학과", "인문", 102, 65, 36, [32, 40, 0, 0, 0, 15, 15, 0], [25, 32, 0, 0, 0, 7, 1, 0, 0], [17, 17, 0, 0, 0, 2, 0, 0, 0]], ["이과대학", "수학과", "자연", 22, 16, 8, [5, 7, 0, 0, 0, 3, 7, 0], [4, 6, 0, 0, 0, 2, 4, 0, 0], [3, 2, 0, 0, 0, 0, 3, 0, 0]], ["이과대학", "물리학과", "자연", 20, 10, 3, [4, 7, 0, 0, 0, 2, 7, 0], [4, 3, 0, 0, 0, 2, 1, 0, 0], [1, 2, 0, 0, 0, 0, 0, 0, 0]], ["이과대학", "화학과", "자연", 25, 6, 2, [8, 10, 0, 0, 0, 3, 4, 0], [3, 0, 0, 0, 0, 2, 1, 0, 0], [2, 0, 0, 0, 0, 0, 0, 0, 0]], ["이과대학", "지구시스템과학과", "자연", 17, 7, 3, [4, 7, 0, 0, 0, 2, 4, 0], [4, 2, 0, 0, 0, 1, 0, 0, 0], [2, 1, 0, 0, 0, 0, 0, 0, 0]], ["이과대학", "천문우주학과", "자연", 16, 8, 2, [4, 6, 0, 0, 0, 2, 4, 0], [2, 3, 0, 0, 0, 0, 3, 0, 0], [1, 0, 0, 0, 0, 0, 1, 0, 0]], ["이과대학", "대기과학과", "자연", 15, 6, 3, [4, 6, 0, 0, 0, 2, 3, 0], [2, 3, 0, 0, 0, 1, 0, 0, 0], [1, 1, 0, 0, 0, 1, 0, 0, 0]], ["공과대학", "화공생명공학부", "자연", 48, 31, 21, [13, 17, 0, 0, 0, 6, 12, 0], [8, 9, 0, 0, 0, 3, 11, 0, 0], [6, 4, 0, 0, 0, 1, 10, 0, 0]], ["공과대학", "전기전자공학부", "자연", 93, 59, 42, [27, 34, 0, 0, 0, 12, 20, 0], [20, 18, 0, 0, 0, 3, 18, 0, 0], [18, 9, 0, 0, 0, 1, 14, 0, 0]], ["공과대학", "건축공학과", "자연", 42, 16, 8, [13, 16, 0, 0, 0, 6, 7, 0], [5, 9, 0, 0, 0, 0, 2, 0, 0], [4, 3, 0, 0, 0, 1, 0, 0, 0]], ["공과대학", "도시공학과", "자연", 17, 7, 2, [4, 7, 0, 0, 0, 3, 3, 0], [3, 3, 0, 0, 0, 0, 1, 0, 0], [1, 1, 0, 0, 0, 0, 0, 0, 0]], ["공과대학", "사회환경시스템공학부", "자연", 42, 12, 5, [12, 15, 0, 0, 0, 5, 10, 0], [5, 4, 0, 0, 0, 1, 2, 0, 0], [4, 0, 0, 0, 0, 1, 0, 0, 0]], ["공과대학", "기계공학부", "자연", 67, 44, 29, [18, 23, 0, 0, 0, 8, 18, 0], [11, 14, 0, 0, 0, 3, 16, 0, 0], [7, 7, 0, 0, 0, 2, 13, 0, 0]], ["공과대학", "신소재공학부", "자연", 56, 30, 10, [16, 19, 0, 0, 0, 8, 13, 0], [12, 8, 0, 0, 0, 4, 6, 0, 0], [5, 1, 0, 0, 0, 2, 2, 0, 0]], ["공과대학", "산업공학과", "자연", 18, 12, 4, [5, 7, 0, 0, 0, 2, 4, 0], [4, 5, 0, 0, 0, 0, 3, 0, 0], [2, 1, 0, 0, 0, 0, 1, 0, 0]], ["공과대학", "시스템반도체공학과", "자연", 75, 41, 26, [20, 38, 0, 0, 0, 5, 12, 0], [12, 17, 0, 0, 0, 3, 9, 0, 0], [8, 9, 0, 0, 0, 2, 7, 0, 0]], ["공과대학", "디스플레이융합공학과", "자연", 23, 5, 5, [5, 14, 0, 0, 0, 0, 4, 0], [2, 1, 0, 0, 0, 0, 2, 0, 0], [4, 0, 0, 0, 0, 0, 1, 0, 0]], ["생명시스템대학", "생명과학부", "자연", 6, 2, 0, [0, 6, 0, 0, 0, 0, 0, 0], [0, 2, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0]], ["생명시스템대학", "시스템생물학과", "자연", 14, 10, 5, [4, 5, 0, 0, 0, 2, 3, 0], [4, 1, 0, 0, 0, 2, 3, 0, 0], [3, 0, 0, 0, 0, 1, 1, 0, 0]], ["생명시스템대학", "생화학과", "자연", 11, 6, 1, [3, 4, 0, 0, 0, 2, 2, 0], [3, 1, 0, 0, 0, 0, 1, 0, 1], [1, 0, 0, 0, 0, 0, 0, 0, 0]], ["생명시스템대학", "생명공학과", "자연", 32, 22, 13, [9, 11, 0, 0, 0, 4, 8, 0], [6, 8, 0, 0, 0, 2, 6, 0, 0], [4, 4, 0, 0, 0, 1, 4, 0, 0]], ["인공지능융합대학", "컴퓨터과학과", "자연", 28, 21, 15, [8, 10, 0, 0, 0, 4, 6, 0], [7, 7, 0, 0, 0, 2, 5, 0, 0], [5, 4, 0, 0, 0, 2, 4, 0, 0]], ["인공지능융합대학", "인공지능학과", "자연", 35, 15, 11, [10, 15, 0, 0, 0, 5, 5, 0], [6, 3, 0, 0, 0, 3, 3, 0, 0], [6, 2, 0, 0, 0, 1, 2, 0, 0]], ["인공지능융합대학", "인공지능시스템학과", "자연", 25, 5, 1, [7, 10, 0, 0, 0, 4, 4, 0], [1, 3, 0, 0, 0, 0, 1, 0, 0], [0, 1, 0, 0, 0, 0, 0, 0, 0]], ["인공지능융합대학", "IT융합공학전공", "자연", 14, 5, 1, [4, 6, 0, 0, 0, 0, 4, 0], [1, 3, 0, 0, 0, 0, 1, 0, 0], [0, 1, 0, 0, 0, 0, 0, 0, 0]], ["인공지능융합대학", "지능형반도체전공", "자연", 18, 5, 3, [6, 8, 0, 0, 0, 1, 3, 0], [2, 2, 0, 0, 0, 0, 1, 0, 0], [2, 1, 0, 0, 0, 0, 0, 0, 0]], ["인공지능융합대학", "모빌리티시스템전공", "자연", 15, 4, 2, [4, 7, 0, 0, 0, 1, 3, 0], [0, 4, 0, 0, 0, 0, 0, 0, 0], [0, 2, 0, 0, 0, 0, 0, 0, 0]], ["신과대학", "신학과", "인문", 25, 5, 6, [10, 12, 0, 0, 0, 3, 0, 0], [1, 4, 0, 0, 0, 0, 0, 0, 0], [4, 1, 0, 0, 0, 1, 0, 0, 0]], ["사회과학대학", "정치외교학과", "인문", 41, 19, 18, [13, 16, 0, 0, 0, 6, 6, 0], [7, 9, 0, 0, 0, 3, 0, 0, 0], [7, 7, 0, 0, 0, 3, 1, 0, 0]], ["사회과학대학", "행정학과", "인문", 40, 21, 13, [12, 16, 0, 0, 0, 6, 6, 0], [8, 8, 0, 0, 0, 4, 0, 0, 1], [4, 8, 0, 0, 0, 1, 0, 0, 0]], ["사회과학대학", "사회복지학과", "인문", 14, 6, 1, [5, 7, 0, 0, 0, 2, 0, 0], [2, 3, 0, 0, 0, 1, 0, 0, 0], [1, 0, 0, 0, 0, 0, 0, 0, 0]], ["사회과학대학", "사회학과", "인문", 22, 9, 6, [6, 8, 0, 0, 0, 3, 5, 0], [3, 4, 0, 0, 0, 2, 0, 0, 0], [1, 3, 0, 0, 0, 2, 0, 0, 0]], ["사회과학대학", "문화인류학과", "인문", 9, 6, 2, [4, 4, 0, 0, 0, 1, 0, 0], [3, 3, 0, 0, 0, 0, 0, 0, 0], [1, 1, 0, 0, 0, 0, 0, 0, 0]], ["사회과학대학", "언론홍보영상학부", "인문", 22, 8, 6, [6, 8, 0, 0, 0, 3, 5, 0], [2, 4, 0, 0, 0, 1, 0, 0, 1], [3, 3, 0, 0, 0, 0, 0, 0, 0]], ["생활과학대학", "의류환경학과", "통합", 17, 7, 3, [5, 10, 0, 0, 0, 2, 0, 0], [2, 3, 0, 0, 0, 2, 0, 0, 0], [1, 2, 0, 0, 0, 0, 0, 0, 0]], ["생활과학대학", "식품영양학과", "통합", 16, 4, 4, [5, 9, 0, 0, 0, 2, 0, 0], [2, 1, 0, 0, 0, 1, 0, 0, 0], [1, 1, 0, 0, 0, 2, 0, 0, 0]], ["생활과학대학", "실내건축학과", "통합", 16, 5, 1, [5, 9, 0, 0, 0, 2, 0, 0], [2, 3, 0, 0, 0, 0, 0, 0, 0], [1, 0, 0, 0, 0, 0, 0, 0, 0]], ["생활과학대학", "아동·가족학과", "통합", 17, 4, 4, [5, 10, 0, 0, 0, 2, 0, 0], [0, 4, 0, 0, 0, 0, 0, 0, 0], [1, 3, 0, 0, 0, 0, 0, 0, 0]], ["생활과학대학", "통합디자인학과", "통합", 16, 8, 2, [5, 9, 0, 0, 0, 2, 0, 0], [4, 3, 0, 0, 0, 1, 0, 0, 0], [2, 0, 0, 0, 0, 0, 0, 0, 0]], ["교육과학대학", "교육학부", "인문", 29, 14, 10, [9, 12, 0, 0, 0, 4, 4, 0], [6, 5, 0, 0, 0, 3, 0, 0, 0], [6, 3, 0, 0, 0, 1, 0, 0, 0]], ["교육과학대학", "체육교육학과", "체능", 19, 3, 0, [0, 0, 0, 0, 0, 0, 0, 19], [0, 0, 0, 0, 0, 0, 0, 3, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0]], ["교육과학대학", "스포츠응용산업학과", "체능", 19, 5, 1, [0, 0, 0, 0, 0, 0, 0, 19], [0, 0, 0, 0, 0, 0, 0, 5, 0], [0, 0, 0, 0, 0, 0, 0, 1, 0]], ["언더우드국제대학", "언더우드학부(인문·사회)", "국제", 139, 64, 25, [0, 0, 0, 29, 110, 0, 0, 0], [0, 0, 0, 2, 62, 0, 0, 0, 0], [0, 0, 0, 0, 25, 0, 0, 0, 0]], ["언더우드국제대학", "언더우드학부(생명과학공학)", "국제", 15, 6, 1, [0, 0, 0, 5, 10, 0, 0, 0], [0, 0, 0, 1, 5, 0, 0, 0, 0], [0, 0, 0, 1, 0, 0, 0, 0, 0]], ["언더우드국제대학", "아시아학전공", "국제", 20, 14, 11, [0, 0, 20, 0, 0, 0, 0, 0], [0, 0, 14, 0, 0, 0, 0, 0, 0], [0, 0, 11, 0, 0, 0, 0, 0, 0]], ["언더우드국제대학", "융합인문사회과학부(HASS)", "국제", 130, 85, 65, [0, 0, 110, 20, 0, 0, 0, 0], [0, 0, 84, 1, 0, 0, 0, 0, 0], [0, 0, 64, 1, 0, 0, 0, 0, 0]], ["언더우드국제대학", "융합과학공학부(ISE)", "국제", 60, 22, 18, [0, 0, 45, 15, 0, 0, 0, 0], [0, 0, 19, 3, 0, 0, 0, 0, 0], [0, 0, 17, 1, 0, 0, 0, 0, 0]], ["글로벌인재대학", "글로벌인재학부", "국제", 10, 0, 1, [0, 0, 0, 10, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 1, 0, 0, 0, 0, 0]], ["의과대학", "의예과", "자연", 63, 23, 4, [15, 45, 0, 0, 0, 3, 0, 0], [2, 21, 0, 0, 0, 0, 0, 0, 0], [0, 4, 0, 0, 0, 0, 0, 0, 0]], ["치과대학", "치의예과", "자연", 33, 12, 5, [10, 21, 0, 0, 0, 2, 0, 0], [4, 7, 0, 0, 0, 0, 0, 0, 1], [3, 2, 0, 0, 0, 0, 0, 0, 0]], ["간호대학", "간호학과", "통합", 38, 11, 4, [11, 24, 0, 0, 0, 3, 0, 0], [3, 6, 0, 0, 0, 2, 0, 0, 0], [1, 3, 0, 0, 0, 0, 0, 0, 0]], ["약학대학", "약학과", "자연", 18, 6, 0, [5, 7, 0, 0, 0, 1, 5, 0], [1, 3, 0, 0, 0, 0, 2, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0]], ["약학대학", "첨단약과학과", "자연", 10, 4, 2, [4, 6, 0, 0, 0, 0, 0, 0], [2, 2, 0, 0, 0, 0, 0, 0, 0], [1, 1, 0, 0, 0, 0, 0, 0, 0]], ["진리자유학부", "진리자유학부", "인문", 55, 29, 15, [19, 24, 0, 0, 0, 0, 12, 0], [13, 16, 0, 0, 0, 0, 0, 0, 0], [6, 9, 0, 0, 0, 0, 0, 0, 0]], ["진리자유학부", "진리자유학부", "자연", 57, 29, 10, [20, 25, 0, 0, 0, 0, 12, 0], [12, 12, 0, 0, 0, 0, 5, 0, 0], [5, 5, 0, 0, 0, 0, 0, 0, 0]]];
+
+  var countLine = document.getElementById("countLine"),
+      q = document.getElementById("q"),
+      collegeSel = document.getElementById("college");
+  // 단과대학 펼침메뉴: 데이터에 등장하는 순서대로 채움
+  (function(){
+    var seen = {};
+    ROWS.forEach(function(r){
+      if(seen[r[0]]) return;
+      seen[r[0]] = true;
+      var opt = document.createElement("option");
+      opt.value = r[0]; opt.textContent = r[0];
+      collegeSel.appendChild(opt);
+    });
+  })();
+  // 그래프 위 검색·단과대학 선택과 그래프 정렬 토글 상태
+  var state = {mode:"ratio", query:"", college:""};
+
+  var expanded = {};
+  var chartEl = document.getElementById("chart");
+  // 차수 설정: total = ROWS의 차수 합계 열, types = 전형별 차수 열. 새 차수가 나오면 데이터 열과 함께 여기에 한 줄 추가
+  var ROUNDS = [{n:1, total:4, types:7}, {n:2, total:5, types:8}];
+  var ROW_BY_KEY = {};
+  ROWS.forEach(function(r){ ROW_BY_KEY[keyOf(r)] = r; });
+
+  function fmt(n){ return n.toLocaleString("ko-KR"); }
+  function displayName(r){ return r[1] === "진리자유학부" ? r[1]+" ("+r[2]+")" : r[1]; }
+  function keyOf(r){ return r[0]+"|"+r[1]+"|"+r[2]; }
+
+  function axisHTML(max, step, suffix){
+    var html = "";
+    for(var v = 0; v <= max; v += step){
+      html += '<span style="left:'+(v/max*100)+'%">'+fmt(v)+suffix+'</span>';
+    }
+    return html;
+  }
+  var modeBtns = document.querySelectorAll(".seg-btn");
+  // 막대는 해당 차수까지의 누적 추합으로 그림 (1차 막대 = 1차, 2차 막대 = 1차+2차).
+  // 누적 안에서는 차수별 색으로 쌓아 각 차수 몫이 보이고,
+  // 라벨 인원수는 해당 차수 순수 인원, %는 누적 충원률 (예: 2차 13명 · 120.0%).
+  // 누적이 수시 모집인원을 넘으면 막대는 모집인원 길이까지 차고, 모집인원 위치에 빨간 눈금선이 그어지며 라벨에 100%를 넘는 비율이 표시됨.
+  function barRowHTML(round, r, cumulative, segments, axisMax, gridlines, delay){
+    var pct = (cumulative/r.susi*100).toFixed(1);
+    var pure = segments.length ? segments[segments.length-1].val : 0;
+    var segs = cumulative > 0 ? segments.filter(function(s){ return s.val > 0; }).map(function(s){
+      return '<div class="seg-chuhap'+s.n+'" style="width:'+(s.val/cumulative*100).toFixed(2)+'%"></div>';
+    }).join("") : "";
+    var aria = round === 1
+      ? r.unit+' 수시 모집인원 '+r.susi+'명 중 1차 추합 '+pure+'명, 충원률 '+pct+'%'
+      : r.unit+' 수시 모집인원 '+r.susi+'명 중 '+round+'차 추합 '+pure+'명, '+round+'차까지 누적 '+cumulative+'명, 누적 충원률 '+pct+'%';
+    var quotaMark = cumulative > r.susi
+      ? '<span class="quota-mark" aria-hidden="true" style="left:'+(r.susi/axisMax*100).toFixed(2)+'%"></span>' : "";
+    return '<div class="c-bar-row"><span class="c-round">'+round+'차</span>' +
+      '<div class="c-track" role="img" aria-label="'+aria+'">' +
+      '<div class="c-fill seg-quota" style="width:'+(r.susi/axisMax*100).toFixed(2)+'%; --chu-w:'+(cumulative/r.susi*100).toFixed(2)+'%; --d:'+delay+'ms">' +
+      '<div class="seg-chuhap">'+segs+'</div>' +
+      '</div>' + gridlines + quotaMark + '</div>' +
+      '<span class="c-val"><b>'+pure+'명</b> · '+pct+'%</span></div>';
+  }
+  function renderChart(animate){
+    var chartTitle = document.getElementById("chartTitle"),
+        axisEl = document.getElementById("axis");
+    // 전 모집단위를 하나의 그래프에 표시하고, 과마다 차수별 막대를 나란히 그림.
+    // 그래프 위 검색·단과대학 선택이 그래프에 그대로 연동됨.
+    // 정렬 기준 — 비율순: 1차 추합 ÷ 수시 모집인원, 인원순: 누적 추합 인원,
+    // 충원률순: (1차+2차 누적 추합) ÷ 수시 모집인원 (모두 내림차순)
+    var kw = state.query.trim();
+    var chartRows = ROWS.map(function(r, idx){
+        var total = ROUNDS.reduce(function(sum, rd){ return sum + r[rd.total]; }, 0);
+        return {key:keyOf(r), src:r, idx:idx, college:r[0], unit:displayName(r), susi:r[3],
+          c1:r[ROUNDS[0].total], c2:ROUNDS.length > 1 ? r[ROUNDS[1].total] : 0,
+          total:total, rate:total/r[3], ratio:r[ROUNDS[0].total]/r[3]};
+      })
+      .filter(function(r){
+        if(state.college && r.college !== state.college) return false;
+        return !kw || r.college.indexOf(kw) !== -1 || r.src[1].indexOf(kw) !== -1 || r.src[2].indexOf(kw) !== -1;
+      });
+    var byName = function(a,b){ return a.unit.localeCompare(b.unit,"ko"); };
+    var comparators = {
+      count:function(a,b){ return b.total - a.total || b.rate - a.rate || byName(a,b); },
+      rate:function(a,b){ return b.rate - a.rate || b.total - a.total || byName(a,b); },
+      ratio:function(a,b){ return b.ratio - a.ratio || b.rate - a.rate || b.total - a.total || byName(a,b); }
+    };
+    chartRows.sort(comparators[state.mode] || comparators.ratio);
+    var filtered = !!kw || !!state.college;
+    chartTitle.textContent = ROUNDS.map(function(rd){ return rd.n; }).join("·")+"차 추합";
+    var sums = [0,0,0];
+    chartRows.forEach(function(r){ sums[0] += r.susi; sums[1] += r.c1; sums[2] += r.c2; });
+    countLine.textContent = filtered
+      ? chartRows.length+"개 모집단위 표시 중 · 수시 모집인원 "+fmt(sums[0])+"명 · 1차 추합 "+fmt(sums[1])+"명 · 2차 추합 "+fmt(sums[2])+"명"
+      : "";
+    countLine.style.display = filtered ? "" : "none";
+    // 검색 입력 중에는 막대 애니메이션을 다시 실행하지 않음
+    chartEl.classList.toggle("no-anim", !animate);
+    if(!chartRows.length){
+      chartEl.innerHTML = '<div class="empty">검색 결과가 없습니다.</div>';
+      axisEl.innerHTML = "";
+    } else {
+      // 눈금은 표시 중인 모집단위 기준으로 7개(0 포함, 6구간)로 통일.
+      // 구간 폭은 수시 모집인원 최대값을 덮는 가장 작은 보기 좋은 단위 (0과 축 끝의 눈금선은 제외)
+      var maxSusi = Math.max.apply(null, chartRows.map(function(r){ return r.susi; }));
+      var niceSteps = [5, 10, 15, 20, 25, 30, 40, 50, 60, 80, 100];
+      var gridStep = Math.ceil(maxSusi/6);
+      for(var si = 0; si < niceSteps.length; si++){
+        if(niceSteps[si] >= maxSusi/6){ gridStep = niceSteps[si]; break; }
+      }
+      var axisMax = gridStep*6;
+      var gridlines = "";
+      for(var gv = gridStep; gv < axisMax; gv += gridStep){
+        gridlines += '<span class="gridline" aria-hidden="true" style="left:'+(gv/axisMax*100)+'%"></span>';
+      }
+      chartEl.innerHTML = chartRows.map(function(r, i){
+        var open = !!expanded[r.key], delay = Math.min(i, 11)*35;
+        var cum = 0, segs = [];
+        var bars = ROUNDS.map(function(rd, ri){
+          cum += r.src[rd.total];
+          segs.push({n:rd.n, val:r.src[rd.total]});
+          return barRowHTML(rd.n, r, cum, segs.slice(), axisMax, gridlines, delay + ri*90);
+        }).join("");
+        return '<div class="c-row'+(open ? ' open' : '')+'" data-key="'+r.key+'" tabindex="0" role="button" aria-expanded="'+open+'" aria-label="'+r.unit+' 전형별 세부 '+(open ? '접기' : '보기')+'">' +
+          '<div class="c-line"><span class="c-name">'+r.unit +
+          (r.college !== r.unit ? '<span class="c-college">'+r.college+'</span>' : '') + '</span>' +
+          '<span class="c-nums">수시 <b>'+r.susi+'명</b></span><span class="c-chev" aria-hidden="true">›</span></div>' +
+          '<div class="c-bars">' + bars + '</div>' +
+          (open ? detailHTML(r.src) : '') + '</div>';
+      }).join("");
+      axisEl.innerHTML = axisHTML(axisMax, gridStep, "명");
+    }
+    // 그래프 정렬 토글 상태 표시
+    for(var i = 0; i < modeBtns.length; i++){
+      modeBtns[i].setAttribute("aria-pressed", modeBtns[i].getAttribute("data-mode") === state.mode ? "true" : "false");
+    }
+  }
+  for(var bi = 0; bi < modeBtns.length; bi++){
+    modeBtns[bi].addEventListener("click", function(){ state.mode = this.getAttribute("data-mode"); renderChart(true); });
+  }
+  q.addEventListener("input", function(){ state.query = q.value; renderChart(false); });
+  collegeSel.addEventListener("change", function(){ state.college = collegeSel.value; renderChart(true); });
+  renderChart(true);
+
+  function dNum(v, cls){ var c = 'd-cell'+(cls ? ' '+cls : '')+(v === 0 ? ' zero' : ''); return '<div class="'+c+'">'+(v === 0 ? '–' : v)+'</div>'; }
+  // 충원률 = 누적 추합 ÷ 모집인원 (%). 모집인원 배정이 없는 전형(특수교육대상자)은 '–'
+  function dRate(cumulative, quota, cls){
+    var c = 'd-cell'+(cls ? ' '+cls : '');
+    if(!quota) return '<div class="'+c+' zero">–</div>';
+    return '<div class="'+c+(cumulative === 0 ? ' zero' : '')+'">'+(cumulative/quota*100).toFixed(1)+'%</div>';
+  }
+  function detailHTML(r){
+    var body = "", hasSpecial = false;
+    for(var i = 0; i < TYPES.length; i++){
+      var quota = i < 8 ? r[6][i] : 0;
+      var roundVals = ROUNDS.map(function(rd){ return r[rd.types][i]; });
+      if(quota === 0 && roundVals.every(function(v){ return v === 0; })) continue;
+      if(i === 8) hasSpecial = true;
+      var cumulative = roundVals.reduce(function(s, v){ return s + v; }, 0);
+      body += '<div class="d-cell jeonhyeong">'+TYPES[i]+'</div>' +
+        (i === 8 ? '<div class="d-cell zero">–</div>' : dNum(quota)) +
+        dNum(cumulative) + dRate(cumulative, quota);
+    }
+    var totalCumulative = ROUNDS.reduce(function(s, rd){ return s + r[rd.total]; }, 0);
+    return '<div class="detail">' +
+      '<div class="d-label">전형별 모집인원·충원 · '+displayName(r)+'</div>' +
+      '<div class="d-grid" style="grid-template-columns:40% 20% 20% 20%">' +
+      '<div class="d-cell d-head jeonhyeong">전형</div><div class="d-cell d-head">모집인원</div>' +
+      '<div class="d-cell d-head">누적 추합</div><div class="d-cell d-head">충원률</div>' +
+      body +
+      '<div class="d-cell jeonhyeong sum">합계</div>' + dNum(r[3], "sum") +
+      dNum(totalCumulative, "sum") + dRate(totalCumulative, r[3], "sum") +
+      '</div>' +
+      (hasSpecial ? '<p class="d-note">특수교육대상자전형 모집인원은 전체 13명(모집단위별 1명 이내)으로 모집단위별 배정이 없어 모집인원 합계에서 제외했습니다.</p>' : '') +
+      '</div>';
+  }
+
+  // 그래프 행 펼침은 전체를 다시 그리지 않아 막대 애니메이션 재실행 없음
+  function syncChartRow(key){
+    var cr = chartEl.querySelector('.c-row[data-key="'+key+'"]');
+    if(!cr) return;
+    var open = !!expanded[key], det = cr.querySelector(".detail");
+    cr.classList.toggle("open", open);
+    cr.setAttribute("aria-expanded", open);
+    cr.setAttribute("aria-label", displayName(ROW_BY_KEY[key])+" 전형별 세부 "+(open ? "접기" : "보기"));
+    if(open && !det) cr.insertAdjacentHTML("beforeend", detailHTML(ROW_BY_KEY[key]));
+    if(!open && det) det.remove();
+  }
+  function toggleRow(key){
+    if(expanded[key]) delete expanded[key]; else expanded[key] = true;
+    syncChartRow(key);
+  }
+  chartEl.addEventListener("click", function(e){
+    if(e.target.closest && e.target.closest(".detail")) return;
+    var cr = e.target.closest ? e.target.closest(".c-row") : null;
+    if(cr) toggleRow(cr.getAttribute("data-key"));
+  });
+  chartEl.addEventListener("keydown", function(e){
+    if(e.key !== "Enter" && e.key !== " ") return;
+    if(!e.target.classList || !e.target.classList.contains("c-row")) return;
+    e.preventDefault();
+    toggleRow(e.target.getAttribute("data-key"));
+  });
+})();
+</script>
+</body>
+</html>
