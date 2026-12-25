@@ -835,6 +835,7 @@
           <label><span class="cap">정렬</span>
             <select id="sortSel" aria-label="정렬">
               <option value="rank">순위순</option>
+              <option value="med">의대순</option>
               <option value="stage">1단계 합격 많은 순</option>
               <option value="students">고3 학생수 적은 순</option>
               <option value="name">학교 이름순</option>
@@ -1158,7 +1159,8 @@
             (!sido || d.sido === sido) &&
             (!type || d.type.indexOf(type) !== -1);
         });
-        if (sort === 'stage') rows.sort(function (a, b) { return numOr(b.stage, -1) - numOr(a.stage, -1) || a.idx - b.idx; });
+        if (sort === 'med') rows.sort(function (a, b) { return medOf(b) - medOf(a) || a.idx - b.idx; });
+        else if (sort === 'stage') rows.sort(function (a, b) { return numOr(b.stage, -1) - numOr(a.stage, -1) || a.idx - b.idx; });
         else if (sort === 'students') rows.sort(function (a, b) { return numOr(a.students, 1e9) - numOr(b.students, 1e9) || a.idx - b.idx; });
         else if (sort === 'name') rows.sort(function (a, b) { return a.name.localeCompare(b.name, 'ko'); });
         else rows.sort(function (a, b) { return a.idx - b.idx; });
