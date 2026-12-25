@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="robots" content="noai, noimageai" />
+<meta name="GPTBot" content="noindex, nofollow" />
+<meta name="ClaudeBot" content="noindex, nofollow" />
+<meta name="CCBot" content="noindex, nofollow" />
+<meta name="Google-Extended" content="noindex, nofollow" />
+<meta name="PerplexityBot" content="noindex, nofollow" />
+<meta name="anthropic-ai" content="noindex, nofollow" />
+<meta name="Bytespider" content="noindex, nofollow" />
+<meta name="Amazonbot" content="noindex, nofollow" />
+<meta name="Applebot-Extended" content="noindex, nofollow" />
+<meta name="meta-externalagent" content="noindex, nofollow" />
+<link rel="icon" href="data:," />
+<title>서울대 2027 수시 학과별 모집인원·충원합격(추합) 현황</title>
+<meta name="description" content="서울대학교 2027학년도 수시 학과별 전체 정원·수시 모집인원과 1차·2차 충원합격(추합) 현황" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="서울대 2027 수시 학과별 모집인원·충원합격(추합) 현황" />
+<meta property="og:description" content="서울대학교 2027학년도 수시 학과별 전체 정원·수시 모집인원과 1차·2차 충원합격(추합) 현황" />
+<meta property="og:url" content="https://cong-blog.github.io/SNU-susi-chuhap.html" />
+<meta property="og:image" content="https://www.snu.ac.kr/webdata/kor/gallery/thumb/59azff1z563z284z8bez820z325z0b6zd50za06z8d.jpg" />
+<meta property="og:image:width" content="330" />
+<meta property="og:image:height" content="220" />
+<meta property="og:image:alt" content="서울대학교 정문 '샤' 주간" />
+<meta name="twitter:card" content="summary_large_image" />
+<style>
+  :root{
+    --bg:#eef1f7; --card:#ffffff; --ink:#131a2a; --sub:#5b6579; --line:#dde3ee;
+    --navy:#0d2a5e; --blue:#1d4ed8; --blue-soft:#e3ebfd; --gold:#b8860b; --gold-soft:#faf0d7;
+    --green:#0e7a4a; --green-soft:#dcf2e6; --red:#c0392b; --red-soft:#fbe7e4;
+    --radius:18px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0b0f1a; --card:#151c2e; --ink:#e8ecf6; --sub:#9aa6bf; --line:#26314c;
+      --navy:#9db9f2; --blue:#7aa2f7; --blue-soft:#1c2a4d; --gold:#e3b341; --gold-soft:#332a12;
+      --green:#4cc38a; --green-soft:#123324; --red:#f08a7d; --red-soft:#3a1d19;
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth; -webkit-text-size-adjust:100%; text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;
+    line-height:1.55; -webkit-font-smoothing:antialiased;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  p{text-align:justify; word-break:break-all; margin:0}
+  .wrap{max-width:1060px; margin:0 auto; padding:20px 16px 48px}
+  .label{font-size:11px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--sub)}
+  h1{font-size:clamp(24px,5vw,36px); line-height:1.2; margin:6px 0 4px; letter-spacing:-.02em}
+  h2{font-size:20px; margin:0; letter-spacing:-.01em}
+  .head-sub{color:var(--sub); font-size:14px}
+  .head-sub a{color:var(--blue); text-decoration:none; font-weight:600}
+
+  .summary{display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin:18px 0 26px}
+  .sum-card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:16px 18px}
+  .sum-card .num{font-size:clamp(26px,6vw,40px); font-weight:800; letter-spacing:-.03em; line-height:1.1; margin:4px 0 2px}
+  .sum-card .num small{font-size:15px; font-weight:700; color:var(--sub)}
+  .sum-card .note{font-size:13px; color:var(--sub)}
+  .sum-card.accent{background:var(--navy); border-color:var(--navy); color:#fff}
+  @media (prefers-color-scheme: dark){ .sum-card.accent{background:#1c2a4d; border-color:#2c3f6e; color:var(--ink)} }
+  .sum-card.accent .label,.sum-card.accent .note,.sum-card.accent .num small{color:rgba(255,255,255,.75)}
+  @media (prefers-color-scheme: dark){ .sum-card.accent .label,.sum-card.accent .note,.sum-card.accent .num small{color:var(--sub)} }
+
+  section{margin:0 0 34px; scroll-margin-top:16px}
+  .sec-head{display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; margin-bottom:12px}
+  .badge{display:inline-block; padding:2px 10px; border-radius:999px; font-size:12px; font-weight:700}
+  .badge.done{background:var(--green-soft); color:var(--green)}
+  .badge.wait{background:var(--gold-soft); color:var(--gold)}
+
+  @media (max-width:760px){
+    .summary{grid-template-columns:1fr 1fr}
+    .summary .sum-card:last-child{grid-column:1/-1}
+  }
+
+  /* 한 표 */
+  .controls{display:flex; flex-wrap:wrap; gap:8px; margin:38px 0 10px}
+  .controls input[type=search],.controls select,.controls button{
+    min-height:42px; padding:9px 14px; border:1px solid var(--line); border-radius:12px;
+    background:var(--card); color:var(--ink); font-size:15px; font-family:inherit;
+  }
+  .controls input[type=search]{flex:1 1 200px}
+  .controls button{font-weight:600; cursor:pointer}
+  .controls button[aria-pressed="true"]{background:var(--blue); border-color:var(--blue); color:#fff}
+  .count-line{font-size:13px; color:var(--sub); margin-bottom:8px}
+  /* overflow:clip — 둥근 모서리는 자르되 스크롤 컨테이너를 만들지 않아 제목행 sticky가 동작 */
+  .table-card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); overflow:clip; width:100%; box-sizing:border-box}
+  /* div+grid 표 (iOS WebKit 표 레이아웃 회피) */
+  .grid-table{width:100%; box-sizing:border-box; font-size:14px}
+  .t-head,.t-row,.group-row,.t-foot{
+    display:grid; grid-template-columns:36% 16% 16% 16% 16%;
+    width:100%; box-sizing:border-box;
+  }
+  .cell{padding:10px 12px; text-align:center; font-variant-numeric:tabular-nums; min-width:0; box-sizing:border-box}
+  .cell:first-child{text-align:left}
+  /* 제목행: 스크롤 시 상단에 붙어 따라다니고, 표 끝을 지나면 함께 사라짐 (배경 불투명) */
+  .t-head{position:-webkit-sticky; position:sticky; top:0; z-index:5; background:var(--blue-soft); color:var(--navy); font-weight:700; font-size:15px; letter-spacing:.02em; white-space:nowrap; box-shadow:0 1px 0 var(--line); grid-template-rows:auto auto}
+  .t-head .th-sub{display:block; font-size:11.5px; font-weight:600; color:var(--sub); letter-spacing:0}
+  /* 제목행 2단: 추합은 두 열을 합쳐 첫 행, 그 아래 1차·2차 */
+  .t-head .th-span{grid-row:1/span 2; align-self:center; padding-top:8px; padding-bottom:8px}
+  .t-head .th-group{grid-row:1; grid-column:4/span 2; text-align:center; padding:8px 12px 2px; border-bottom:1px solid var(--line)}
+  .t-head .th-round{grid-row:2; padding:3px 12px 8px; font-size:13.5px}
+  .t-row,.group-row{border-top:1px solid var(--line)}
+  /* 단과대 구분 행 */
+  .group-row{background:#0d2a5e; color:#fff; font-weight:800; font-size:15px}
+  .group-row .cell{padding:8px 12px}
+  .group-row .cell:first-child{font-size:14.5px; letter-spacing:.01em}
+  .group-row .g-count{font-size:11.5px; font-weight:600; color:rgba(255,255,255,.7); margin-left:6px}
+  .group-row .cell.zero{color:rgba(255,255,255,.55); font-weight:600}
+  /* 모집단위가 1개인 단과대: 구분 행 자체가 펼침 행 (다른 색으로 구분) */
+  .group-row.single{background:#175e63; cursor:pointer}
+  .group-row.single:hover{background:#1d6f75}
+  .group-row.single .chev{color:rgba(255,255,255,.8)}
+  .group-row.single.open .chev{color:#fff}
+  .group-row.single .g-unit{display:block; font-size:11.5px; font-weight:600; color:rgba(255,255,255,.72); margin-top:1px}
+  .group-row.single:focus-visible{outline:2px solid var(--blue); outline-offset:-2px}
+  @media (prefers-color-scheme: dark){
+    .group-row{background:#1c2a4d; color:var(--ink)}
+    .group-row .g-count{color:var(--sub)}
+    .group-row .cell.zero{color:var(--sub)}
+    .group-row.single{background:#134e52; color:var(--ink)}
+    .group-row.single:hover{background:#175e63}
+    .group-row.single .g-unit{color:var(--sub)}
+  }
+  @media (max-width:560px){
+    .group-row{font-size:14px}
+    .group-row .cell{padding:8px 5px}
+    .group-row .cell:first-child{padding-left:10px; font-size:13.5px}
+    .group-row .g-count{display:block; margin-left:0; font-size:10.5px}
+  }
+  .cell .college{display:block; font-size:11px; color:var(--sub); font-weight:500}
+  .cell .unit{font-weight:700; font-size:13px; white-space:nowrap; letter-spacing:-.02em}
+  /* 모집단위 1개인 단과대 행의 이름도 학과 이름과 같은 크기로 */
+  .group-row.single .cell:first-child{font-size:13.5px}
+  .cell .main-num{font-weight:800; font-size:17px}
+  .unit-flex{display:flex; align-items:center; gap:4px}
+  .unit-flex .txt{flex:1; min-width:0}
+  .chev{flex:0 0 auto; color:var(--sub); font-size:19px; line-height:1; transition:transform .18s ease}
+  .t-row{cursor:pointer}
+  .t-row:hover{background:var(--blue-soft)}
+  .t-row.open .chev{transform:rotate(90deg); color:var(--blue)}
+  .t-row:focus-visible{outline:2px solid var(--blue); outline-offset:-2px}
+  @media (prefers-reduced-motion: reduce){ .chev{transition:none} }
+  /* 펼침 세부 */
+  .detail{background:var(--bg); padding:14px 16px 16px; text-align:left; overflow:hidden; width:100%; box-sizing:border-box; border-top:1px solid var(--line)}
+  .d-label{font-size:11px; font-weight:700; letter-spacing:.1em; color:var(--sub); margin-bottom:8px}
+  .d-bar{display:flex; width:100%; height:22px; border-radius:7px; overflow:hidden; margin-bottom:8px}
+  .d-bar div{min-width:0}
+  .seg-j{background:#1d4ed8}.seg-g{background:#0d2a5e}.seg-k{background:#b8860b}.seg-s{background:#9aa6bf}
+  @media (prefers-color-scheme: dark){ .seg-j{background:#2f56b8}.seg-g{background:#3d5a99}.seg-k{background:#8a6508}.seg-s{background:#5b6579} }
+  .d-legend{display:flex; flex-wrap:nowrap; gap:clamp(5px,1.8vw,10px); max-width:100%; overflow:hidden; font-size:clamp(10px,2.75vw,12.5px); letter-spacing:-.02em; color:var(--sub); margin-bottom:10px; white-space:nowrap}
+  .d-legend i{display:inline-block; width:9px; height:9px; border-radius:3px; margin-right:4px}
+  .d-legend b{color:var(--ink)}
+  .d-legend .pct{font-weight:600}
+  .d-grid{display:grid; grid-template-columns:15% 25% 20% 20% 20%; width:100%; box-sizing:border-box; font-size:13.5px}
+  .d-cell{padding:7px 8px; text-align:center; font-variant-numeric:tabular-nums; border-top:1px solid var(--line); min-width:0; box-sizing:border-box}
+  .d-cell.gubun{text-align:center; padding-left:2px; padding-right:2px; font-weight:800; color:var(--navy); display:flex; align-items:center; justify-content:center}
+  .d-cell.gubun-span{grid-row:span 4}
+  .d-cell.jeonhyeong{text-align:left; padding-left:2px}
+  .d-cell.d-head{border-top:none; color:var(--sub); font-weight:700; font-size:11.5px; letter-spacing:.06em; white-space:nowrap}
+  .d-cell.d-head:first-child{text-align:center; padding-left:2px; padding-right:2px}
+  .d-cell.d-head.jeonhyeong{text-align:left}
+  .d-cell.zero{color:var(--sub)}
+  .d-cell.sum{font-weight:800; border-top:2px solid var(--line)}
+  .cell.zero{color:var(--sub)}
+  .t-foot{border-top:2px solid var(--line); font-weight:800; background:var(--card)}
+  .empty{padding:28px 16px; text-align:center; color:var(--sub); font-size:14px}
+  @media (max-width:560px){
+    /* 모집단위 열을 넓혀 긴 이름도 한 줄로 (수치 열은 숫자 폭이면 충분) */
+    .t-head,.t-row,.group-row,.t-foot{grid-template-columns:43% 14.25% 14.25% 14.25% 14.25%}
+    .cell{padding:10px 3px}
+    .cell:first-child{padding-left:10px}
+    .grid-table{font-size:13.5px}
+    .chev{font-size:16px}
+    /* 이름 길이에 따라 단계적으로 축소해 전부 한 줄 유지 */
+    .cell .unit{font-size:12.5px}
+    .cell .unit.l1{font-size:12px}
+    .cell .unit.l2{font-size:11px; letter-spacing:-.04em}
+    .cell .unit.l3{font-size:10.5px; letter-spacing:-.04em}
+    .cell .unit.l4{font-size:9px; letter-spacing:-.04em}
+    .cell .unit.l5{font-size:8.5px; letter-spacing:-.04em}
+    .group-row.single .cell:first-child{font-size:12.5px}
+    .t-head{font-size:13px; letter-spacing:-.03em; white-space:normal; word-break:keep-all; line-height:1.3}
+    .t-head .th-sub{font-size:10.5px}
+    .t-head .th-group{padding:7px 3px 2px}
+    .t-head .th-round{padding:3px 3px 7px; font-size:12px}
+    .cell .main-num{font-size:15.5px}
+    .detail{padding:12px 10px 14px}
+    .d-legend{font-size:clamp(10px,2.75vw,11.5px); gap:6px}
+    .d-legend i{width:8px; height:8px; margin-right:3px}
+    .d-grid{font-size:13px}
+    .d-cell{padding:6px 5px}
+  }
+
+  /* 2차 카운트다운 */
+  .countdown{display:flex; gap:10px; flex-wrap:wrap; margin:0 0 4px}
+  .cd{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:10px 0; flex:1 1 70px; text-align:center}
+  .cd .v{font-size:28px; font-weight:800; font-variant-numeric:tabular-nums; line-height:1.1}
+  .cd .u{font-size:11px; color:var(--sub); font-weight:700; letter-spacing:.1em}
+  .note-box{font-size:14px; color:var(--sub)}
+  .note-box b{color:var(--ink)}
+
+  footer{border-top:1px solid var(--line); padding-top:16px; font-size:13px; color:var(--sub)}
+  footer ul{margin:8px 0 0; padding:0; list-style:none; display:grid; gap:4px}
+  footer a{color:var(--blue); text-decoration:none; display:inline-block; padding:4px 0}
+  footer a:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="label">서울대학교 입학본부 · 공식 자료</div>
+    <h1>서울대 2027 수시 학과별 모집인원·충원합격(추합) 현황</h1>
+    <p class="head-sub">2026년 12월 25일 확인 · 출처 <a href="https://admission.snu.ac.kr/undergraduate/notice?md=v&amp;bbsidx=170690" target="_blank" rel="noopener">admission.snu.ac.kr</a></p>
+  </header>
+
+  <div class="summary">
+    <div class="sum-card">
+      <div class="label">전체 정원 (정원 내)</div>
+      <div class="num">3,607<small>명</small></div>
+      <div class="note">수시 2,233 · 정시 1,374 (이월 전)</div>
+    </div>
+    <div class="sum-card">
+      <div class="label">1차 충원합격 · 12/24 발표</div>
+      <div class="num">174<small>명</small></div>
+      <div class="note">48개 모집단위 · 의학과 충원 0명</div>
+    </div>
+    <div class="sum-card accent">
+      <div class="label">2차 충원합격 발표</div>
+      <div class="num">12/28<small> (월) 14:00</small></div>
+      <div class="note">문서등록 12/28 14:00 ~ 12/29(화) 16:00 · 수시 충원은 2차까지</div>
+    </div>
+  </div>
+
+
+  <!-- 학과별 한 표 -->
+  <section id="table">
+    <div class="sec-head">
+      <span class="badge wait" id="badge2">2차 12/28(월) 14:00 발표까지 남은 시간</span>
+    </div>
+
+    <div class="countdown" id="countdown" aria-live="off">
+      <div class="cd"><div class="v" id="cdD">–</div><div class="u">일</div></div>
+      <div class="cd"><div class="v" id="cdH">–</div><div class="u">시간</div></div>
+      <div class="cd"><div class="v" id="cdM">–</div><div class="u">분</div></div>
+      <div class="cd"><div class="v" id="cdS">–</div><div class="u">초</div></div>
+    </div>
+
+    <div class="controls">
+      <input type="search" id="q" placeholder="모집단위·대학 검색 (예: 기계, 약학, 공과)" aria-label="모집단위 검색" />
+      <select id="sort" aria-label="정렬">
+        <option value="order">단과대학 순서</option>
+        <option value="total">전체 정원 많은 순</option>
+        <option value="susi">수시 모집 많은 순</option>
+        <option value="chuhap">1차 추합 많은 순</option>
+        <option value="name">모집단위 이름순</option>
+      </select>
+      <button type="button" id="onlyChuhap" aria-pressed="false">1차 추합 있는 단위만</button>
+    </div>
+    <div class="count-line" id="countLine"></div>
+    <div class="table-card">
+      <div class="grid-table" role="table" aria-label="학과별 정원·수시·추합">
+        <div class="t-head" role="row">
+          <div class="cell th-span" role="columnheader">모집단위</div>
+          <div class="cell th-span" role="columnheader">전체 정원<span class="th-sub">수시+정시</span></div>
+          <div class="cell th-span" role="columnheader">수시</div>
+          <div class="cell th-group" role="columnheader">추합</div>
+          <div class="cell th-round" role="columnheader">1차</div>
+          <div class="cell th-round" role="columnheader">2차</div>
+        </div>
+        <div id="tbody"></div>
+        <div id="tfoot"></div>
+      </div>
+      <div class="empty" id="empty" hidden>검색 결과가 없습니다.</div>
+    </div>
+    <p class="note-box" style="margin-top:10px">전체 정원은 <b>수시+정시 정원 내 합산(이월 전)</b>이며 정원 외(수시 기회균형 농생명 4명 이내, 정시 기회균형 농어촌 87·저소득 93·특수 20명 이내)는 포함하지 않았습니다. 모집단위 행(모집단위가 1개인 단과대는 청록색 구분 행)을 누르면 지역균형·일반·기회균형별 수시 모집인원과 1차 추합, 정시 인원, 전체 정원 구성이 펼쳐집니다. 학부대학 광역·공과대학 광역은 정시만, 인문대학 개별학과 등은 수시만 모집합니다. <b>의학과 1차 충원은 0명</b>입니다. 2차 추합은 12/28 발표 후 이 표에 채워 넣습니다.</p>
+  </section>
+
+  <footer>
+    <div class="label">출처 · 서울대학교 입학본부</div>
+    <ul>
+      <li><a href="https://admission.snu.ac.kr/undergraduate/notice?md=v&amp;bbsidx=170690" target="_blank" rel="noopener">2027학년도 수시모집 안내 공지 (2026-05-29)</a></li>
+      <li><a href="https://admission.snu.ac.kr/webdata/admission/files/2027susi.pdf" target="_blank" rel="noopener">2027학년도 수시모집 요강 PDF (76쪽)</a></li>
+      <li><a href="https://admission.snu.ac.kr/undergraduate/notice?md=v&amp;bbsidx=174665" target="_blank" rel="noopener">2027학년도 정시모집 안내 공지</a></li>
+      <li><a href="https://admission.snu.ac.kr/webdata/admission/files/2027jungsi.pdf" target="_blank" rel="noopener">2027학년도 정시모집 요강 PDF</a></li>
+      <li><a href="https://admission.snu.ac.kr/undergraduate/notice?md=v&amp;bbsidx=181244" target="_blank" rel="noopener">1차 충원합격자 선발현황 공지 (2026-12-24)</a></li>
+      <li><a href="https://admission.snu.ac.kr/undergraduate/notice?md=v&amp;bbsidx=181241" target="_blank" rel="noopener">1차 충원합격자 발표 및 온라인 문서등록 공지 (2026-12-24)</a></li>
+    </ul>
+    <p style="margin-top:10px">2026년 12월 25일 확인 기준입니다. 최종 내용은 입학본부 공지가 우선합니다.</p>
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  // [단과대학, 모집단위, 전체정원, 수시, 수시_지균, 수시_일반, 수시_기균, 정시, 1차추합, 1차_지균, 1차_일반, 1차_기균]
+  // 수시·정시 요강 모집인원표 + 1차 충원 선발현황 공식 표 전사 (합계 검산 완료)
+  var ROWS = [["학부대학", "광역", 36, 0, 0, 0, 0, 36, 0, 0, 0, 0], ["학부대학", "자유전공학부", 123, 74, 20, 48, 6, 49, 10, 4, 5, 1], ["인문대학", "인문계열", 132, 41, 27, 0, 14, 91, 3, 3, 0, 0], ["인문대학", "국어국문학과", 9, 9, 0, 9, 0, 0, 0, 0, 0, 0], ["인문대학", "중어중문학과", 9, 9, 0, 9, 0, 0, 1, 0, 1, 0], ["인문대학", "영어영문학과", 8, 8, 0, 8, 0, 0, 0, 0, 0, 0], ["인문대학", "불어불문학과", 9, 9, 0, 9, 0, 0, 0, 0, 0, 0], ["인문대학", "독어독문학과", 9, 9, 0, 9, 0, 0, 1, 0, 1, 0], ["인문대학", "노어노문학과", 9, 9, 0, 9, 0, 0, 0, 0, 0, 0], ["인문대학", "서어서문학과", 9, 9, 0, 9, 0, 0, 0, 0, 0, 0], ["인문대학", "언어학과", 9, 9, 0, 9, 0, 0, 0, 0, 0, 0], ["인문대학", "아시아언어문명학부", 9, 9, 0, 9, 0, 0, 0, 0, 0, 0], ["인문대학", "역사학부", 28, 18, 9, 9, 0, 10, 1, 1, 0, 0], ["인문대학", "고고미술사학과", 9, 9, 0, 9, 0, 0, 0, 0, 0, 0], ["인문대학", "철학과", 9, 9, 0, 9, 0, 0, 0, 0, 0, 0], ["인문대학", "종교학과", 9, 9, 0, 9, 0, 0, 1, 0, 1, 0], ["인문대학", "미학과", 9, 9, 0, 9, 0, 0, 0, 0, 0, 0], ["사회과학대학", "정치외교학부", 72, 46, 17, 25, 4, 26, 0, 0, 0, 0], ["사회과학대학", "경제학부", 149, 75, 7, 60, 8, 74, 0, 0, 0, 0], ["사회과학대학", "사회학과", 27, 17, 6, 10, 1, 10, 0, 0, 0, 0], ["사회과학대학", "인류학과", 20, 13, 0, 12, 1, 7, 0, 0, 0, 0], ["사회과학대학", "심리학과", 24, 15, 6, 8, 1, 9, 2, 1, 1, 0], ["사회과학대학", "지리학과", 24, 16, 6, 9, 1, 8, 2, 0, 2, 0], ["사회과학대학", "사회복지학과", 20, 14, 6, 7, 1, 6, 2, 2, 0, 0], ["사회과학대학", "언론정보학과", 21, 14, 5, 8, 1, 7, 1, 0, 0, 1], ["자연과학대학", "수리과학부", 34, 25, 7, 16, 2, 9, 2, 2, 0, 0], ["자연과학대학", "통계학과", 28, 21, 6, 13, 2, 7, 2, 2, 0, 0], ["자연과학대학", "물리·천문학부 물리학전공", 42, 30, 8, 20, 2, 12, 2, 0, 2, 0], ["자연과학대학", "물리·천문학부 천문학전공", 11, 6, 0, 6, 0, 5, 0, 0, 0, 0], ["자연과학대학", "화학부", 43, 30, 7, 21, 2, 13, 7, 3, 4, 0], ["자연과학대학", "생명과학부", 57, 37, 7, 27, 3, 20, 5, 2, 3, 0], ["자연과학대학", "지구환경과학부", 36, 27, 5, 20, 2, 9, 2, 0, 1, 1], ["간호대학", "간호대학", 64, 40, 10, 27, 3, 24, 7, 6, 1, 0], ["경영대학", "경영대학", 134, 80, 26, 47, 7, 54, 3, 3, 0, 0], ["공과대학", "광역", 36, 0, 0, 0, 0, 36, 0, 0, 0, 0], ["공과대학", "건설환경도시공학부", 54, 36, 8, 26, 2, 18, 1, 1, 0, 0], ["공과대학", "기계공학부", 108, 76, 16, 54, 6, 32, 5, 2, 2, 1], ["공과대학", "재료공학부", 104, 68, 18, 44, 6, 36, 4, 2, 2, 0], ["공과대학", "전기·정보공학부", 151, 99, 11, 80, 8, 52, 4, 1, 2, 1], ["공과대학", "컴퓨터공학부", 85, 49, 9, 36, 4, 36, 3, 2, 1, 0], ["공과대학", "화학생물공학부", 98, 67, 15, 47, 5, 31, 6, 3, 3, 0], ["공과대학", "건축학과", 50, 35, 8, 25, 2, 15, 3, 2, 1, 0], ["공과대학", "산업공학과", 40, 24, 4, 18, 2, 16, 0, 0, 0, 0], ["공과대학", "에너지자원공학과", 25, 21, 5, 15, 1, 4, 1, 1, 0, 0], ["공과대학", "원자핵공학과", 32, 26, 9, 15, 2, 6, 4, 4, 0, 0], ["공과대학", "조선해양공학과", 45, 29, 6, 22, 1, 16, 2, 0, 2, 0], ["공과대학", "항공우주공학과", 36, 24, 4, 18, 2, 12, 2, 1, 1, 0], ["농업생명과학대학", "농경제사회학부", 41, 28, 11, 15, 2, 13, 2, 1, 0, 1], ["농업생명과학대학", "식물생산과학부", 59, 33, 6, 24, 3, 26, 5, 2, 2, 1], ["농업생명과학대학", "산림과학부", 42, 26, 5, 19, 2, 16, 8, 2, 6, 0], ["농업생명과학대학", "식품·동물생명공학부", 41, 24, 6, 16, 2, 17, 4, 3, 1, 0], ["농업생명과학대학", "응용생물화학부", 38, 26, 9, 15, 2, 12, 5, 3, 1, 1], ["농업생명과학대학", "조경·지역시스템공학부", 38, 21, 5, 14, 2, 17, 2, 1, 1, 0], ["농업생명과학대학", "바이오시스템·소재학부", 51, 33, 10, 20, 3, 18, 2, 2, 0, 0], ["농업생명과학대학", "스마트시스템과학과", 25, 15, 4, 10, 1, 10, 4, 0, 3, 1], ["미술대학", "동양화과", 16, 1, 0, 0, 1, 15, 0, 0, 0, 0], ["미술대학", "서양화과", 21, 1, 0, 0, 1, 20, 0, 0, 0, 0], ["미술대학", "조소과", 20, 1, 0, 0, 1, 19, 0, 0, 0, 0], ["미술대학", "공예과", 16, 1, 0, 0, 1, 15, 0, 0, 0, 0], ["미술대학", "디자인과", 29, 8, 0, 7, 1, 21, 0, 0, 0, 0], ["사범대학", "교육학과", 12, 12, 0, 11, 1, 0, 0, 0, 0, 0], ["사범대학", "국어교육과", 25, 15, 5, 9, 1, 10, 0, 0, 0, 0], ["사범대학", "영어교육과", 25, 17, 4, 12, 1, 8, 0, 0, 0, 0], ["사범대학", "독어교육과", 15, 15, 4, 10, 1, 0, 0, 0, 0, 0], ["사범대학", "불어교육과", 15, 15, 4, 10, 1, 0, 0, 0, 0, 0], ["사범대학", "사회교육과", 18, 12, 5, 6, 1, 6, 0, 0, 0, 0], ["사범대학", "역사교육과", 18, 12, 5, 6, 1, 6, 0, 0, 0, 0], ["사범대학", "지리교육과", 18, 12, 5, 6, 1, 6, 0, 0, 0, 0], ["사범대학", "윤리교육과", 18, 13, 3, 9, 1, 5, 0, 0, 0, 0], ["사범대학", "수학교육과", 26, 16, 4, 11, 1, 10, 1, 0, 1, 0], ["사범대학", "물리교육과", 21, 11, 3, 7, 1, 10, 2, 1, 1, 0], ["사범대학", "화학교육과", 21, 14, 6, 7, 1, 7, 5, 2, 2, 1], ["사범대학", "생물교육과", 21, 13, 5, 7, 1, 8, 2, 1, 1, 0], ["사범대학", "지구과학교육과", 21, 13, 3, 9, 1, 8, 0, 0, 0, 0], ["사범대학", "체육교육과", 38, 6, 4, 0, 2, 32, 1, 1, 0, 0], ["생활과학대학", "소비자아동학부 소비자학전공", 23, 15, 6, 8, 1, 8, 0, 0, 0, 0], ["생활과학대학", "소비자아동학부 아동가족학전공", 23, 16, 5, 10, 1, 7, 0, 0, 0, 0], ["생활과학대학", "식품영양학과", 30, 18, 4, 12, 2, 12, 3, 3, 0, 0], ["생활과학대학", "의류학과", 29, 21, 8, 12, 1, 8, 2, 1, 1, 0], ["수의과대학", "수의예과", 40, 25, 6, 17, 2, 15, 4, 3, 0, 1], ["약학대학", "약학계열", 63, 43, 11, 29, 3, 20, 9, 4, 2, 3], ["음악대학", "성악과", 26, 1, 0, 0, 1, 25, 0, 0, 0, 0], ["음악대학", "작곡과", 11, 1, 0, 0, 1, 10, 0, 0, 0, 0], ["음악대학", "음악학과", 8, 0, 0, 0, 0, 8, 0, 0, 0, 0], ["음악대학", "피아노과", 24, 24, 0, 23, 1, 0, 0, 0, 0, 0], ["음악대학", "관현악과", 49, 49, 0, 48, 1, 0, 0, 0, 0, 0], ["음악대학", "국악과", 28, 28, 0, 28, 0, 0, 0, 0, 0, 0], ["의과대학", "의학과", 135, 96, 39, 50, 7, 39, 0, 0, 0, 0], ["첨단융합학부", "첨단융합학부", 219, 148, 30, 98, 20, 71, 22, 9, 10, 3], ["치의학대학원", "치의학과", 45, 25, 0, 25, 0, 20, 2, 0, 2, 0]];
+
+  var tbody = document.getElementById("tbody"),
+      tfoot = document.getElementById("tfoot"),
+      empty = document.getElementById("empty"),
+      countLine = document.getElementById("countLine"),
+      q = document.getElementById("q"),
+      sortSel = document.getElementById("sort"),
+      onlyBtn = document.getElementById("onlyChuhap"),
+      onlyChuhap = false;
+
+  var expanded = {};
+  // 단과대별 전체 모집단위 수 (검색·필터와 무관하게 1개 단위 단과대를 판정)
+  var COLLEGE_TOTAL = {};
+  ROWS.forEach(function(r){ COLLEGE_TOTAL[r[0]] = (COLLEGE_TOTAL[r[0]] || 0) + 1; });
+  function keyOf(r){ return r[0]+"|"+r[1]; }
+  // 이름의 실효 폭(한글 1em, 가운뎃점·공백 약 0.35em) 기준 축소 단계
+  function unitClass(name){
+    var eff = 0;
+    for(var i=0;i<name.length;i++) eff += (name[i]==="·" || name[i]===" ") ? 0.35 : 1;
+    if(eff <= 8.6) return "";
+    if(eff <= 9.4) return " l1";
+    if(eff <= 10.6) return " l2";
+    if(eff <= 11.7) return " l3";
+    if(eff <= 13.5) return " l4";
+    return " l5";
+  }
+  function numCell(main){
+    return main === 0 ? '<div class="cell zero">–</div>' : '<div class="cell"><span class="main-num">'+main+'</span></div>';
+  }
+  function dNum(v, cls){ var c = 'd-cell'+(cls ? ' '+cls : '')+(v === 0 ? ' zero' : ''); return '<div class="'+c+'">'+(v === 0 ? '–' : v)+'</div>'; }
+  function detailHTML(r){
+    var segs = [
+      ["지역균형", r[4], "seg-j"],
+      ["일반", r[5], "seg-g"],
+      ["기회균형", r[6], "seg-k"],
+      ["정시", r[7], "seg-s"]
+    ];
+    var bar = "", legend = "";
+    segs.forEach(function(s){
+      if(s[1] === 0) return;
+      var pct = s[1]/r[2]*100;
+      bar += '<div class="'+s[2]+'" style="width:'+pct.toFixed(2)+'%"></div>';
+      legend += '<span><i class="'+s[2]+'"></i>'+s[0]+' <b>'+s[1]+'</b> <span class="pct">('+Math.round(pct)+'%)</span></span>';
+    });
+    function dRow(gubun, label, quota, c1, c2, cls){
+      var c = cls || "";
+      return gubun+'<div class="d-cell jeonhyeong'+(c ? ' '+c : '')+'">'+label+'</div>'+dNum(quota, c)+dNum(c1, c)+c2;
+    }
+    function dWait(cls){ return '<div class="d-cell zero'+(cls ? ' '+cls : '')+'">예정</div>'; }
+    function dDash(cls){ return '<div class="d-cell zero'+(cls ? ' '+cls : '')+'">–</div>'; }
+    return '<div class="detail">' +
+      '<div class="d-label">전체 정원 구성 · '+r[2]+'명</div>' +
+      '<div class="d-bar" role="img" aria-label="전체 정원 '+r[2]+'명 중 지역균형 '+r[4]+'명, 일반 '+r[5]+'명, 기회균형 '+r[6]+'명, 정시 '+r[7]+'명">'+bar+'</div>' +
+      '<div class="d-legend">'+legend+'</div>' +
+      '<div class="d-grid">' +
+      '<div class="d-cell d-head">구분</div><div class="d-cell d-head jeonhyeong">전형</div><div class="d-cell d-head">모집인원</div><div class="d-cell d-head">1차 추합</div><div class="d-cell d-head">2차 추합</div>' +
+      dRow('<div class="d-cell gubun gubun-span">수시</div>', "지역균형", r[4], r[9], dWait()) +
+      dRow('', "일반", r[5], r[10], dWait()) +
+      dRow('', "기회균형", r[6], r[11], dWait()) +
+      dRow('', "수시 합계", r[3], r[8], dWait("sum"), "sum") +
+      dRow('<div class="d-cell gubun">정시</div>', "", r[7], 0, dDash()) +
+      dRow('<div class="d-cell gubun sum">전체</div>', "", r[2], 0, dDash("sum"), "sum") +
+      '</div></div>';
+  }
+
+  function render(){
+    var kw = q.value.trim();
+    var rows = ROWS.filter(function(r){
+      if(onlyChuhap && r[8] === 0) return false;
+      return !kw || r[0].indexOf(kw) !== -1 || r[1].indexOf(kw) !== -1;
+    });
+    var mode = sortSel.value;
+    if(mode !== "order"){
+      rows = rows.slice().sort(function(a,b){
+        if(mode === "name") return a[1].localeCompare(b[1],"ko");
+        var idx = mode === "total" ? 2 : mode === "susi" ? 3 : 8;
+        return b[idx]-a[idx] || b[2]-a[2] || a[1].localeCompare(b[1],"ko");
+      });
+    }
+    // 단과대 구분 행: 요강 순서(단과대순)일 때만, 표시 중인 행 기준 소계 병기
+    var grouped = mode === "order", groupSum = {};
+    if(grouped){
+      rows.forEach(function(r){
+        var g = groupSum[r[0]] || (groupSum[r[0]] = [0,0,0,0]);
+        g[0]++; g[1]+=r[2]; g[2]+=r[3]; g[3]+=r[8];
+      });
+    }
+    function groupCell(v){
+      return v === 0 ? '<div class="cell zero">–</div>' : '<div class="cell">'+v.toLocaleString("ko-KR")+'</div>';
+    }
+    var prevCollege = null;
+    tbody.innerHTML = rows.map(function(r){
+      var key = keyOf(r), open = !!expanded[key];
+      // 모집단위가 1개인 단과대는 구분 행에 펼침 메뉴를 두고 단위 행을 따로 만들지 않음
+      if(grouped && COLLEGE_TOTAL[r[0]] === 1){
+        prevCollege = r[0];
+        var label = r[0] === r[1] ? r[0] : r[0]+' '+r[1];
+        var single = '<div class="group-row single t-row'+(open ? ' open' : '')+'" data-key="'+key+'" tabindex="0" role="button" aria-expanded="'+open+'" aria-label="'+label+' 전형별 세부 '+(open ? '접기' : '보기')+'">' +
+          '<div class="cell"><span class="unit-flex"><span class="txt">'+r[0]+(r[0]!==r[1] ? '<span class="g-unit">'+r[1]+'</span>' : '')+'</span><span class="chev" aria-hidden="true">›</span></span></div>' +
+          groupCell(r[2]) + groupCell(r[3]) + groupCell(r[8]) +
+          '<div class="cell zero">–</div></div>';
+        return open ? single + detailHTML(r) : single;
+      }
+      var head = "";
+      if(grouped && r[0] !== prevCollege){
+        prevCollege = r[0];
+        var g = groupSum[r[0]];
+        head = '<div class="group-row"><div class="cell">'+r[0]+'<span class="g-count">'+g[0]+'개 모집단위 소계</span></div>' +
+          groupCell(g[1]) + groupCell(g[2]) + groupCell(g[3]) +
+          '<div class="cell zero">–</div></div>';
+      }
+      var html = '<div class="t-row'+(open ? ' open' : '')+'" data-key="'+key+'" tabindex="0" role="button" aria-expanded="'+open+'" aria-label="'+r[1]+' 전형별 세부 '+(open ? '접기' : '보기')+'">' +
+        '<div class="cell"><span class="unit-flex"><span class="txt"><span class="unit'+unitClass(r[1])+'">'+r[1]+'</span>'+(!grouped && r[0]!==r[1] ? '<span class="college">'+r[0]+'</span>' : '')+'</span><span class="chev" aria-hidden="true">›</span></span></div>' +
+        numCell(r[2]) + numCell(r[3]) + numCell(r[8]) +
+        '<div class="cell zero">–</div></div>';
+      return head + (open ? html + detailHTML(r) : html);
+    }).join("");
+    var s = [0,0,0,0,0,0,0,0,0,0];
+    rows.forEach(function(r){ for(var i=0;i<10;i++) s[i]+=r[i+2]; });
+    tfoot.innerHTML = rows.length
+      ? '<div class="t-foot"><div class="cell">'+(kw || onlyChuhap ? '표시 중 합계' : '합계 (90개 모집단위)')+'</div>' +
+        '<div class="cell"><span class="main-num">'+s[0].toLocaleString("ko-KR")+'</span></div>' +
+        '<div class="cell"><span class="main-num">'+s[1].toLocaleString("ko-KR")+'</span></div>' +
+        '<div class="cell"><span class="main-num">'+s[6]+'</span></div>' +
+        '<div class="cell zero">예정</div></div>'
+      : "";
+    empty.hidden = rows.length > 0;
+    countLine.textContent = (kw || onlyChuhap)
+      ? rows.length+"개 모집단위 표시 중 · 전체 정원 "+s[0].toLocaleString("ko-KR")+"명 · 수시 "+s[1].toLocaleString("ko-KR")+"명 · 1차 추합 "+s[6]+"명"
+      : "전체 90개 모집단위 · 진한 행은 단과대 소계 · 청록 행은 모집단위 1개인 단과대 · 행을 누르면 전형별 세부 인원 표시";
+  }
+  q.addEventListener("input", render);
+  sortSel.addEventListener("change", render);
+  onlyBtn.addEventListener("click", function(){
+    onlyChuhap = !onlyChuhap;
+    onlyBtn.setAttribute("aria-pressed", onlyChuhap ? "true" : "false");
+    render();
+  });
+  render();
+
+  // 행 클릭 시 전형별 세부 펼침/접힘
+  function toggleRow(key){
+    if(expanded[key]) delete expanded[key]; else expanded[key] = true;
+    render();
+    var tr = tbody.querySelector('.t-row[data-key="'+key+'"]');
+    if(tr) tr.focus({preventScroll:true});
+  }
+  tbody.addEventListener("click", function(e){
+    var tr = e.target.closest ? e.target.closest(".t-row") : null;
+    if(tr) toggleRow(tr.getAttribute("data-key"));
+  });
+  tbody.addEventListener("keydown", function(e){
+    if(e.key !== "Enter" && e.key !== " ") return;
+    var tr = e.target.closest ? e.target.closest(".t-row") : null;
+    if(tr){ e.preventDefault(); toggleRow(tr.getAttribute("data-key")); }
+  });
+
+  // 2차 발표 카운트다운
+  var target = new Date("2026-12-28T14:00:00+09:00").getTime();
+  var cdD=document.getElementById("cdD"), cdH=document.getElementById("cdH"),
+      cdM=document.getElementById("cdM"), cdS=document.getElementById("cdS"),
+      badge2=document.getElementById("badge2");
+  function pad(n){ return (n<10?"0":"")+n; }
+  function tick(){
+    var diff = target - Date.now();
+    if(diff <= 0){
+      cdD.textContent = cdH.textContent = cdM.textContent = cdS.textContent = "0";
+      badge2.textContent = "2차 발표 시각 도달 — 입학본부 공지 확인";
+      return;
+    }
+    var s = Math.floor(diff/1000);
+    cdD.textContent = Math.floor(s/86400);
+    cdH.textContent = pad(Math.floor(s%86400/3600));
+    cdM.textContent = pad(Math.floor(s%3600/60));
+    cdS.textContent = pad(s%60);
+    setTimeout(tick, 1000);
+  }
+  tick();
+})();
+</script>
+</body>
+</html>
