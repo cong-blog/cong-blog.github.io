@@ -4,6 +4,8 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>서울대 2027 수시 학과별 모집인원·충원합격(추합) 현황</title>
 <meta name="robots" content="noai, noimageai" />
 <meta name="GPTBot" content="noindex, nofollow" />
 <meta name="ClaudeBot" content="noindex, nofollow" />
@@ -32,6 +34,7 @@
     --bg:#eef1f7; --card:#ffffff; --ink:#131a2a; --sub:#5b6579; --line:#dde3ee;
     --navy:#0d2a5e; --blue:#1d4ed8; --blue-soft:#e3ebfd; --gold:#b8860b; --gold-soft:#faf0d7;
     --green:#0e7a4a; --green-soft:#dcf2e6; --red:#c0392b; --red-soft:#fbe7e4;
+    --detail-bg:#e0eaf9; --detail-line:#b9cbe9; --detail-line-strong:#93aed9;
     --radius:18px;
   }
   @media (prefers-color-scheme: dark){
@@ -39,6 +42,7 @@
       --bg:#0b0f1a; --card:#151c2e; --ink:#e8ecf6; --sub:#9aa6bf; --line:#26314c;
       --navy:#9db9f2; --blue:#7aa2f7; --blue-soft:#1c2a4d; --gold:#e3b341; --gold-soft:#332a12;
       --green:#4cc38a; --green-soft:#123324; --red:#f08a7d; --red-soft:#3a1d19;
+      --detail-bg:#1e2c4d; --detail-line:#33477a; --detail-line-strong:#4a63a0;
     }
   }
   *{box-sizing:border-box}
@@ -147,7 +151,7 @@
   .t-row:focus-visible{outline:2px solid var(--blue); outline-offset:-2px}
   @media (prefers-reduced-motion: reduce){ .chev{transition:none} }
   /* 펼침 세부 */
-  .detail{background:var(--bg); padding:14px 16px 16px; text-align:left; overflow:hidden; width:100%; box-sizing:border-box; border-top:1px solid var(--line)}
+  .detail{background:var(--detail-bg); padding:14px 16px 16px; text-align:left; overflow:hidden; width:100%; box-sizing:border-box; border-top:1px solid var(--detail-line)}
   .d-label{font-size:11px; font-weight:700; letter-spacing:.1em; color:var(--sub); margin-bottom:8px}
   .d-bar{display:flex; width:100%; height:22px; border-radius:7px; overflow:hidden; margin-bottom:8px}
   .d-bar div{min-width:0}
@@ -158,7 +162,7 @@
   .d-legend b{color:var(--ink)}
   .d-legend .pct{font-weight:600}
   .d-grid{display:grid; grid-template-columns:15% 25% 20% 20% 20%; width:100%; box-sizing:border-box; font-size:13.5px}
-  .d-cell{padding:7px 8px; text-align:center; font-variant-numeric:tabular-nums; border-top:1px solid var(--line); min-width:0; box-sizing:border-box}
+  .d-cell{padding:7px 8px; text-align:center; font-variant-numeric:tabular-nums; border-top:1px solid var(--detail-line); min-width:0; box-sizing:border-box}
   .d-cell.gubun{text-align:center; padding-left:2px; padding-right:2px; font-weight:800; color:var(--navy); display:flex; align-items:center; justify-content:center}
   .d-cell.gubun-span{grid-row:span 4}
   .d-cell.jeonhyeong{text-align:left; padding-left:2px}
@@ -166,7 +170,7 @@
   .d-cell.d-head:first-child{text-align:center; padding-left:2px; padding-right:2px}
   .d-cell.d-head.jeonhyeong{text-align:left}
   .d-cell.zero{color:var(--sub)}
-  .d-cell.sum{font-weight:800; border-top:2px solid var(--line)}
+  .d-cell.sum{font-weight:800; border-top:2px solid var(--detail-line-strong)}
   .cell.zero{color:var(--sub)}
   .t-foot{border-top:2px solid var(--line); font-weight:800; background:var(--card)}
   .empty{padding:28px 16px; text-align:center; color:var(--sub); font-size:14px}
