@@ -4,9 +4,9 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
-<meta name="robots" content="noai, noimageai" />
 <link rel="icon" href="data:," />
 <title>서울대 2027 수시 학과별 모집인원·충원합격(추합) 현황</title>
+<meta name="robots" content="noai, noimageai" />
 <meta name="GPTBot" content="noindex, nofollow" />
 <meta name="ClaudeBot" content="noindex, nofollow" />
 <meta name="CCBot" content="noindex, nofollow" />
@@ -22,7 +22,7 @@
 <meta property="og:title" content="서울대 2027 수시 학과별 모집인원·충원합격(추합) 현황" />
 <meta property="og:description" content="서울대학교 2027학년도 수시 학과별 전체 정원·수시 모집인원과 1차·2차 충원합격(추합) 현황" />
 <meta property="og:url" content="https://cong-blog.github.io/SNU-susi-chuhap.html" />
-<meta property="og:image" content="https://people.snu.ac.kr/webdata/webzine/upimages/2211/fbed551a640244752e6b0623f890ed4a_1668087016_9569.jpg" />
+<meta property="og:image" content="https://cong-blog.github.io/images/snu-gate-day.jpg" />
 <meta property="og:image:width" content="900" />
 <meta property="og:image:height" content="600" />
 <meta property="og:image:alt" content="서울대학교 정문광장과 관악산 전경" />
@@ -30,18 +30,20 @@
 <style>
   :root{
     --bg:#eef1f7; --card:#ffffff; --ink:#131a2a; --sub:#5b6579; --line:#dde3ee;
-    --navy:#0d2a5e; --blue:#1d4ed8; --blue-soft:#e3ebfd; --gold:#b8860b; --gold-soft:#faf0d7;
+    --navy:#0d2a5e; --blue:#1d4ed8; --blue-soft:#f4f7fd; --gold:#b8860b; --gold-soft:#faf0d7;
     --green:#0e7a4a; --green-soft:#dcf2e6; --red:#c0392b; --red-soft:#fbe7e4;
-    --detail-bg:#e0eaf9; --detail-line:#b9cbe9; --detail-line-strong:#93aed9;
+    --detail-bg:#fafcfe; --detail-line:#e6edf8; --detail-line-strong:#c9d6ee;
+    --selected-bg:#fce7d6; --selected-bg-hover:#f9dcc2; --selected-accent:#c24e0e;
     --grid:rgba(100,116,145,.6);
     --radius:18px;
   }
   @media (prefers-color-scheme: dark){
     :root{
       --bg:#0b0f1a; --card:#151c2e; --ink:#e8ecf6; --sub:#9aa6bf; --line:#26314c;
-      --navy:#9db9f2; --blue:#7aa2f7; --blue-soft:#1c2a4d; --gold:#e3b341; --gold-soft:#332a12;
+      --navy:#9db9f2; --blue:#7aa2f7; --blue-soft:#24365f; --gold:#e3b341; --gold-soft:#332a12;
       --green:#4cc38a; --green-soft:#123324; --red:#f08a7d; --red-soft:#3a1d19;
-      --detail-bg:#1e2c4d; --detail-line:#33477a; --detail-line-strong:#4a63a0;
+      --detail-bg:#171f33; --detail-line:#232f4a; --detail-line-strong:#33456b;
+      --selected-bg:#3a2413; --selected-bg-hover:#472c17; --selected-accent:#ff8a4c;
       --grid:rgba(180,195,225,.55);
     }
   }
@@ -85,11 +87,18 @@
   /* 그래프 */
   .charts{display:grid; gap:14px; margin:24px 0 0}
   .chart-card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:18px}
-  .chart-head{display:flex; align-items:baseline; gap:8px 14px; flex-wrap:wrap; margin-bottom:6px}
-  .chart-head h2{font-size:18px}
+  .chart-head{display:flex; align-items:center; gap:4px 14px; flex-wrap:wrap; margin-bottom:6px}
+  /* 제목과 비율순/추합수순 토글은 한 줄: 제목 왼쪽, 토글은 '모집단위' 바로 옆. 좁은 화면에서는 제목 글자만 줄여 한 줄 유지 */
+  .chart-title-row{display:flex; align-items:center; gap:6px; flex-wrap:nowrap; width:100%}
+  .chart-head h2{font-size:clamp(13px,3.55vw,18px); white-space:nowrap; letter-spacing:-.03em}
   .chart-sub{font-size:13px; color:var(--sub)}
   .chart-legend{display:flex; gap:14px; flex-wrap:wrap; margin-left:auto; font-size:12.5px; color:var(--sub); align-items:center}
   .chart-legend i{display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:5px}
+  .seg-toggle{display:inline-flex; flex:none; background:var(--bg); border:1px solid var(--line); border-radius:999px; padding:2px; gap:1px}
+  .seg-btn{border:0; background:transparent; color:var(--sub); font:inherit; font-size:11px; font-weight:700; line-height:1.3; padding:3px 7px; white-space:nowrap; border-radius:999px; cursor:pointer}
+  .seg-btn[aria-pressed="true"]{background:#0d2a5e; color:#fff}
+  .seg-btn:focus-visible{outline:2px solid var(--blue); outline-offset:2px}
+  @media (prefers-color-scheme: dark){ .seg-btn[aria-pressed="true"]{background:#2f56b8} }
   .c-row{padding:8px 0; border-top:1px solid var(--line)}
   .c-row:first-child{border-top:none}
   .c-line{display:flex; align-items:baseline; gap:4px 10px; flex-wrap:wrap}
@@ -101,7 +110,7 @@
   .chuhap-pill.zero{background:var(--bg); color:var(--sub); font-weight:600}
   .c-track{position:relative; height:14px; background:var(--bg); border-radius:5px; margin-top:6px}
   .c-fill{display:flex; height:100%; border-radius:5px; overflow:hidden}
-  /* 10명 단위 세로 눈금선: 막대 위·빈 트랙 모두에서 보이도록 중간 톤, 위아래로 살짝 연장 */
+  /* 세로 눈금선(비율순 10명·인원순 30명 단위): 막대 위·빈 트랙 모두에서 보이도록 중간 톤, 위아래로 살짝 연장 */
   .gridline{position:absolute; top:-3px; bottom:-3px; width:1px; margin-left:-.5px; background:var(--grid); pointer-events:none}
   .c-fill div{min-width:0}
   .seg-chuhap{background:#f06423}
@@ -119,7 +128,6 @@
     .c-name{font-size:13.5px}
     .c-nums{font-size:11.5px}
     .chuhap-pill{font-size:11.5px; padding:1px 8px}
-    .chart-legend{margin-left:0}
   }
 
   /* 한 표 */
@@ -143,7 +151,7 @@
   .cell{padding:10px 12px; text-align:center; font-variant-numeric:tabular-nums; min-width:0; box-sizing:border-box}
   .cell:first-child{text-align:left}
   /* 제목행: 스크롤 시 상단에 붙어 따라다니고, 표 끝을 지나면 함께 사라짐 (배경 불투명) */
-  .t-head{position:-webkit-sticky; position:sticky; top:0; z-index:5; background:var(--blue-soft); color:var(--navy); font-weight:700; font-size:15px; letter-spacing:.02em; white-space:nowrap; box-shadow:0 1px 0 var(--line); grid-template-rows:auto auto}
+  .t-head{position:-webkit-sticky; position:sticky; top:0; z-index:5; background:#e3ebfd; color:var(--navy); font-weight:700; font-size:15px; letter-spacing:.02em; white-space:nowrap; box-shadow:0 1px 0 var(--line); grid-template-rows:auto auto}
   .t-head .th-sub{display:block; font-size:11.5px; font-weight:600; color:var(--sub); letter-spacing:0}
   /* 제목행 2단: 추합은 두 열을 합쳐 첫 행, 그 아래 1차·2차 */
   .t-head .th-span{grid-row:1/span 2; align-self:center; padding-top:8px; padding-bottom:8px}
@@ -157,18 +165,21 @@
   .group-row .g-count{font-size:11.5px; font-weight:600; color:rgba(255,255,255,.7); margin-left:6px}
   .group-row .cell.zero{color:rgba(255,255,255,.55); font-weight:600}
   /* 모집단위가 1개인 단과대: 구분 행 자체가 펼침 행 (다른 색으로 구분) */
-  .group-row.single{background:#175e63; cursor:pointer}
-  .group-row.single:hover{background:#1d6f75}
+  .group-row.single{background:#175e63; color:#fff; cursor:pointer}
+  .group-row.single:hover{background:#124a4f}
   .group-row.single .chev{color:rgba(255,255,255,.8)}
-  .group-row.single.open .chev{color:#fff}
-  .group-row.single .g-unit{display:block; font-size:11.5px; font-weight:600; color:rgba(255,255,255,.72); margin-top:1px}
+  .group-row.single.open .chev{color:#175e63}
+  .group-row.single .g-unit{display:block; font-size:11.5px; font-weight:600; color:rgba(255,255,255,.75); margin-top:1px}
   .group-row.single:focus-visible{outline:2px solid var(--blue); outline-offset:-2px}
   @media (prefers-color-scheme: dark){
-    .group-row{background:#1c2a4d; color:var(--ink)}
+    .t-head{background:#24365f}
+    .group-row{background:#24365f; color:var(--ink)}
     .group-row .g-count{color:var(--sub)}
     .group-row .cell.zero{color:var(--sub)}
-    .group-row.single{background:#134e52; color:var(--ink)}
-    .group-row.single:hover{background:#175e63}
+    .group-row.single{background:#195e63; color:var(--ink)}
+    .group-row.single:hover{background:#1f6f75}
+    .group-row.single .chev{color:rgba(255,255,255,.8)}
+    .group-row.single.open .chev{color:#fff}
     .group-row.single .g-unit{color:var(--sub)}
   }
   @media (max-width:560px){
@@ -187,7 +198,16 @@
   .chev{flex:0 0 auto; color:var(--sub); font-size:19px; line-height:1; transition:transform .18s ease}
   .t-row{cursor:pointer}
   .t-row:hover{background:var(--blue-soft)}
-  .t-row.open .chev{transform:rotate(90deg); color:var(--blue)}
+  /* 선택(펼친) 학과 행만 주황 계열 — 아래 세부 내용 배경(--detail-bg)은 그대로 */
+  .t-row.open{background:var(--selected-bg)}
+  .t-row.open:hover{background:var(--selected-bg-hover)}
+  .t-row.open .chev{transform:rotate(90deg); color:var(--selected-accent)}
+  /* 모집단위 1개인 단과대 행도 선택 시 같은 주황 계열로 */
+  .group-row.single.open{background:var(--selected-bg); color:var(--ink)}
+  .group-row.single.open:hover{background:var(--selected-bg-hover)}
+  .group-row.single.open .chev{color:var(--selected-accent)}
+  .group-row.single.open .g-unit{color:var(--sub)}
+  .group-row.single.open .cell.zero{color:var(--sub)}
   .t-row:focus-visible{outline:2px solid var(--blue); outline-offset:-2px}
   @media (prefers-reduced-motion: reduce){ .chev{transition:none} }
   /* 펼침 세부 */
@@ -299,7 +319,10 @@
     <div class="charts">
       <div class="chart-card">
         <div class="chart-head">
-          <h2>1차 추합 비율 상위 12개 모집단위</h2>
+          <div class="chart-title-row">
+            <h2 id="chartTitle">1차 추합 비율 상위 12개 모집단위</h2>
+            <span class="seg-toggle" role="group" aria-label="그래프 정렬 기준"><button type="button" class="seg-btn" data-mode="ratio" aria-pressed="true">비율순</button><button type="button" class="seg-btn" data-mode="count" aria-pressed="false">인원순</button></span>
+          </div>
           <span class="chart-sub">막대 길이 = 수시 모집 정원</span>
           <span class="chart-legend"><span><i class="seg-quota"></i>수시 정원</span><span><i class="seg-chuhap"></i>1차 추합</span></span>
         </div>
@@ -382,29 +405,46 @@
     }
     return html;
   }
-  // 추합 비율 상위 12개 모집단위, 막대는 절대값: 전체 길이=수시 정원, 금색=1차 추합 인원
-  var ratioRows = ROWS.filter(function(r){ return r[3] > 0 && r[8] > 0; })
-    .map(function(r){ return {college:r[0], unit:r[1], susi:r[3], chuhap:r[8], ratio:r[8]/r[3]}; })
-    .sort(function(a,b){ return b.ratio - a.ratio || b.chuhap - a.chuhap || a.unit.localeCompare(b.unit,"ko"); })
-    .slice(0, 12);
-  var axisMaxR = Math.ceil(Math.max.apply(null, ratioRows.map(function(r){ return r.susi; }))/10)*10;
-  // 10명 단위 세로 눈금선 (0과 축 끝 제외, 하단 축 라벨과 같은 위치)
-  var gridlines = "";
-  for(var gv = 10; gv < axisMaxR; gv += 10){
-    gridlines += '<span class="gridline" aria-hidden="true" style="left:'+(gv/axisMaxR*100)+'%"></span>';
+  // 추합 상위 12개 모집단위 (비율순/추합수순 선택), 막대는 절대값: 전체 길이=수시 정원, 주황=1차 추합 인원
+  var chartTitle = document.getElementById("chartTitle"),
+      chartEl = document.getElementById("chartRatio"),
+      axisEl = document.getElementById("axisRatio"),
+      modeBtns = document.querySelectorAll(".seg-btn");
+  function renderChart(mode){
+    var chartRows = ROWS.filter(function(r){ return r[3] > 0 && r[8] > 0; })
+      .map(function(r){ return {college:r[0], unit:r[1], susi:r[3], chuhap:r[8], ratio:r[8]/r[3]}; })
+      .sort(mode === "count"
+        ? function(a,b){ return b.chuhap - a.chuhap || b.ratio - a.ratio || a.unit.localeCompare(b.unit,"ko"); }
+        : function(a,b){ return b.ratio - a.ratio || b.chuhap - a.chuhap || a.unit.localeCompare(b.unit,"ko"); })
+      .slice(0, 12);
+    var axisMax = Math.ceil(Math.max.apply(null, chartRows.map(function(r){ return r.susi; }))/10)*10;
+    // 세로 눈금선·축 라벨 단위: 비율순 10명, 인원순 30명 (0과 축 끝의 눈금선은 제외)
+    var gridStep = mode === "count" ? 30 : 10;
+    var gridlines = "";
+    for(var gv = gridStep; gv < axisMax; gv += gridStep){
+      gridlines += '<span class="gridline" aria-hidden="true" style="left:'+(gv/axisMax*100)+'%"></span>';
+    }
+    chartTitle.textContent = mode === "count" ? "1차 추합 인원 상위 12개 모집단위" : "1차 추합 비율 상위 12개 모집단위";
+    chartEl.innerHTML = chartRows.map(function(r){
+      var pct = (r.ratio*100).toFixed(1);
+      return '<div class="c-row"><div class="c-line"><span class="c-name">'+r.unit +
+        (r.college !== r.unit ? '<span class="c-college">'+r.college+'</span>' : '') + '</span>' +
+        '<span class="c-nums">수시 '+r.susi+'명 · 추합 <b>'+r.chuhap+'명</b> · <b>'+pct+'%</b></span></div>' +
+        '<div class="c-track" role="img" aria-label="'+r.unit+' 수시 정원 '+r.susi+'명 중 1차 추합 '+r.chuhap+'명, 비율 '+pct+'%">' +
+        '<div class="c-fill" style="width:'+(r.susi/axisMax*100).toFixed(2)+'%">' +
+        '<div class="seg-chuhap" style="width:'+(r.chuhap/r.susi*100).toFixed(2)+'%"></div>' +
+        '<div class="seg-quota" style="width:'+((r.susi-r.chuhap)/r.susi*100).toFixed(2)+'%"></div>' +
+        '</div>' + gridlines + '</div></div>';
+    }).join("");
+    axisEl.innerHTML = axisHTML(axisMax, gridStep, "명");
+    for(var i = 0; i < modeBtns.length; i++){
+      modeBtns[i].setAttribute("aria-pressed", modeBtns[i].getAttribute("data-mode") === mode ? "true" : "false");
+    }
   }
-  document.getElementById("chartRatio").innerHTML = ratioRows.map(function(r){
-    var pct = (r.ratio*100).toFixed(1);
-    return '<div class="c-row"><div class="c-line"><span class="c-name">'+r.unit +
-      (r.college !== r.unit ? '<span class="c-college">'+r.college+'</span>' : '') + '</span>' +
-      '<span class="c-nums">수시 '+r.susi+'명 · 추합 <b>'+r.chuhap+'명</b> · <b>'+pct+'%</b></span></div>' +
-      '<div class="c-track" role="img" aria-label="'+r.unit+' 수시 정원 '+r.susi+'명 중 1차 추합 '+r.chuhap+'명, 비율 '+pct+'%">' +
-      '<div class="c-fill" style="width:'+(r.susi/axisMaxR*100).toFixed(2)+'%">' +
-      '<div class="seg-chuhap" style="width:'+(r.chuhap/r.susi*100).toFixed(2)+'%"></div>' +
-      '<div class="seg-quota" style="width:'+((r.susi-r.chuhap)/r.susi*100).toFixed(2)+'%"></div>' +
-      '</div>' + gridlines + '</div></div>';
-  }).join("");
-  document.getElementById("axisRatio").innerHTML = axisHTML(axisMaxR, 10, "명");
+  for(var bi = 0; bi < modeBtns.length; bi++){
+    modeBtns[bi].addEventListener("click", function(){ renderChart(this.getAttribute("data-mode")); });
+  }
+  renderChart("ratio");
   function keyOf(r){ return r[0]+"|"+r[1]; }
   // 이름의 실효 폭(한글 1em, 가운뎃점·공백 약 0.35em) 기준 축소 단계
   function unitClass(name){
@@ -520,7 +560,7 @@
     empty.hidden = rows.length > 0;
     countLine.textContent = (kw || onlyChuhap)
       ? rows.length+"개 모집단위 표시 중 · 전체 정원 "+s[0].toLocaleString("ko-KR")+"명 · 수시 "+s[1].toLocaleString("ko-KR")+"명 · 1차 추합 "+s[6]+"명"
-      : "전체 90개 모집단위 · 진한 행은 단과대 소계 · 청록 행은 모집단위 1개인 단과대 · 행을 누르면 전형별 세부 인원 표시";
+      : "전체 90개 모집단위 · 남색 행은 단과대 소계 · 청록 행은 모집단위 1개인 단과대 · 행을 누르면 전형별 세부 인원 표시";
   }
   q.addEventListener("input", render);
   sortSel.addEventListener("change", render);
