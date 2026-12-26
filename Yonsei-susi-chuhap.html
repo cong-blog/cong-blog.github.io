@@ -5,9 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <meta name="robots" content="noai, noimageai" />
+<meta name="description" content="연세대학교 2027학년도 수시모집 학과별(모집단위별) 모집인원과 충원합격(추합) 현황. 전체 67개 모집단위 수시 2,173명, 1차 추합 1,041명·2차 추합 560명, 1·2차 누적 1,601명(73.7%)을 정리했습니다." />
+<meta property="og:description" content="연세대학교 2027학년도 수시모집 학과별(모집단위별) 모집인원과 충원합격(추합) 현황. 전체 67개 모집단위 수시 2,173명, 1차 추합 1,041명·2차 추합 560명, 1·2차 누적 1,601명(73.7%)을 정리했습니다." />
+<link rel="canonical" href="https://blog.naver.com/congblog/224528842314" />
 <link rel="icon" href="data:," />
 <title>연세대 2027 수시 학과별 모집인원·충원합격(추합) 현황</title>
-<link rel="canonical" href="https://blog.naver.com/congblog/224528842314">
 <style>
   :root{
     --bg:#eef1f7; --card:#ffffff; --ink:#131a2a; --sub:#5b6579; --line:#dde3ee;
@@ -38,6 +40,8 @@
   .wrap{max-width:1060px; margin:0 auto; padding:20px 16px 48px}
   .label{font-size:11px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--sub)}
   h1{font-size:clamp(24px,5vw,36px); line-height:1.2; margin:6px 0 4px; letter-spacing:-.02em}
+  .intro{margin-top:10px; font-size:15px; line-height:1.65; color:var(--sub); text-align:justify; word-break:break-all}
+  .intro b{color:var(--ink)}
   h2{font-size:20px; margin:0; letter-spacing:-.01em}
   footer .credit-line{font-size:13.5px; color:var(--sub); margin:0 0 8px; text-align:left}
   footer .credit-line a{padding:0; font-weight:700}
@@ -167,7 +171,6 @@
   footer ul{margin:2px 0 0; padding:0; list-style:none; display:grid; gap:1px; line-height:1.4}
   footer a{color:var(--blue); text-decoration:none; display:inline-block; padding:2px 0}
   footer a:hover{text-decoration:underline}
-  .intro{margin-top:10px; font-size:15px; line-height:1.65; color:var(--sub); text-align:justify; word-break:break-all} .intro b{color:var(--ink)}
 </style>
 <meta name="robots" content="noai, noimageai" />
 <meta name="GPTBot" content="noindex, nofollow" />
@@ -182,8 +185,6 @@
 <meta name="meta-externalagent" content="noindex, nofollow" />
 <meta property="og:type" content="website" />
 <meta property="og:title" content="연세대 2027 수시 학과별 모집인원·충원합격(추합) 현황" />
-<meta name="description" content="연세대학교 2027학년도 수시모집 학과별(모집단위별) 모집인원과 충원합격(추합) 현황. 전체 67개 모집단위 수시 2,173명, 1차 추합 1,041명·2차 추합 560명, 1·2차 누적 1,601명(73.7%)을 정리했습니다." />
-<meta property="og:description" content="연세대학교 2027학년도 수시모집 학과별(모집단위별) 모집인원과 충원합격(추합) 현황. 전체 67개 모집단위 수시 2,173명, 1차 추합 1,041명·2차 추합 560명, 1·2차 누적 1,601명(73.7%)을 정리했습니다." />
 <meta property="og:url" content="https://cong-blog.github.io/Yonsei-susi-chuhap.html" />
 <meta property="og:image" content="https://cong-blog.github.io/images/yonsei-card-boss3-1200x630.jpg" />
 <meta property="og:image:width" content="1200" />
@@ -390,7 +391,7 @@
           '<div class="c-bars">' + bars + '</div>' +
           (open ? detailHTML(r.src) : '') + '</div>';
       }).join("");
-      axisEl.innerHTML = axisHTML(axisMax, gridStep, "명");
+      axisEl.innerHTML = axisHTML(axisMax, gridStep, "");
     }
     // 그래프 정렬 토글 상태 표시
     for(var i = 0; i < modeBtns.length; i++){
