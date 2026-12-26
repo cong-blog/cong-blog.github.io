@@ -8,25 +8,6 @@
 <meta name="description" content="연세대학교 2027학년도 수시모집 학과별(모집단위별) 모집인원과 충원합격(추합) 현황. 전체 67개 모집단위 수시 2,173명, 1차 추합 1,041명·2차 추합 560명·3차 추합 357명, 1~3차 누적 1,958명(90.1%)을 정리했습니다." />
 <meta property="og:description" content="연세대학교 2027학년도 수시모집 학과별(모집단위별) 모집인원과 충원합격(추합) 현황. 전체 67개 모집단위 수시 2,173명, 1차 추합 1,041명·2차 추합 560명·3차 추합 357명, 1~3차 누적 1,958명(90.1%)을 정리했습니다." />
 <link rel="canonical" href="https://blog.naver.com/congblog/224528842314" />
-<meta name="GPTBot" content="noindex, nofollow" />
-<meta name="ClaudeBot" content="noindex, nofollow" />
-<meta name="CCBot" content="noindex, nofollow" />
-<meta name="Google-Extended" content="noindex, nofollow" />
-<meta name="PerplexityBot" content="noindex, nofollow" />
-<meta name="anthropic-ai" content="noindex, nofollow" />
-<meta name="Bytespider" content="noindex, nofollow" />
-<meta name="Amazonbot" content="noindex, nofollow" />
-<meta name="Applebot-Extended" content="noindex, nofollow" />
-<meta name="meta-externalagent" content="noindex, nofollow" />
-<meta property="og:type" content="website" />
-<meta property="og:title" content="연세대 2027 수시 학과별 모집인원·충원합격(추합) 현황" />
-<meta property="og:url" content="https://cong-blog.github.io/Yonsei-susi-chuhap.html" />
-<meta property="og:image" content="https://cong-blog.github.io/images/yonsei-card-boss3-1200x630.jpg" />
-<meta property="og:image:width" content="1200" />
-<meta property="og:image:height" content="630" />
-<meta property="og:image:alt" content="연세대학교 언더우드관 전경" />
-<meta name="twitter:card" content="summary_large_image" />
-
 <link rel="icon" href="data:," />
 <title>연세대 2027 수시 학과별 모집인원·충원합격(추합) 현황</title>
 <style>
@@ -116,27 +97,27 @@
   .c-val{font-size:12px; color:var(--sub); font-variant-numeric:tabular-nums; white-space:nowrap}
   .c-val b{color:var(--ink); font-weight:800}
   .c-track{position:relative; height:11px; background:var(--bg); border-radius:5px}
-  /* 막대 애니메이션: 남색 수시 모집인원이 좌측에서 먼저 자라나고, 끝나면 해당 차수까지 누적된 추합 부분(차수별 색)이 좌측에서 그려짐 (접속·토글 전환 시 재실행) */
-  .c-fill{position:relative; height:100%; border-radius:5px; overflow:hidden; transform-origin:left center; animation:quota-grow .65s cubic-bezier(.22,.8,.32,1) var(--d,0ms) both}
-  .c-fill .seg-chuhap{position:absolute; left:0; top:0; bottom:0; display:flex; width:var(--chu-w,0%); transform-origin:left center; animation:chuhap-grow .5s cubic-bezier(.22,.8,.32,1) calc(var(--d,0ms) + 650ms) both}
-  .c-fill .seg-chuhap>div{flex:0 0 auto}
-  @keyframes quota-grow{from{transform:scaleX(0)} to{transform:scaleX(1)}}
-  @keyframes chuhap-grow{from{transform:scaleX(0)} to{transform:scaleX(1)}}
-  @media (prefers-reduced-motion: reduce){ .c-fill,.c-fill .seg-chuhap{animation:none} }
+  /* 남색 막대 = 수시 모집인원(정원), 그 위에 해당 차수까지의 누적 추합(차수별 색)을 겹쳐 그림.
+     누적 추합이 모집인원을 넘으면 추합 막대가 남색 막대와 빨간 눈금선을 지나 그만큼 길게 그려짐 */
+  .c-quota{position:absolute; left:0; top:0; bottom:0; border-radius:5px; transform-origin:left center; animation:bar-grow .65s cubic-bezier(.22,.8,.32,1) var(--d,0ms) both}
+  .c-fill{position:absolute; left:0; top:0; bottom:0; display:flex; border-radius:5px; overflow:hidden; transform-origin:left center; animation:bar-grow .5s cubic-bezier(.22,.8,.32,1) calc(var(--d,0ms) + 650ms) both}
+  .c-fill>div{flex:0 0 auto; min-width:0}
+  @keyframes bar-grow{from{transform:scaleX(0)} to{transform:scaleX(1)}}
+  @media (prefers-reduced-motion: reduce){ .c-quota,.c-fill{animation:none} }
   .gridline{position:absolute; top:-3px; bottom:-3px; width:1px; margin-left:-.5px; background:var(--grid); pointer-events:none}
-  /* 누적 충원률이 100%를 넘으면 모집인원 위치(막대 끝)에 빨간 눈금선 */
+  /* 수시 모집인원(정원) 위치의 빨간 눈금선 — 누적 추합이 정원을 넘으면 막대가 이 선을 지나감 */
   .quota-mark{position:absolute; top:-4px; bottom:-4px; width:2px; margin-left:-1px; border-radius:1px; background:#d92d20; pointer-events:none; z-index:1}
-  @media (prefers-color-scheme: dark){ .quota-mark{background:#ff6b5e} }
-  .c-fill div{min-width:0}
+  .chart-legend i.quota-line{width:3px; height:14px; border-radius:1px; background:#d92d20; vertical-align:-2px}
+  @media (prefers-color-scheme: dark){ .quota-mark,.chart-legend i.quota-line{background:#ff6b5e} }
+  .seg-quota{background:#0d2a5e}
   .seg-chuhap1{background:#f06423}
   .seg-chuhap2{background:#0f8b8d}
   .seg-chuhap3{background:#7c3aed}
-  .seg-quota{background:#0d2a5e}
   @media (prefers-color-scheme: dark){
+    .seg-quota{background:#4666a8}
     .seg-chuhap1{background:#ff8a4c}
     .seg-chuhap2{background:#2fb3b5}
     .seg-chuhap3{background:#a78bfa}
-    .seg-quota{background:#4666a8}
   }
   .axis-row{display:grid; grid-template-columns:26px minmax(0,1fr) 98px; gap:8px}
   .axis{position:relative; height:18px; margin-top:5px; font-size:11px; color:var(--sub); font-variant-numeric:tabular-nums}
@@ -166,7 +147,7 @@
   .search-row input[type=search]{flex:1 1 0; min-width:0}
   .controls input[type=search]:focus-visible,.controls select:focus-visible{outline:2px solid var(--blue); outline-offset:2px}
   .count-line{font-size:13px; color:var(--sub); margin-top:8px}
-  #chart.no-anim .c-fill,#chart.no-anim .c-fill .seg-chuhap{animation:none}
+  #chart.no-anim .c-quota,#chart.no-anim .c-fill{animation:none}
   /* 펼침 세부 */
   .detail{background:var(--detail-bg); padding:14px 16px 16px; text-align:left; overflow:hidden; width:100%; box-sizing:border-box; border-top:1px solid var(--detail-line)}
   .d-label{font-size:11px; font-weight:700; letter-spacing:.1em; color:var(--sub); margin-bottom:8px}
@@ -192,6 +173,24 @@
   footer a{color:var(--blue); text-decoration:none; display:inline-block; padding:2px 0}
   footer a:hover{text-decoration:underline}
 </style>
+<meta name="GPTBot" content="noindex, nofollow" />
+<meta name="ClaudeBot" content="noindex, nofollow" />
+<meta name="CCBot" content="noindex, nofollow" />
+<meta name="Google-Extended" content="noindex, nofollow" />
+<meta name="PerplexityBot" content="noindex, nofollow" />
+<meta name="anthropic-ai" content="noindex, nofollow" />
+<meta name="Bytespider" content="noindex, nofollow" />
+<meta name="Amazonbot" content="noindex, nofollow" />
+<meta name="Applebot-Extended" content="noindex, nofollow" />
+<meta name="meta-externalagent" content="noindex, nofollow" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="연세대 2027 수시 학과별 모집인원·충원합격(추합) 현황" />
+<meta property="og:url" content="https://cong-blog.github.io/Yonsei-susi-chuhap.html" />
+<meta property="og:image" content="https://cong-blog.github.io/images/yonsei-card-boss3-1200x630.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="연세대학교 언더우드관 전경" />
+<meta name="twitter:card" content="summary_large_image" />
 </head>
 <body>
 <div class="wrap">
@@ -210,12 +209,12 @@
     <div class="sum-card">
       <div class="label">1차 충원합격</div>
       <div class="num">1,041<small>명</small></div>
-      <div class="note">수시 모집인원의 47.9% · 2026년 12월 24일 00:00 발표</div>
+      <div class="note">수시 모집인원의 47.9% · 2026년 12월 24일 00시 발표</div>
     </div>
     <div class="sum-card">
       <div class="label">2차 충원합격</div>
       <div class="num">560<small>명</small></div>
-      <div class="note">수시 모집인원의 25.8% · 2026년 12월 24일 20:00 발표</div>
+      <div class="note">수시 모집인원의 25.8% · 2026년 12월 24일 20시 발표</div>
     </div>
     <div class="sum-card accent">
       <div class="label">3차 충원합격</div>
@@ -243,7 +242,7 @@
           </div>
           <span class="chart-legend"><span><i class="seg-quota"></i>수시 모집인원</span><span><i class="seg-chuhap1"></i>1차 추합</span><span><i class="seg-chuhap2"></i>2차 추합</span><span><i class="seg-chuhap3"></i>3차 추합</span></span>
         </div>
-        <p class="chart-sub" style="margin:2px 0 6px">막대 길이 = 수시 모집인원 · 차수 막대는 해당 차수까지 누적 추합 · 과를 누르면 전형별 세부 표시</p>
+        <p class="chart-sub" style="margin:2px 0 6px">막대 길이 = 수시 모집인원 · 빨간 눈금선 = 정원 위치 · 차수 막대는 해당 차수까지 누적 추합 · 과를 누르면 전형별 세부 표시</p>
         <div id="chart"></div>
         <div class="axis-row" aria-hidden="true"><span></span><div class="axis" id="axis"></div><span></span></div>
       </div>
@@ -308,10 +307,10 @@
     return html;
   }
   var modeBtns = document.querySelectorAll(".seg-btn");
-  // 막대는 해당 차수까지의 누적 추합으로 그림 (1차 막대 = 1차, 2차 막대 = 1차+2차).
-  // 누적 안에서는 차수별 색으로 쌓아 각 차수 몫이 보이고,
+  // 남색 정원 막대(수시 모집인원) 위에 해당 차수까지의 누적 추합 막대를 겹쳐 그림
+  // (1차 막대 = 1차, 2차 막대 = 1차+2차). 누적 안에서는 차수별 색으로 쌓아 각 차수 몫이 보이고,
   // 라벨 인원수는 해당 차수 순수 인원, %는 누적 충원률 (예: 3차 13명 · 120.0%).
-  // 누적이 수시 모집인원을 넘으면 막대는 모집인원 길이까지 차고, 모집인원 위치에 빨간 눈금선이 그어지며 라벨에 100%를 넘는 비율이 표시됨.
+  // 누적이 정원을 넘으면 추합 막대가 정원 막대 끝의 빨간 눈금선을 넘어 그만큼 길게 그려짐.
   function barRowHTML(round, r, cumulative, segments, axisMax, gridlines, delay){
     var pct = (cumulative/r.susi*100).toFixed(1);
     var pure = segments.length ? segments[segments.length-1].val : 0;
@@ -321,12 +320,12 @@
     var aria = round === 1
       ? r.unit+' 수시 모집인원 '+r.susi+'명 중 1차 추합 '+pure+'명, 충원률 '+pct+'%'
       : r.unit+' 수시 모집인원 '+r.susi+'명 중 '+round+'차 추합 '+pure+'명, '+round+'차까지 누적 '+cumulative+'명, 누적 충원률 '+pct+'%';
-    var quotaMark = cumulative > r.susi
-      ? '<span class="quota-mark" aria-hidden="true" style="left:'+(r.susi/axisMax*100).toFixed(2)+'%"></span>' : "";
+    var quotaMark = '<span class="quota-mark" aria-hidden="true" style="left:'+(r.susi/axisMax*100).toFixed(2)+'%"></span>';
     return '<div class="c-bar-row"><span class="c-round">'+round+'차</span>' +
       '<div class="c-track" role="img" aria-label="'+aria+'">' +
-      '<div class="c-fill seg-quota" style="width:'+(r.susi/axisMax*100).toFixed(2)+'%; --chu-w:'+(cumulative/r.susi*100).toFixed(2)+'%; --d:'+delay+'ms">' +
-      '<div class="seg-chuhap">'+segs+'</div>' +
+      '<div class="c-quota seg-quota" aria-hidden="true" style="width:'+(r.susi/axisMax*100).toFixed(2)+'%; --d:'+delay+'ms"></div>' +
+      '<div class="c-fill" style="width:'+(cumulative/axisMax*100).toFixed(2)+'%; --d:'+delay+'ms">' +
+      segs +
       '</div>' + gridlines + quotaMark + '</div>' +
       '<span class="c-val"><b>'+pure+'명</b> · '+pct+'%</span></div>';
   }
@@ -370,12 +369,13 @@
       axisEl.innerHTML = "";
     } else {
       // 눈금은 표시 중인 모집단위 기준으로 7개(0 포함, 6구간)로 통일.
-      // 구간 폭은 수시 모집인원 최대값을 덮는 가장 작은 보기 좋은 단위 (0과 축 끝의 눈금선은 제외)
-      var maxSusi = Math.max.apply(null, chartRows.map(function(r){ return r.susi; }));
+      // 구간 폭은 수시 모집인원과 누적 추합 중 큰 쪽의 최대값을 덮는 가장 작은 보기 좋은 단위
+      // (누적 추합이 정원을 넘는 막대도 축 안에 들어오도록; 0과 축 끝의 눈금선은 제외)
+      var maxVal = Math.max.apply(null, chartRows.map(function(r){ return Math.max(r.susi, r.total); }));
       var niceSteps = [5, 10, 15, 20, 25, 30, 40, 50, 60, 80, 100];
-      var gridStep = Math.ceil(maxSusi/6);
+      var gridStep = Math.ceil(maxVal/6);
       for(var si = 0; si < niceSteps.length; si++){
-        if(niceSteps[si] >= maxSusi/6){ gridStep = niceSteps[si]; break; }
+        if(niceSteps[si] >= maxVal/6){ gridStep = niceSteps[si]; break; }
       }
       var axisMax = gridStep*6;
       var gridlines = "";
