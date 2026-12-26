@@ -86,7 +86,7 @@
         padding: 30px 30px 24px;
         box-shadow: var(--shadow);
       }
-      .hero .eyebrow { margin: 0 0 8px; font-size: 14px; font-weight: 600; color: #b9cbe9; letter-spacing: .02em; }
+      .hero .eyebrow { margin: 0 0 8px; font-size: 14px; font-weight: 600; color: #4c5a68; letter-spacing: .02em; }
       .hero h1 { margin: 0; font-size: clamp(28px, 5.4vw, 42px); line-height: 1.18; font-weight: 800; letter-spacing: -.02em; }
       .hero h1 .accent { color: var(--gold); }
       .hero .sub { margin: 12px 0 0; font-size: 15.5px; color: #d7e2f4; letter-spacing: -.015em; word-break: keep-all; }
@@ -97,8 +97,8 @@
         gap: 12px;
       }
       .stat strong { display: block; font-size: clamp(20px, 4vw, 28px); font-weight: 800; line-height: 1.15; }
-      .stat strong .unit { font-size: .55em; font-weight: 600; color: #b9cbe9; margin-left: 2px; white-space: nowrap; }
-      .stat > span { display: block; margin-top: 3px; font-size: 13px; color: #b9cbe9; }
+      .stat strong .unit { font-size: .55em; font-weight: 600; color: #4c5a68; margin-left: 2px; white-space: nowrap; }
+      .stat > span { display: block; margin-top: 3px; font-size: 13px; color: #4c5a68; }
 
       /* ---------- Source ---------- */
       .source-line {
@@ -338,7 +338,7 @@
         font-size: 13.5px; font-weight: 700; color: #fff;
       }
       .map-hint svg { width: 16px; height: 16px; color: var(--gold); }
-      .map-hint .chev { color: #b9cbe9; font-size: 16px; line-height: 1; }
+      .map-hint .chev { color: #4c5a68; font-size: 16px; line-height: 1; }
       .stats:hover .map-hint { background: rgba(255, 255, 255, .2); }
 
       .map-overlay {
@@ -515,11 +515,11 @@
       .map-info .mi-rank span { font-size: 11px; font-weight: 800; }
       .map-info .mi-main { min-width: 0; flex: 1; }
       .map-info .mi-main h3 { margin: 0; font-size: 20px; font-weight: 800; word-break: keep-all; }
-      .map-info .mi-main p { margin: 2px 0 0; font-size: 13.5px; color: #b9cbe9; word-break: keep-all; }
+      .map-info .mi-main p { margin: 2px 0 0; font-size: 13.5px; color: #4c5a68; word-break: keep-all; }
       .map-info .mi-total { flex: 0 0 auto; text-align: right; }
       .map-info .mi-total strong { font-size: 34px; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
-      .map-info .mi-total span { font-size: 14px; font-weight: 700; color: #b9cbe9; margin-left: 2px; }
-      .map-info .mi-total small { display: block; margin-top: 3px; font-size: 11.5px; font-weight: 700; color: #b9cbe9; }
+      .map-info .mi-total span { font-size: 14px; font-weight: 700; color: #4c5a68; margin-left: 2px; }
+      .map-info .mi-total small { display: block; margin-top: 3px; font-size: 11.5px; font-weight: 700; color: #4c5a68; }
 
       /* 수도권 확대 + 의대만 보기: 지도 아래에 수도권 의대 학교 전부를 순서대로 표시 */
       .map-list {
@@ -588,6 +588,40 @@
       }
       @media (prefers-color-scheme: dark) { .type-entry .te-go { background: var(--gold); color: #231a00; } }
 
+      /* 유형별 카드 우측 광고배너 (모바일에서는 카드 아래) */
+      .type-entry-row {
+        display: grid; grid-template-columns: minmax(0, 1fr) 320px;
+        gap: 14px; margin-top: 14px; align-items: stretch;
+      }
+      .type-entry-row .type-entry { margin-top: 0; height: 100%; }
+      .ad-banner {
+        position: relative; display: flex; align-items: center; gap: 14px;
+        padding: 18px 20px; border-radius: 18px; text-decoration: none;
+        color: #26313f; background: linear-gradient(135deg, #f2f3f5 0%, #e6e8eb 100%);
+        border: 1.5px solid #d8dce1; outline: none; -webkit-tap-highlight-color: transparent; box-shadow: var(--shadow);
+      }
+      .ad-banner:hover, .ad-banner:active, .ad-banner:focus { border-color: #d8dce1; outline: none; }
+      .ad-banner:focus-visible { outline: none; }
+      .ad-banner .ad-tag {
+        position: absolute; top: 10px; right: 12px;
+        padding: 2px 8px; border-radius: 999px;
+        background: rgba(38, 49, 63, .10); color: #5b6774;
+        font-size: 11.5px; font-weight: 700; letter-spacing: .04em;
+      }
+      .ad-banner .ad-photo {
+        flex: 0 0 auto; width: 88px; height: 88px; object-fit: contain;
+        border-radius: 12px; background: #fff;
+      }
+      .ad-banner .ad-main { flex: 1; min-width: 0; }
+      .ad-banner .ad-note { display: block; margin-top: 6px; font-size: 11.5px; color: #7a8592; word-break: keep-all; }
+      .ad-banner .ad-title { display: block; font-size: 19px; font-weight: 800; letter-spacing: -.01em; word-break: keep-all; }
+      .ad-banner .ad-sub { display: block; margin-top: 3px; font-size: 13.5px; line-height: 1.45; color: #4c5a68; word-break: keep-all; text-align: justify; }
+      .ad-banner .ad-go {
+        flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center;
+        width: 38px; height: 38px; margin-top: 16px; border-radius: 999px;
+        background: var(--gold); color: #231a00; font-size: 20px; font-weight: 800;
+      }
+
       .type-overlay {
         position: fixed; inset: 0; z-index: 61;
         background: var(--bg); overflow-y: auto;
@@ -615,8 +649,8 @@
         background: var(--navy); color: #fff; border-radius: 14px; padding: 14px 14px 12px;
       }
       .type-summary .ts strong { display: block; font-size: clamp(19px, 3.6vw, 25px); font-weight: 800; line-height: 1.15; font-variant-numeric: tabular-nums; }
-      .type-summary .ts strong .unit { font-size: .58em; font-weight: 600; color: #b9cbe9; margin-left: 2px; }
-      .type-summary .ts > span { display: block; margin-top: 3px; font-size: 12.5px; color: #b9cbe9; word-break: keep-all; }
+      .type-summary .ts strong .unit { font-size: .58em; font-weight: 600; color: #4c5a68; margin-left: 2px; }
+      .type-summary .ts > span { display: block; margin-top: 3px; font-size: 12.5px; color: #4c5a68; word-break: keep-all; }
 
       /* ---------- 2025~2027 한눈에 그래프 ---------- */
       .trend {
@@ -824,6 +858,9 @@
         .map-compass { right: 12px; top: 12px; }
         .map-rotate-btns { left: 12px; bottom: 12px; }
         .map-reset { right: 12px; bottom: 12px; }
+        .type-entry-row { grid-template-columns: minmax(0, 1fr); }
+        .ad-banner { padding: 16px; }
+        .ad-banner .ad-title { font-size: 17.5px; }
         .type-entry { padding: 16px; gap: 12px; }
         .type-entry .te-title { font-size: 17.5px; }
         .type-entry .te-go { padding: 9px 13px; }
@@ -837,12 +874,12 @@
         .med-out-list { grid-template-columns: minmax(0, 1fr); }
       }
       @media print {
-        .toolbar, .toolbar-sentinel, .reset-btn, .map-overlay, .map-hint, .type-entry, .type-overlay { display: none !important; }
+        .toolbar, .toolbar-sentinel, .reset-btn, .map-overlay, .map-hint, .type-entry, .ad-banner, .type-overlay { display: none !important; }
         body { background: #fff; }
         .row, .notes, .med-out-item { break-inside: avoid; }
       }
     </style>
-  <meta property="og:type" content="website" />
+    <meta property="og:type" content="website" />
 <meta property="og:title" content="2027 서울대 수시 합격실적 톱100" />
 <meta property="og:description" content="고교별 서울대 수시 최초합격 실적과 의대 합격 고교, 고교 유형별 현황" />
 <meta property="og:url" content="https://cong-blog.github.io/SNU-susi.html" />
@@ -875,14 +912,27 @@
       <p class="source-line credit-line">구성: <a href="https://blog.naver.com/congblog" target="_blank" rel="noopener">blog.naver.com/congblog</a></p>
       <p class="source-line">출처: 베리타스알파 <a href="https://www.veritas-a.com/news/articleView.html?idxno=644022" target="_blank" rel="noopener">“[단독] 2027 서울대 수시최초 톱100”</a> · 뉴시스 <a href="https://mobile.newsis.com/view/NISX20261222_0003919671" target="_blank" rel="noopener">“충북 서울대 수시 75명 합격”</a>(충북 7개교) · 에듀프레스 <a href="https://www.edupress.kr/news/articleView.html?idxno=30766" target="_blank" rel="noopener">“경기고, 서울대 의대 3명 합격”</a></p>
 
-      <button class="type-entry" id="typeEntry" type="button" aria-haspopup="dialog">
-        <span class="te-main">
-          <span class="te-kicker">서울대학교 입학본부 보도자료</span>
-          <span class="te-title">고교 유형별 합격 현황</span>
-          <span class="te-sub">일반고·자사고·영재고 등 9개 유형 · 전형별 인원과 비율 (2025~2027학년도)</span>
-        </span>
-        <span class="te-go">보기 <span aria-hidden="true">›</span></span>
-      </button>
+      <div class="type-entry-row">
+        <button class="type-entry" id="typeEntry" type="button" aria-haspopup="dialog">
+          <span class="te-main">
+            <span class="te-kicker">서울대학교 입학본부 보도자료</span>
+            <span class="te-title">고교 유형별 합격 현황</span>
+            <span class="te-sub">일반고·자사고·영재고 등 9개 유형 · 전형별 인원과 비율 (2025~2027학년도)</span>
+          </span>
+          <span class="te-go">보기 <span aria-hidden="true">›</span></span>
+        </button>
+
+        <a class="ad-banner" href="https://naver.me/5JqjAb6P" target="_blank" rel="noopener sponsored" aria-label="광고: 뷰티즈체어 스포트 상품 새 창으로 열기">
+          <span class="ad-tag">광고</span>
+          <img class="ad-photo" src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKChMoGhYaKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCj/wAARCAFAAUADASIAAhEBAxEB/8QAHAAAAQUBAQEAAAAAAAAAAAAAAgABAwQFBgcI/8QASxAAAQMCAwYCBgYGCQEIAwAAAQACAwQRBSExBhITQVFhB3EUIpGhscEIMkJSgdEVI2JygqIWM0OSssLS4fAkJTREU2Nkg5Oj0/H/xAAXAQEBAQEAAAAAAAAAAAAAAAAAAQID/8QAHREBAQEAAwEBAQEAAAAAAAAAAAERAiExEkEyQv/aAAwDAQACEQMRAD8A8XARgIQEYXJ3IBFyTBGECTpJwMwgcBHzTDREBdFPySTjulqECGqeyQ9yLJANs8k/VPa5Ce2SASEk9r5pHIhALxlkhspHaJkAkISpELkAFDZEU1tEAlC5GUBRAO1QFSOUZQRuUblK7JROVEblG4KUqN3NURPGSiOmamdoVE7NEROzCicFM5RO0QRv0UBU7lCVWaApiiKEogT1QlGgKqOzaEQTBOM1zdThEEw0RBA4Tg6JDRK2YQEO6Mapk/JFONU+7mEgMkR01zQJOAkD1R2QDZJEQkRkgBupCT+Vs0VswlY6oGNt1DbmjKZAJQlEdUJ0QAQmzREIUAm90FlI5AURGdUBUhae6EgoIXIHKZwyUZCohdkoypXhRuaqInKIqZyiKIidoojopnKJ3NBEQoipioiqzUZQlG5CUQKByMoXaqo7NENExRALm6nRBME4GSBwc0V+iYJx8UUTRdEB7UwKIaIHbrmj+KAJwUDgaEKS2ij6W0UouSEDnRIDJOU4HRAJaEiEVk9kAEdkIbmpADbNYu1Fc6ioQ2I2mmO6D0HMqluLBrY3VPCgBlINnOByaV02Ay4a8Az0cbiL33wXX9pXK7NUbaehbvC8jrG/NbsIDMrc7rcjjeVdYH4Q2/Dwync3rwm/kVNBPhxIthdN3/VM/wBKwKV4OW7c+eq1oC3tZE1uUrsIcPXwmk/+pn+laFNR4JUWL8God3mTCz8liU/bnktSkAOV7NHO9lTWg/B9mJIiTgtFrb+qAv7M0m7I7Iy34uERMyF9x722v5OUcFnO4pB4cegPMq81xa0DV49Y93HQfgpi7WdN4cbI1LiIhWU5vu+pUEi/43VGp8HMKkZejxuqiPISxsePdZdTA0MZcXyGXUi+v4lWo/WcQTlcjyKYfVeX13gpjTQXUGJYfVdGv3oifxsR71xG0uxuP7Nx8XF8Nmhp77onbZ8ZPTebcD8bL6RiDmn1XEE5nOytOLamCSkrA2opJmmOaJ4uHtOoKYs518euUTgtXaChGF43iFACXClqJIQTqQ1xA9wCy3LLaJyicpXKJ6CIqMqVyiKqUBQFG5CUZCUDkZQuQdoiCYIgsOhwnCYJwgcIghARBFEMkTU1k/JAQCfzT+rut10SsgVtU7RmlpfVOMxdBIM7XRDVANUbUBWy7JWsEuyfyRQu0XJY8fTdpIKYG7YmgWPXU/Jdfqc8lxeCOFXtHVVDhceu4e2wV4sc706mhIjDQbLTJJZkeayt7dLTbqtSleHDdAW3FbgbuOBBBNtVq050z5KjA0Wva5WjTMBc3Lp8UVp0oPXJaLR9WNpzOqo0zQALAZj/AJ8VpUVnPL3i4GhQX4LRho+xE3eNuvJWYWvaQXZvHrG33naD2KpA0yCMaCSS5y5DNXoZLBrzbV0unT1QqLUe6ARluj1DbpyKuQNIJva4O67uOqpQszDc9TH7NFoss5wc6wJbbzREjSPVs5p7qxE314mHQkAqvG0BwAA16p8SqRR4ZXVjvVFPC+UH91pPyQfLG1NSK3aTFqpv1ZquaQeRebLHcFLcuaC76xFz5qNyw7I3BQvCmKidoUELgoypXKJ2qqAKAqRyAoyEoUSEoO0CIJgiCw6EEQCFEEBBONUwRBFOMk4SToJG5styQtycOaUbrOsdCnP1skDG6kYLt+SG19EQNjmgJmikGqBuQtfunDr3sgNJBfNNdBHiU/o+HVMv3I3Eedsly+ykRENRNbU2B8lrbWzcPB3tBzkeG/hqfgqmzcZbhbf2t4/Bb4xz5+tNpDg25vqtWl9Umx0KyoAQ1mTRe/PRa0LSWk2vmfiqw1KZ3qAk5/7LXpQCsambdgu1a9ODxCbINKEEANvzt72rVgyp7DXL5LOiHr6c/mFoRg7jRfmPgEGlF+rcDyiiJ/EqxG07wjzyEbD+JuVUad9lQRexAj8ytBoHHcM/62MZdgVRYjPEjDr+s5u/+IWhTlu6C7I3v5LOp7hjNcmEe1pK0Wbjg17Dlu2OSInjaL3FvNc54nVho9gMacCQ6SEQA/vuDfgSukhByBK8/wDHeo4OxVPADY1FaweYa1zvySrPXgMhULlI45KIrDqjcVG45FSOUTkEZUZUhUbtVQJQFGUBRkxQokKI7UJ0KILDofmiCFO1FEEY80CIICCdNqiaLoF5pxmlbNIC1kBXyyRDK51KE5W6ImnJAr2N+SICwTWuewRIFzTJeSXRBzG2kp/6WEc7u+A/NadFE2KijaCcm2JtzWHtUeLjMcWu61o+fzUkLIi3cLCCb6Ehbjjy9dNTMBY3LOxWxSxXNiLEFctTR5jdnqGgX+0D8Qugw19Tv3bXREDlLF58xZVG3BDZhsTr8lqUzPWN+azaeeq3g17KaTuyYtPsI+a2oWvOsMre+6XD2i4QW4GXeD3+Y/NaELbsz0A1v2aqETm7wA1vz/ear9C7K28LEW/D/gQX6Ro4VKD9qS576qzTu+q9x+26U36AEBVaRwd6Ju/ZksrIewUjwXDeEV9f2zdVF+A2cwH7Ja0j+AD4lXacBrNx5sR71nRvaJHkmxL3e57VfBY97t0jeByQW2D1hzC8q+kLLu0uAwD6pdPJbuAwfMr1iMEMbf1ehI+S8L8fah79p8Pgc8lsVHvW7ue75NCla4+vLnICjdqgKy6I3FROUjtVG5BGVGVIUDlQBQlEUJRkJTFOhKI7REEITgrDodGEKcIouadCiAQG1EL2QsOiO6AgE5F0giCBiMkgnKYm10DhOhBuiQNzSumvmldBy+M0sgxiWcjeY4N3SG3tlp7lDE08XKZgP7YLV6fszhsVfSVD5WhxbOG5j9kLp6bZTD5rcWljdfq1bjjfXktHDPI0NjjbKbfYe13LsbrWpuIx24+KSNwP2mkdV6mzw2wCoHrUYYTzY4tPuU7PCqiAtQ4nidJ03Zt4D8Cqjzpj8huHezWngtW+JzWNcQDa5B8l2cvhfi0bC6kxairMrBtZS7p/vMPyXG7RUc2xdRBFjNDE6apaXMFFV75DRYbxa4AgE6Z8j0TR0cNdI6Pcc4PAz9YX5H8grorXtj9UMIB+6Oh/JcHHtZh8Td0UuINHkw9e/dWo9s8Ma7+oxAtvzYzv37ouPR452seRuRXdG57fUGTlPTTMkkY7hRBrtw5MGjr3HtC88/p9hZka80uIjdaWgWj5/irbPEPA4wwNhxIBpbb9WzQXP3u6upjvBVjdabMuWXJ3Rq5w/wB1oxVBBLWhozNiABYZLzWn8QcAaGbzMRtuhpBjblnfqrE/ibhDYnGno6uZ4yDN4BzjyyAPtTTHpsZ3s3dAV8/eNs8c231VHG4l1NBFBICCN14BJGf7wX1lsvhNC/DKOubI2qE0TJY3W9QAi4sOevNfK/0g6I0fixjRtZtQIahvfejaD72lSrx9eaOUblI9AVl0RON1G5G5A5ABUbgpHKIqgShKMoSjIShRFCUR2IRIQnCw6DGicHRCnCA0QzQDVONboqQXRg+zVADkCjGaCQFK9kLTdEcvJAgTZInLuhN88+fJEBkgTOZKIphkLJIEc7XTFK90JQdt4e+vS17fuzxu9rSPkvRqOIZELzPw3ma2bE4ydRE/3uHzXqlKBYELbjfWnSN3bLXpxosum5LWptERow5Rm3RfL3itJPJ4h476VfebPuMB5Rho3LdrWP4r6ghNl4X9ILB+BjOH4xG31KqM08hH32Zt9rT/ACqVrj68kKa6JwshKy6GKByIoXaKiMkJ43lkjXtyLTcIDqlyVH2L4BVz63w4pWPdf0aeWBvZtw4D+ZeVfSwwzg7R4JibW2FTSvgc7q6N9x7nrtvow1Jk2QxKA/2dW14/ijH+lL6UeGel+H9NXNbd9DWsJPRsgLD791VynVfJzio3aI3KN/RR0REoHaIygcUAFRFSlRHmqBKEoimKM0JQlOUJRHYoghCJYdBBPyQor6oFfqjbZAjbr3RRgadUQBshaUY1QO25OakbfmgBzUdTUNp4HyvBLWi9hzKCcZJHPRc+/F683LaZ7G8rRn8lXfjVW36+83zuFrGPt1F0iuTGOVHJ/vCf9OVY+2PxaEw+46tARkucj2hqGn12RO82K1BtFJNMyJlHE9zjYZe9MX7jrdl6/wBBr6lxNmviA9jgvU8Jx6GRjbm2XVeGVE7hUEssBztkOq1qDF5Y7esVWLH0JQ18T7EOC3KWdjrWcvCMK2kc213e9djhe07SAC8ImPWYXNPNYPiLs6dptlKqhhDTVNtNTkmw4jdBfkCCW/is3D9oI32G+F0dHiccgHrAoj5m/oZjd3CSnjicDYtkmaCDzBCB+xmNNFxBC7ynb819D7UbL0m0R40VZPh9ba3HgaHB37zTkfO4Pdcu3wmxGU3ftpKAfu0A/wD2Jka+q8Vl2VxuP62HTO/dc13wKoz4LikN+Jh1Y3/4XH4L3weCz5HXm22xQ3+5SRt/zFV5PB3Zzec2s20xx7gbOA3G+egKmRZyfPslLPGf1kEzP3oyPkoSCDmvpLD/AAP2Nqy8MxvHqrdtvXnaNf4FsUPgZsPS1MczosSqixwduT1d2utyIa0XHZMPs30Z8Olpdjq2rlaWtqp2tjvzDG2J9riPwW/49cM+Eu0Iktbhxlt/vcVll2NIynoaSKnpY2QwRjdZGwWDQvE/pPbVwxbP0uzkEgNVWSNqJmg/UiYfVv8AvO/wlVmd18zO1KicpHKJyjoAqNyMlAUAFRlSOUZVAlCURQoyEoXIihKI7EJwhRBYdDotUIToHCNuqBO02RUjMv8AdSA3KhCM/VNrIJAc0jm0gGx5Hog5d0Msoiic9wvbQdSqIZXuiF5Zc/ioTWvOQjc4dzZTQ04JEtR68juXIKfLoLeSM4zjNA8/rqT8d1pRmhoJNYIx/CR8Fce1rmkbuqAR26K6YqHCKF2kfskI+asU9DDRhxp4QHOyLibn2qXcPROGkJqZEbNxp/WG19SVpQ00UjAY3Nd5G6v7G7M1G1OMMoIJAxpG897hfdHkq22+yn9D9pJ6ClxB08kYaXWysTnukdbIIjC6M5KeKqliORKoRVU25ZxBPcIJquXdIAaD1shjpqPHZozm4rpML2skYWgu968rNTODk4+wKSOurAfVF/4VUsj6Awva9rrb7l1VFtFBIAd8L5kpsUxRpG5EHH9wraosb2gFuFQtd/A7801MfSsWLwvItIFGIMIkldI+mjc91ySXOzvrzXhlBi22EhAhw6D+IO/NdFRQbe1hG76DTg8+EXH3lE8evUctDQNcKSKOION3bt8/apZMZjYLlwsuFwnZTaOoscTxyYDm2CNkfvAuuN8WsXqdhsWw2kom8d09KZnSzyFzr75b8kJNes7Q4zi8GCTVmC4JW4rUWIiihAAJ6uJIO75XJ5L5C2sqcWrdoa2o2iZUR4pI7emZPGY3N5Abp0AGQGlgurZ4s7TMla4VTmtH2WuIXoGC7W4N4m4a3BNtIozO71KbEGNDZqZ50z6HpodCE9akx89uULtVu7ZbP1myu0dbg+IgcemfYPb9WRhza9vYix93JYJUaCUBROQFAJUZUhUZVAlCURQlGTFCU6EojsUk10XNYdDjVEg5hGgQRBCnBRRjoiugBT3zQGFVrnfrIGdSXKxoqlVnWQjt81YlXb2CYpiU11FOE47oeiXxQFex11TbxFsymvbmmJQeqfR5e3+m/DePrxj/ABLgtq651dtTjNTMN501bM69/wBs29wC6nwJqeF4m4cw6Sxvb+IIK4/aaL0faXF4T/Z1s7fZI5ViTuqYlZoWu9qJs0A+sx59irEpimrjXpq3DIyOJTTu8iFsUuP4FCPWw+rcR0LPzXHlMmmR7RhVbhT9k8Q2hiwuQ0dA5jZY3SNEji4gDdFrfaGpVKPxSwOnA4WztU7znYPkq+Dep4DbTu+/VQN//JGvKHaq2sya9kHjTSw/932ZF+Rkq/yYoZvHjE2gikwLDYuhklkf8LLx5xUZKa18x6XiPjbtjUAimmoKIHnBSAkfi8uXn+PY3iWPVzq3Ga2etq3DdMkzrkAaAcgOwyVEkKJxzQwxKtYVVPpcRgexxaC4Ndbof+A/gqZKHesb9M0HtPjrS/pbYvY7aot/6l8bsPqXD7VgXMJ9j/avDyvfsXcMX+jhiFvWfhtbFOOwLwD7pCvAXJUgHFAURQlFCUBROKAqhihKcpiUZCUBKIoDqiOyCcJgU6w6HCJDdOEDhOmukDmgIFOhT3RR3yKqSZ4hH2AVi+t1Buk1hPQD4KxKtE2TBNfJK+SinByzSum1SQK6a6RQoOq8Lqj0XxEwGW9rzOj9rSg8T4PRvEXaSICwFfI4Ds473zWXsxP6NtPg017blZHf8TZdP43wcHxNxZwGUzYZv70TfyV/Gf8AThCU29khcUxNgop95K+RUV+yK9wg9XovU+j/AI4fv18A/nb+S8nJXq4G59H2v/axOEfzf7LyZxVqQDio3ORlROKKFxzQEpyhKoa6FxySKAm6I958Kx+mPCfbXCz6zpMOdK0ftNYSPewLwIuuARoc17v9GepbJitTh7z6lVTyQkeZ/Jy8LqYXU1RLTvFnwvdEfNpI+SJPUJKAoihKKEoLoigVZtIoSkUJRDOKApyUJRHZhEgBRBYdTp0106BEp03NIaoCT3TJAoorpQt/r3dCAhurcUdsLnl6yht1YlVb2SJTEpAqKV090JSvdAXNMUrpIDp5DFU08o1jmjf7HBejePrR/TOiqBpU4ZA+/Wxc35BeZym0MluTb+xeo+NY9Io9ja8f22GFhP7rgf8AMtfjF/p5Y46qMlHJa1lESstFdGFEDmjGiD1etO59H54+/isXxd+S8mcvV8ZPD8AqYffxVnwkXkzirUgSgfqncbKMlVTFRvNkZUTzdECTdCkUxQen+AFf6HtzQ52Bl3f7zfzC5XxToP0X4j7TUgFmsxCZzR2c7fHucpPDWt9C2qpJb23ZI3+xw/NdB9I2l9H8U66YCzaynp6kd7xhp97CifrzElA4pzogJVUxKjuiKEoyYlA43CIoCiGTJFMqjsmnNFkgCILm6nCIFMkEBJJBIaoHCfyTXzToGzutfc3dlQ8jN9UB7nLLbqFt1zOHsbhpP9pUuPsafzVL6wALX1T+9PdDfoop03Ick9iUiNUDE2SJQkd0zu10QRz3m9Wke5em+Ir/AErws2Eq9SwSwE+bGn/KvMIvrt816Pi7vS/AXB5NTR4kGeQLZG/ktTxm+vNHlRkoi4c1G4hRor80++VGSkDmB3QetbTEM8CMLB0dio/wyLyUvXq22p3fBHAG/exMn+SReRkqpBEoSUJchLkBEqJ2qRcgLsskCJQkpEoSUGls/KY8XgIOtx7r/Jeo/SRiE9RsjirdKrDDGT1LH3+D15Hhsm5iNM7kJG/Gy9j8YB6d4Q7HV4zdS1T6Zx6B0f5xoleIOKAlOXICVS0ibKMlESoyUZOShKRKG6qEmuldMg770M3+v7k7aM/f9y1hEEYiC5u2MgUbvv8AuT+hO5P9y1uGEXDCGMj0J33/AHJvQnZfrLfwrZ4YS4YQxj+hu+9n13U/ojwMne5a/CFtE/DuNEMYxpy1pc52gvouhxen3tj8BaDa7pH+5qzq9m5STOto0rosXj3dn9n4/wD0Xu97VfxL640UbrfW9yRo3ffPsWzweyXB7KNYxvRH/f8Acl6I77x9i2uF2TGHsiYwzRu+97kxo3HV5t5LcMI6JCDshjCNGWkesTn0XoeCRemeBWPwH61NXRyjtaRv+pcz6MDbJdb4ffr9g9uaHm1hlA8rH/KrGeU8eWuo3X+ufYgdRO++fYukNKLnJCaUKa1jmjRu5vPsSbRu3h6x16LoTSZpvRbEZJpjr9uGF3g9syy9r1z3fyO/NeVGkd1XsO2MW94X7Ks/9xI7+T/deemk7K1JOnOmkd1KA0h6n2LonUvZAaQ8wmmOedSn73uURpnD7R9i6M0meiB9FcXATTHOmnNtT7EJgPUrddSdlG6k7JpjE4TmHeaTcZr27Emfpb6P2Kt1dQ1sNQOw3wD7pCvKHUvJew+HUf6R8ONr8KObpMPc9o7tZce9gVjNeBOgPVRmF3VbD4OYGRzUToOyLjJMJ6lCYT1K1XU5UToT0TUxmmE9UxiPVaBiPRCYj0V1MZ/CPUpjH3V4xlCY00x6EKlvVEKlq5kV9uaf9Id1nG9dOKhpT+kN6rmRiHdP+kO6YuunE7eqcTNXMDEEYxAlTDXTiVpGqJsgXNtrz3UrKwnmhrXxVwOHTAakAe9dNtDaOjwSI6to7+13+y4SSodI3cJuCR8V123lQYcSw+IXAZRR+8uV/E/VZu6QjG71WOysd1KmZVEjPVRpqhjT0T8EFZ7Z3clK2d1lMFvgjoiEI6Ks2ocBzUjKl3Q+xFS8ELa8JW8TF9raA6T0clh/C5YgqRexaVu+EMgHiZURnIVNMR8FeLHPxhNhBY021CfgX5I31NOx5YXWLCW59skQqqX/AM+MeblltB6MOS53EtocOoqienBllqIrgtjZvAOtpf42XUuraKNw36unbnzkAXjQqZsP2i9Jgex09PUl4cQHtNna9CCtcZrHO5OnqdBtnLtPgGG4U+jggZQ7z2vje5xe45WNwAMh3Ugp+y4jZbEp6jaFkFI1rPSJi6cRtsCAbnLQDyXpnCCcjh3GQabsh9G7LYMIQcFTW8ZPow6ITS52stYw9Ah4RvmLppjGdSC+ijdSD7q3TB2QGnyOSamOffRC2ma9D8FHCLaGaif9Sqp3REdb5fNcy6mWvsRMaHbPCpAbBzyw/iFZe2eU6cDNh7oXvjeM43Fh8wbfJV3UnZd9tjQNpdqsXhDbNbVSEeRO8PisR1MObUXHMGl7KI0l+S6d1IOihdSDoqY5p1JbkonUvZdM6jHRQvpOyamObdS9lC6m7LpHUnUKF9JnommOVBPVOCUAThEGCiBQA9kV+xVBtOakBN1E2QDUO9iLjsHJ/wDdQWWOKKao9Hp5JSLhgvbqqZrIm8n+xRVdbDPSSxDfBc2wuOaFqtLWYhiUMhgbdkID38MWLe99Vv4HJWT0Tqqql4kZeGNMk29Je2libkW56LjaSSSMyCPeG8LG1/kt3Z2mqZKw1EsbmxhpALhqVb4xxt11DJbeasRy9s1XbEVYYy2Sw6rLJeysxyjuqjAVOxpRVyORtrEqdjx2VNrSeSmjjOWSC7E/MXAV7Yef0bxTwp4yEkZaf+fgs1rbckWEO9H24wGc5frd34/mkTl42cYp44MYr4nxt9Solbp+2VRfT0sgs+CJw7tC19t2GPa3FgNHTl4t+0A75rFbvXzKiy9K82z+D1JJlw+Ak8wLH3KvFsbgTJxK2haXdHPcR7LrUaXA9kQe5NMhqDCaDDy40NJBTl31jG2xPmVb3FVEzx1T+lEagqKsFgHIJt1Qir6hI1bL5oJNy5TbhQelxfeRtnid/aBA25kUiy40Ugew6Pb7Udr6ZhBWMax9ocZOzTaLE2U/pBiqG+rv7vInWx6LoN265DxRkbHsuWuaCZJ2Nbfkczf2D3qz1OXjoXY+drZ5sZdSspXTvsYmPLwC1oF7m2uRQuiC5/w/la3DI6fd3eIzjNubkm9nD/CV1JZfQJy9ON2KToeliojF2V9zCNQgc1NVnuhUboMtFouao3NBV1Gc6HsoXQjotFwzUTgEHnQpkYpclpNYEYY1VhmNpUbaXstNrW2UrWssi4yxS25KVtL2Wk1jSpWxsFtEMZopW2FwPYpWUTCf6tn4tC0mRsJ1U7Y29QouM1lI0fVaB5CysMpxYZK+yMdlK2MA5oYpsgHIKZsA6K01g6KUMCKrMgGWSlZCLDJWGixRNtpzQC2IW0UrGNFskgQEQeOQUCawG1li7VYpDgdRhNbK2Q7k+96gBJAsStwPHRcX4qPjdhFGHG0nHO6B03c/krPU5eO+rMfptqauXFaKGWKGTdZuy23rtaATl1QsDdVymwM3/YgiLrvBEmlsiMvgV0u/oEs7ON6WAAiaGlVmyEIhJkOiy0sbre902406ZqLietkPJE1/4ICMbN3RDwGOGicPCQeRogE0sVrWKE0kHNpUnE1S376nNBAaGmdycPIoHYbD9mWdv7shCsudZCJN0nNBWdhzh/V4hXs8pAfiFk43sw/GIY46rGKxzGO32h8bDY2tyAW8ZLlLiXCupe2Ns/s43CJuI6unqi0FrGvaGtZfUgDmt89lW4lyiLskpJngnk6qFzjdOX980DnZoGcSgcSnLlG5yoFxKheUbnKJ5Qc+Ih0TiIdFICiuiIxCOifgjopLp94BBGIh0RcPsjDs805cLoBDLckg0j/+o94WzT7w5IGBeNLow+W2RJS3hbRE1wHmgXEnGh1T+kVN8giDxbknDweiBvS6saMBS9PqhpACjD04kRUf6Sqh/wCCJ8nJjilSDnh0x8nBSiS+ifid0EBxicDPC63+ENPzXH7Zy12M1FNwcOrWMhaRZ0RuSTrl+C7YSJ+Jncqy4zZvTE2KjraeMGopZKeNkZZ+syL7m4sO3VdTxr66KlxAn4iXtZMi+2UpxLp0VDi5hEJFMVoCUEJ+LnkqAk/BPxCmDQEuhCfjgLOD7c/elv580waPGCfiC17rO4maQk6lMF4zd0uIFncS1khKTz9qYL/EAv8AJCZQqRlzSMoTBcMqbi91TMo1QGUILplvzQGXuqhlFkBk7oLjpUBkVUyoOJ1RNWnSKJ0ndV3yBRmXohqlvaZp9/uq2/0Th/REWd9IPVYPTh6Czv5Ji7moOJZLfz7oLAebJ9826lQb6W+gs8QhEJCqoen30FripxMqu/7k+8hq0JeqcS6qqH3Th3dDVripcXqq2/0Th6GrIkNs0++q4emD8kNWuJdLiKsHp99DVji5pxN0VYvSD9UNWxN2T8fzVPfS30NXONnqkZzzVMScrpGTuhq4Zz5puPmAqm/nqlxENWjKTkh4p6qsXpGRDVkyHJMZSq3E7pGTugsGU6JuKqxehMl0FkypuJ3Vbid0PE7oLRk7oDJ3VYvz1QmRUWXSFAZL81WdJ3UZfkia/9k=" alt="뷰티즈체어 스포트 의자" width="88" height="88" />
+          <span class="ad-main">
+            <span class="ad-title">뷰티즈체어 스포트</span>
+            <span class="ad-sub">팔걸이 없는 서울대 의자 · 공부방 의자예요.</span>
+            <span class="ad-note">링크를 통해 구매하면 수수료를 받을 수 있어요.</span>
+          </span>
+          <span class="ad-go" aria-hidden="true">›</span>
+        </a>
+      </div>
 
       <div class="toolbar-sentinel" id="toolbarSentinel" aria-hidden="true"></div>
       <div class="toolbar" id="toolbar">
@@ -2003,6 +2053,7 @@
       function setMedOnly(on) {
         mapMedOnly = on;
         medOnlyBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+        /* 상단 제목과 설명 글은 의대만 보기에서도 바꾸지 않는다 */
         if (on) {
           mapSvg.setAttribute('aria-label',
             '지도 위에 시·도 경계선과 목록 안 의대 합격 배지가 있는 45개교의 서울대 의대 수시 최초합격자 수 입체 막대를 표시한 그림. ' +
