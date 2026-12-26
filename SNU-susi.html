@@ -1409,10 +1409,6 @@
       var modeCapitalBtn = document.getElementById('modeCapital');
       var medOnlyBtn = document.getElementById('medOnlyBtn');
       var mapLegend = document.getElementById('mapLegend');
-      var mapTitle = document.getElementById('mapTitle');
-      var mapDesc = document.getElementById('mapDesc');
-      var mapTitleDefault = mapTitle.innerHTML;
-      var mapDescDefault = mapDesc.textContent;
       var mapSvgLabelDefault = mapSvg.getAttribute('aria-label');
       var mapMode = 'all';
       var mapMedOnly = false;
@@ -2008,11 +2004,6 @@
         mapMedOnly = on;
         medOnlyBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
         if (on) {
-          mapTitle.innerHTML = '지도 <span class="accent">의대 합격자</span>';
-          mapDesc.textContent =
-            '목록 안 의대 합격 배지가 있는 45개교의 서울대 의대 수시 최초합격자 수입니다. ' +
-            '인원이 많을수록 막대가 높고, 막대를 누르면 학교 정보가 보입니다. ' +
-            '한 손가락으로 끌면 시점이 3차원으로 돌고 기울어지며, 두 손가락으로 확대·축소하고 이동할 수 있습니다.';
           mapSvg.setAttribute('aria-label',
             '지도 위에 시·도 경계선과 목록 안 의대 합격 배지가 있는 45개교의 서울대 의대 수시 최초합격자 수 입체 막대를 표시한 그림. ' +
             '한 손가락으로 끌면 시점이 3차원으로 돌고 기울어지고, 두 손가락으로 확대 축소하고 이동할 수 있습니다');
@@ -2027,8 +2018,6 @@
           });
           if (topMed) mapSelected = topMed.idx;
         } else {
-          mapTitle.innerHTML = mapTitleDefault;
-          mapDesc.textContent = mapDescDefault;
           mapSvg.setAttribute('aria-label', mapSvgLabelDefault);
           mapLegend.innerHTML =
             '<span><span class="sw" style="background:#f2b705"></span>10명 이상</span>' +
