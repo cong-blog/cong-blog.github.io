@@ -494,7 +494,6 @@
         pointer-events: none;
       }
       .map-frame .bar-name-med { font-size: 15px; }
-      .map-frame .bar-name-med1 { font-size: 14px; }
       .map-frame .bar-label-line {
         stroke: var(--muted); stroke-width: 1.2; opacity: .55; pointer-events: none;
       }
@@ -517,6 +516,49 @@
       .map-info .mi-total strong { font-size: 34px; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
       .map-info .mi-total span { font-size: 14px; font-weight: 700; color: #b9cbe9; margin-left: 2px; }
       .map-info .mi-total small { display: block; margin-top: 3px; font-size: 11.5px; font-weight: 700; color: #b9cbe9; }
+
+      /* 수도권 확대 + 의대만 보기: 지도 아래에 수도권 의대 학교 전부를 순서대로 표시 */
+      .map-list {
+        margin-top: 12px; padding: 18px 20px 10px;
+        background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
+      }
+      .map-list[hidden] { display: none; }
+      .map-list h3 { margin: 0; font-size: 18px; font-weight: 800; letter-spacing: -.01em; }
+      .map-list h3 .accent { color: var(--navy-2); }
+      @media (prefers-color-scheme: dark) { .map-list h3 .accent { color: var(--gold); } }
+      .map-list .ml-sub {
+        margin: 5px 0 6px; font-size: 13.5px; color: var(--muted);
+        text-align: justify; word-break: break-all;
+      }
+      .map-list .ml-row {
+        display: flex; align-items: center; gap: 14px; width: 100%;
+        padding: 11px 8px; text-align: left; font: inherit; color: var(--ink);
+        background: transparent; border: 0; border-top: 1px solid var(--line);
+        cursor: pointer;
+      }
+      .map-list .ml-row:hover { background: var(--surface-2); }
+      .map-list .ml-row.ml-static { cursor: default; }
+      .map-list .ml-row.ml-static:hover { background: transparent; }
+      .map-list .ml-row:focus-visible { outline: 3px solid var(--gold); outline-offset: -3px; }
+      .map-list .ml-row.sel { background: var(--surface-2); }
+      .map-list .ml-no {
+        flex: 0 0 auto; min-width: 38px; height: 38px; padding: 0 6px;
+        display: inline-flex; align-items: center; justify-content: center;
+        border-radius: 11px; background: var(--surface-2); color: var(--muted);
+        font-size: 16px; font-weight: 800; font-variant-numeric: tabular-nums;
+      }
+      .map-list .ml-row.sel .ml-no { background: var(--gold); color: #231a00; }
+      .map-list .ml-main { flex: 1; min-width: 0; }
+      .map-list .ml-name { display: block; font-size: 17px; font-weight: 800; word-break: keep-all; }
+      .map-list .ml-meta { display: block; margin-top: 2px; font-size: 13px; color: var(--muted); word-break: keep-all; }
+      .map-list .ml-med {
+        flex: 0 0 auto; padding: 4px 11px; border-radius: 999px;
+        background: var(--gold-soft); color: var(--navy-2);
+        border: 1px solid rgba(242, 183, 5, .55);
+        font-size: 13.5px; font-weight: 800; white-space: nowrap;
+      }
+      @media (prefers-color-scheme: dark) { .map-list .ml-med { color: var(--gold); } }
+      .map-list .ml-med.two { background: var(--gold); border-color: var(--gold); color: #231a00; }
       @media (prefers-reduced-motion: reduce) {
         .map-overlay { transition: none; }
       }
@@ -965,6 +1007,8 @@
 
         <div class="map-info" id="mapInfo" aria-live="polite"></div>
 
+        <section class="map-list" id="mapList" hidden aria-label="수도권 의대 합격 고교 목록"></section>
+
       </div>
     </div>
 
@@ -1344,114 +1388,10 @@
         '반포고|서울': [6, 28],
         '능인고|대구': [-34, -18], '정화여고|대구': [34, -6]
       };
-      /* 수도권 확대 + 의대만 보기에서는 수도권 의대 학교 전부의 이름을 표시한다.
-         서울에 몰린 이름표가 겹치지 않도록, 의대 인원이 많은 학교부터 순위 순으로
-         막대 위 기본 위치에서 가까운 후보 자리를 골라 배치한다(위쪽 빈 공간을
-         먼저 쓰고, 다른 이름표·숫자·지역 명칭과는 겹치지 않게, 막대 몸통과
-         지시선이 이름표를 가로지르는 자리는 벌점을 준다). 후보는 기본 위치와의
-         거리 비용 순으로 미리 정렬해 두고, 비용이 현재 최적값을 넘으면 멈춘다. */
-      var CAPITAL_MED_LABEL_CANDIDATES = (function () {
-        var list = [];
-        for (var dx = -252; dx <= 252; dx += 6) {
-          for (var dy = -216; dy <= 180; dy += 6) {
-            var cost = dx * dx + (dy < 0 ? dy * dy * 0.5
-                                         : dy * dy * 2.2 + (dy > 14 ? 700 : 0));
-            list.push([cost, dx, dy]);
-          }
-        }
-        list.sort(function (a, b) { return a[0] - b[0]; });
-        return list;
-      })();
-      /* 시점이 조금 움직이는 동안은 배치 결과를 그대로 써서 이름표가 흔들리지
-         않게 하고, 크게 돌리거나 손가락을 떼면 다시 배치한다 */
-      var capitalMedLabelCache = null;
-      function placeCapitalMedLabels(bars, P, PL) {
-        var hard = [], barBoxes = [], placed = [], result = {};
-        CAPITAL_REGIONS.forEach(function (r) {
-          var p = PL(r[1], r[2], 0);
-          hard.push([p[0] - 24, p[1] - 15, p[0] + 24, p[1] + 6]);
-        });
-        bars.forEach(function (b) {
-          b._top = P(b.gx, b.gy, b.h);
-          var base = P(b.gx, b.gy, 0);
-          hard.push([b._top[0] - 8, b._top[1] - 24, b._top[0] + 8, b._top[1] - 2]);
-          barBoxes.push([b._top[0] - 9, b._top[1] - 2, b._top[0] + 9,
-                         Math.max(base[1], b._top[1] + 4)]);
-        });
-        function segHits(pts, boxes) {
-          var hits = 0;
-          boxes.forEach(function (o) {
-            for (var i = 0; i < pts.length; i++) {
-              if (pts[i][0] > o[0] && pts[i][0] < o[2] &&
-                  pts[i][1] > o[1] && pts[i][1] < o[3]) { hits++; break; }
-            }
-          });
-          return hits;
-        }
-        var order = bars.slice().sort(function (a, b) {
-          return b.value - a.value || a.d.rank - b.d.rank || a.d.idx - b.d.idx;
-        });
-        order.forEach(function (b) {
-          var fs = b.value >= 2 ? 15 : 14;
-          var w = b.d.name.length * fs + 6, h = fs + 5;
-          var ax = b._top[0], ay = b._top[1] - 36;
-          var best = null;
-          for (var ci = 0; ci < CAPITAL_MED_LABEL_CANDIDATES.length; ci++) {
-            var cand = CAPITAL_MED_LABEL_CANDIDATES[ci];
-            if (best && cand[0] >= best.cost) break;
-            var lx = ax + cand[1], ly = ay + cand[2];
-            var box = [lx - w / 2, ly - h / 2, lx + w / 2, ly + h / 2];
-            if (box[0] < 4 || box[2] > 696 || box[1] < 10 || box[3] > 632) continue;
-            if (box[2] > 600 && box[1] < 80) continue;   /* 나침반 버튼 자리 */
-            if (box[0] < 180 && box[3] > 548) continue;  /* 회전 버튼 자리 */
-            var blocked = false, i, o;
-            for (i = 0; i < hard.length && !blocked; i++) {
-              o = hard[i];
-              blocked = box[0] < o[2] + 2 && box[2] > o[0] - 2 &&
-                        box[1] < o[3] + 1 && box[3] > o[1] - 1;
-            }
-            for (i = 0; i < placed.length && !blocked; i++) {
-              o = placed[i];
-              blocked = box[0] < o[2] + 2 && box[2] > o[0] - 2 &&
-                        box[1] < o[3] + 1 && box[3] > o[1] - 1;
-            }
-            if (blocked) continue;
-            var total = cand[0];
-            for (i = 0; i < barBoxes.length; i++) {
-              o = barBoxes[i];
-              var ox = Math.min(box[2], o[2]) - Math.max(box[0], o[0]);
-              var oy = Math.min(box[3], o[3]) - Math.max(box[1], o[1]);
-              if (ox > 0 && oy > 0) total += ox * oy * 1.7;
-            }
-            if (best && total >= best.cost) continue;
-            if (cand[1] || cand[2]) {
-              var pts = [];
-              for (i = 2; i <= 18; i++) {
-                var t = i / 20;
-                pts.push([b._top[0] + (lx - b._top[0]) * t,
-                          (b._top[1] - 14) + (ly + 4 - (b._top[1] - 14)) * t]);
-              }
-              total += segHits(pts, placed) * 2600;
-              if (best && total >= best.cost) continue;
-              total += segHits(pts, barBoxes) * 320;
-            }
-            if (!best || total < best.cost) {
-              best = { cost: total, off: [cand[1], cand[2]], box: box };
-            }
-          }
-          if (best) {
-            placed.push(best.box);
-            result[b.d.idx] = best.off;
-          } else {
-            result[b.d.idx] = [0, 0];
-          }
-        });
-        return result;
-      }
-
       var mapOverlay = document.getElementById('mapOverlay');
       var mapSvg = document.getElementById('mapSvg');
       var mapInfo = document.getElementById('mapInfo');
+      var mapList = document.getElementById('mapList');
       var mapClose = document.getElementById('mapClose');
       var statsCard = document.getElementById('statsCard');
       var modeAllBtn = document.getElementById('modeAll');
@@ -1823,19 +1763,6 @@
           }
           return pts;
         }
-        /* 수도권 확대 + 의대만 보기: 수도권 의대 학교 전부의 이름표 배치 */
-        var capitalMedLabels = null;
-        if (mapMode === 'capital' && mapMedOnly) {
-          if (!capitalMedLabelCache ||
-              Math.abs(normRot(view.az - capitalMedLabelCache.az)) > 12 ||
-              Math.abs(view.el - capitalMedLabelCache.el) > 8) {
-            capitalMedLabelCache = {
-              az: view.az, el: view.el,
-              offsets: placeCapitalMedLabels(bars, P, PL)
-            };
-          }
-          capitalMedLabels = capitalMedLabelCache.offsets;
-        }
         var barLabels = [];
         bars.forEach(function (b) {
           var d = b.d;
@@ -1884,24 +1811,14 @@
             barLabels.push('<text class="bar-val" x="' + topC[0].toFixed(1) + '" y="' +
                  (topC[1] - 8).toFixed(1) + '">' + b.value + '</text>');
           }
-          if (prog > 0.85 && (capitalMedLabels ? true
-                              : mapMedOnly ? b.value >= 2 : d.rank <= m.nameRank)) {
-            var labelX, labelY, labelCls, showLine;
-            if (capitalMedLabels) {
-              var capOff = capitalMedLabels[d.idx] || [0, 0];
-              labelX = topC[0] + capOff[0];
-              labelY = topC[1] - 31 + capOff[1];
-              labelCls = b.value >= 2 ? ' bar-name-med' : ' bar-name-med1';
-              showLine = Math.abs(capOff[0]) > 8 || Math.abs(capOff[1]) > 8;
-            } else {
-              var labelOff = mapMedOnly
-                ? (MED_LABEL_OFFSETS[d.name + '|' + d.sido] || [0, 0]) : [0, 0];
-              var labelScale = mapMode === 'capital' ? 0.8 : 1;
-              labelX = topC[0] + labelOff[0] * labelScale;
-              labelY = topC[1] - 31 + labelOff[1] * labelScale;
-              labelCls = mapMedOnly ? ' bar-name-med' : '';
-              showLine = !!(labelOff[0] || labelOff[1]);
-            }
+          if (prog > 0.85 && (mapMedOnly ? b.value >= 2 : d.rank <= m.nameRank)) {
+            var labelOff = mapMedOnly
+              ? (MED_LABEL_OFFSETS[d.name + '|' + d.sido] || [0, 0]) : [0, 0];
+            var labelScale = mapMode === 'capital' ? 0.8 : 1;
+            var labelX = topC[0] + labelOff[0] * labelScale;
+            var labelY = topC[1] - 31 + labelOff[1] * labelScale;
+            var labelCls = mapMedOnly ? ' bar-name-med' : '';
+            var showLine = !!(labelOff[0] || labelOff[1]);
             if (showLine) {
               barLabels.push('<line class="bar-label-line" x1="' + topC[0].toFixed(1) +
                    '" y1="' + (topC[1] - 14).toFixed(1) +
@@ -1943,7 +1860,77 @@
         mapAnim = requestAnimationFrame(frame);
       }
 
+      /* 수도권 확대 + 의대만 보기에서는 지도 아래에 수도권(서울·경기·인천)
+         의대 합격 학교 전부를 의대 인원이 많은 순, 같은 인원은 전체 순위순으로
+         표시한다. 지도 위 이름표는 의대 2명 학교만 그대로 둔다. */
+      var CAPITAL_SIDOS = ['서울', '경기', '인천'];
+      function capitalMedSchools() {
+        return DATA.filter(function (d) {
+          return CAPITAL_SIDOS.indexOf(d.sido) !== -1 && medOf(d);
+        }).sort(function (a, b) { return medOf(b) - medOf(a) || a.idx - b.idx; });
+      }
+      var mapListBuilt = false;
+      function renderMapList() {
+        if (mapMode !== 'capital' || !mapMedOnly) {
+          mapList.hidden = true;
+          mapListBuilt = false;
+          return;
+        }
+        var rows = capitalMedSchools();
+        var outRows = MED_OUT.filter(function (d) {
+          return CAPITAL_SIDOS.indexOf(d.sido) !== -1;
+        });
+        if (!mapListBuilt) {
+          mapList.innerHTML =
+            '<h3>수도권 <span class="accent">의대 합격</span> ' +
+            (rows.length + outRows.length) + '개교</h3>' +
+            '<p class="ml-sub">톱100 목록 안 ' + rows.length + '개교와 목록 밖 ' +
+            outRows.length + '개교를 모두 표시했습니다. 의대 인원이 많은 순, ' +
+            '같은 인원은 전체 순위순이며, 목록 밖 학교는 뒤에 이었습니다. ' +
+            '목록 안 학교를 누르면 지도에서 표시됩니다.</p>' +
+            rows.map(function (d, i) {
+              var med = medOf(d);
+              return '<button type="button" class="ml-row" data-idx="' + d.idx + '">' +
+                '<span class="ml-no">' + (i + 1) + '</span>' +
+                '<span class="ml-main"><span class="ml-name">' + esc(d.name) + '</span>' +
+                '<span class="ml-meta">' + esc(d.sido) + ' ' + esc(d.loc) + ' · ' + esc(d.type) +
+                ' · 전체 합격자 ' + d.total + '명 · 전체 순위 ' + d.rank + '위</span></span>' +
+                '<span class="ml-med' + (med >= 2 ? ' two' : '') + '">의대 ' + med + '명</span>' +
+                '</button>';
+            }).join('') +
+            outRows.map(function (d, i) {
+              return '<div class="ml-row ml-static">' +
+                '<span class="ml-no">' + (rows.length + i + 1) + '</span>' +
+                '<span class="ml-main"><span class="ml-name">' + esc(d.name) +
+                (d.only ? '*' : '') + '</span>' +
+                '<span class="ml-meta">' + esc(d.sido) + ' · 목록 밖 · 전체 합격자 ' +
+                (d.only ? '1명' : '–') + '</span></span>' +
+                '<span class="ml-med">의대 1명</span>' +
+                '</div>';
+            }).join('') +
+            (outRows.some(function (d) { return d.only; })
+              ? '<p class="ml-sub">* 서울대 수시 전체 합격자 1명이 의학과 합격자인 학교입니다.</p>'
+              : '');
+          mapListBuilt = true;
+        }
+        mapList.hidden = false;
+        var btns = mapList.querySelectorAll('.ml-row');
+        for (var i = 0; i < btns.length; i++) {
+          var sel = parseInt(btns[i].getAttribute('data-idx'), 10) === mapSelected;
+          btns[i].classList.toggle('sel', sel);
+          if (sel) btns[i].setAttribute('aria-current', 'true');
+          else btns[i].removeAttribute('aria-current');
+        }
+      }
+      function ensureCapitalMedSelection() {
+        if (mapMode !== 'capital' || !mapMedOnly) return;
+        var rows = capitalMedSchools();
+        var inList = rows.some(function (d) { return d.idx === mapSelected; });
+        if (!inList && rows.length) mapSelected = rows[0].idx;
+      }
+
       function showMapInfo(d) {
+        renderMapList();
         var med = medOf(d);
         if (mapMedOnly && med) {
           mapInfo.innerHTML =
@@ -1969,6 +1956,8 @@
       }
       function setMapMode(mode) {
         mapMode = mode;
+        ensureCapitalMedSelection();
+        showMapInfo(DATA[mapSelected]);
         resetView();
         modeAllBtn.setAttribute('aria-pressed', mode === 'all' ? 'true' : 'false');
         modeCapitalBtn.setAttribute('aria-pressed', mode === 'capital' ? 'true' : 'false');
@@ -2003,6 +1992,7 @@
             '<span><span class="sw" style="background:#4a7fc9"></span>6~9명</span>' +
             '<span><span class="sw" style="background:#9db9dd"></span>3~5명</span>';
         }
+        ensureCapitalMedSelection();
         showMapInfo(DATA[mapSelected]);
         animateMap();
       }
@@ -2034,6 +2024,10 @@
       modeAllBtn.addEventListener('click', function () { setMapMode('all'); });
       modeCapitalBtn.addEventListener('click', function () { setMapMode('capital'); });
       medOnlyBtn.addEventListener('click', function () { setMedOnly(!mapMedOnly); });
+      mapList.addEventListener('click', function (e) {
+        var btn = e.target.closest ? e.target.closest('.ml-row[data-idx]') : null;
+        if (btn) selectBar(parseInt(btn.getAttribute('data-idx'), 10), true);
+      });
       document.addEventListener('keydown', function (e) {
         if (e.key === 'Escape' && !mapOverlay.hidden) closeMap();
       });
@@ -2145,14 +2139,8 @@
           pinchStart = null;
           dragMode = 'orbit';
         } else if (pointerCount === 0) {
-          var wasDrag = dragMoved;
           dragStart = null; dragLast = null; pinchStart = null; dragMode = null;
           mapSvg.classList.remove('dragging');
-          /* 시점을 돌린 뒤에는 수도권 의대 이름표를 새 시점에 맞춰 다시 배치한다 */
-          if (wasDrag && mapMode === 'capital' && mapMedOnly) {
-            capitalMedLabelCache = null;
-            drawMap(currentProgressOf);
-          }
         }
       }
       mapSvg.addEventListener('pointerup', endPointer);
