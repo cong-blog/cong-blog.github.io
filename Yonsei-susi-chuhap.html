@@ -219,7 +219,7 @@
     <div class="sum-card accent">
       <div class="label">3차 충원합격</div>
       <div class="num">357<small>명</small></div>
-      <div class="note">1~3차 누적 1,958명 · 수시 모집인원의 90.1% · 2026년 12월 26일 발표</div>
+      <div class="note">1~3차 누적 1,958명 · 수시 모집인원의 90.1% · 2026년 12월 26일</div>
     </div>
   </div>
 
@@ -320,7 +320,7 @@
     var aria = round === 1
       ? r.unit+' 수시 모집인원 '+r.susi+'명 중 1차 추합 '+pure+'명, 충원률 '+pct+'%'
       : r.unit+' 수시 모집인원 '+r.susi+'명 중 '+round+'차 추합 '+pure+'명, '+round+'차까지 누적 '+cumulative+'명, 누적 충원률 '+pct+'%';
-    var quotaMark = '<span class="quota-mark" aria-hidden="true" style="left:'+(r.susi/axisMax*100).toFixed(2)+'%"></span>';
+    var quotaMark = cumulative > r.susi ? '<span class="quota-mark" aria-hidden="true" style="left:'+(r.susi/axisMax*100).toFixed(2)+'%"></span>' : '';
     return '<div class="c-bar-row"><span class="c-round">'+round+'차</span>' +
       '<div class="c-track" role="img" aria-label="'+aria+'">' +
       '<div class="c-quota seg-quota" aria-hidden="true" style="width:'+(r.susi/axisMax*100).toFixed(2)+'%; --d:'+delay+'ms"></div>' +
