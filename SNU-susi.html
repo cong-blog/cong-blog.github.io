@@ -260,8 +260,8 @@
       .empty span { color: var(--muted); font-size: 14.5px; }
 
       /* ---------- 의대 목록 밖 ---------- */
-      /* 16개교를 학교별 카드로 나누지 않고 하나의 박스 안에 담는다.
-         아는 값(학교명·시도·의대 1명)만 채우고, 2027 계는 전체 합격자 1명인
+      /* 17개교를 학교별 카드로 나누지 않고 하나의 박스 안에 담는다.
+         아는 값(학교명·시도·의대 인원)만 채우고, 2027 계는 전체 합격자 1명인
          학교를 빼면 없는 값이라 '–'로 둔다. 순위는 목록 밖이라 칸 자체를 두지 않는다. */
       .med-out {
         margin-top: 22px; background: var(--surface);
@@ -838,15 +838,23 @@
         .row, .notes, .med-out-item { break-inside: avoid; }
       }
     </style>
-        <meta name="description" content="고교별 서울대 수시 최초합격 실적과 의대 합격 고교, 고교 유형별 현황" />
+  
     <meta property="og:type" content="website" />
+
     <meta property="og:title" content="2027 서울대 수시 합격실적 톱100" />
+
     <meta property="og:description" content="고교별 서울대 수시 최초합격 실적과 의대 합격 고교, 고교 유형별 현황" />
+
     <meta property="og:url" content="https://cong-blog.github.io/SNU-susi.html" />
+
     <meta property="og:image" content="https://people.snu.ac.kr/webdata/webzine/upimages/2211/fbed551a640244752e6b0623f890ed4a_1668086990_6637.jpg" />
+
     <meta property="og:image:width" content="900" />
+
     <meta property="og:image:height" content="600" />
+
     <meta property="og:image:alt" content="서울대학교 정문 '샤' 야경" />
+
     <meta name="twitter:card" content="summary_large_image" />
 </head>
   <body>
@@ -927,17 +935,19 @@
 
       <section class="med-out" id="medOut" hidden aria-label="톱100 목록 밖 서울대 의대 수시 합격 고교">
         <h2>목록 밖 <span class="accent">의대 합격</span> <span id="medOutCount"></span></h2>
-        <p class="med-out-sub">서울대 수시 합격자가 3명 미만이라 위 톱100 목록에는 없지만, 의대 수시 합격자가 있는 학교입니다. 모두 의대 1명입니다.</p>
+        <p class="med-out-sub">위 톱100 목록에는 없지만, 의대 수시 합격자가 있는 학교입니다. 경기고는 의대 3명, 나머지는 모두 의대 1명입니다. 경기고는 서울대 수시 전체 최초합격 인원이 확인되지 않아 순위표에는 넣지 않았습니다.</p>
         <div class="med-out-list" id="medOutList"></div>
         <p class="med-out-note" id="medOutNote"></p>
       </section>
 
       <section class="med">
         <h2>서울대 의대 수시 합격 고교</h2>
-        <p>학교 이름 옆 <strong>‘의대 2명’·‘의대 1명’ 배지</strong>는 베리타스알파 조사로 확인된 서울대 의대 수시 최초합격자 수입니다. 의대 수시 선발인원 96명 중 71명(60개교)이 파악됐고, 이 가운데 44개교는 위 목록에, 16개교는 목록 밖에 있습니다. 목록 밖 16개교는 위 목록 아래에 따로 표시했습니다.</p>
-        <p>전국 1,794개 고교를 대상으로 한 공문 조사에서 학교가 직접 확인해 준 실적만 집계한 값으로, 회신이 없거나 비공개인 고교는 빠져 있어 실제 합격자보다 적을 수 있습니다. 경기고 3명은 조사에 응하지 않아 입시업계를 통해 알려진 값이라 위 집계(71명)에 포함하지 않았습니다.</p>
+        <p>학교 이름 옆 <strong>‘의대 2명’·‘의대 1명’ 배지</strong>와 목록 밖 박스의 의대 인원은 서울대 의대 수시 최초합격자 수입니다. 의대 수시 선발인원 96명 중 74명(61개교)이 파악됐고, 이 가운데 44개교는 위 목록에, 17개교는 목록 밖에 있습니다. 목록 밖 17개교는 위 목록 아래에 따로 표시했습니다.</p>
+        <p>베리타스알파의 전국 1,794개 고교 공문 조사에서 학교가 직접 확인해 준 실적을 중심으로 집계한 값으로, 회신이 없거나 비공개인 고교는 빠져 있어 실제 합격자보다 적을 수 있습니다. 경기고는 베리타스알파 조사에 응하지 않았으나, 학교 발표를 인용한 매일경제(2026년 12월 18일)·조선일보 기사와 에듀프레스(2026년 12월 18일) 기사로 서울대 의대 수시 최초합격 3명이 확인돼 위 집계(74명)에 포함했습니다. 다만 경기고의 서울대 수시 전체 최초합격 인원은 확인되지 않아 톱100 순위표에는 넣지 않고 목록 밖 박스에 의대 3명만 표시했습니다.</p>
         <p class="source">출처: 베리타스알파
           <a href="https://www.veritas-a.com/news/articleView.html?idxno=644182" target="_blank" rel="noopener">“[단독] 2027 서울대 의대 수시 합격 고교.. 하나 상산 능인 등 11개교 ‘2명’”</a>
+          · 매일경제 <a href="https://www.mk.co.kr/news/society/12237896" target="_blank" rel="noopener">경기고 서울대 의대 수시 최초합격 3명(2026년 12월 18일)</a>
+          · 에듀프레스 <a href="https://www.edupress.kr/news/articleView.html?idxno=30766" target="_blank" rel="noopener">경기고 서울대 의대 수시 3명(2026년 12월 18일)</a>
         </p>
       </section>
 
@@ -1086,9 +1096,12 @@
         '제주제일고|제주': 1, '해룡고|전남': 1, '서대전고|대전': 1, '경구고|경북': 1,
         '김포고|경기': 1, '세마고|경기': 1, '병점고|경기': 1, '휘문고|서울': 1
       };
-      /* 톱100 목록 밖 의대 합격 16개교 (모두 의대 1명).
+      /* 톱100 목록 밖 의대 합격 17개교 (경기고 의대 3명, 나머지 의대 1명).
+         경기고는 서울대 수시 전체 최초합격 인원이 확인되지 않아 순위표(DATA)에는
+         넣지 않고 맨 앞에 둔다. med가 없으면 의대 1명이다.
          only: 서울대 수시 전체 합격자 1명이 의학과 합격자인 학교 */
       var MED_OUT = [
+        { name: '경기고', sido: '서울', med: 3 },
         { name: '보평고', sido: '경기' }, { name: '문성고', sido: '광주' },
         { name: '분당중앙고', sido: '경기' }, { name: '광덕고', sido: '광주' },
         { name: '낙생고', sido: '경기' }, { name: '전주고', sido: '전북' },
@@ -1099,6 +1112,7 @@
         { name: '대구여고', sido: '대구', only: true }, { name: '부일고', sido: '부산' }
       ];
       function medOf(d) { return MED[d.name + '|' + d.sido] || 0; }
+      function medOutOf(d) { return d.med || 1; }
       function medBadgeHTML(n) {
         if (!n) return '';
         return '<span class="med-badge' + (n >= 2 ? ' two' : '') + '" title="서울대 의대 수시 합격 ' + n + '명">' +
@@ -1241,7 +1255,7 @@
         medOutList.innerHTML = outRows.map(function (d) {
           return '<article class="med-out-item">' +
             '<div class="mo-main"><h3>' + highlight(d.name, q) + (d.only ? '*' : '') + '</h3>' +
-              '<p>' + esc(d.sido) + '<span class="mo-med">의대 1명</span></p></div>' +
+              '<p>' + esc(d.sido) + '<span class="mo-med">의대 ' + medOutOf(d) + '명</span></p></div>' +
             '<div class="mo-total">' + (d.only
               ? '<strong>1</strong><span class="unit">명</span>'
               : '<strong class="na" title="미확인">–</strong>') +
@@ -1863,8 +1877,9 @@
       }
 
       /* 수도권 확대 + 의대만 보기에서는 지도 아래에 수도권(서울·경기·인천)
-         의대 합격 학교 전부를 의대 인원이 많은 순, 같은 인원은 전체 순위순으로
-         표시한다. 지도 위 이름표는 의대 2명 학교만 그대로 둔다. */
+         의대 합격 학교 전부를 표시한다. 의대 3명인 경기고(목록 밖)를 맨 앞에 두고,
+         목록 안 학교는 의대 인원이 많은 순·같은 인원은 전체 순위순으로,
+         나머지 목록 밖 학교는 뒤에 잇는다. 지도 위 이름표는 의대 2명 학교만 그대로 둔다. */
       var CAPITAL_SIDOS = ['서울', '경기', '인천'];
       function capitalMedSchools() {
         return DATA.filter(function (d) {
@@ -1882,33 +1897,41 @@
         var outRows = MED_OUT.filter(function (d) {
           return CAPITAL_SIDOS.indexOf(d.sido) !== -1;
         });
+        var leadOutRows = outRows.filter(function (d) { return medOutOf(d) > 2; });
+        var tailOutRows = outRows.filter(function (d) { return medOutOf(d) <= 2; });
+        function outRowHTML(d, no) {
+          var med = medOutOf(d);
+          return '<div class="ml-row ml-static">' +
+            '<span class="ml-no">' + no + '</span>' +
+            '<span class="ml-main"><span class="ml-name">' + esc(d.name) +
+            (d.only ? '*' : '') + '</span>' +
+            '<span class="ml-meta">' + esc(d.sido) + ' · 목록 밖 · 전체 합격자 ' +
+            (d.only ? '1명' : '–') + '</span></span>' +
+            '<span class="ml-med' + (med >= 2 ? ' two' : '') + '">의대 ' + med + '명</span>' +
+            '</div>';
+        }
         if (!mapListBuilt) {
           mapList.innerHTML =
             '<h3>수도권 <span class="accent">의대 합격</span> ' +
             (rows.length + outRows.length) + '개교</h3>' +
             '<p class="ml-sub">톱100 목록 안 ' + rows.length + '개교와 목록 밖 ' +
-            outRows.length + '개교를 모두 표시했습니다. 의대 인원이 많은 순, ' +
-            '같은 인원은 전체 순위순이며, 목록 밖 학교는 뒤에 이었습니다. ' +
+            outRows.length + '개교를 모두 표시했습니다. 의대 3명인 경기고를 맨 앞에 두고, ' +
+            '목록 안 학교는 의대 인원이 많은 순·같은 인원은 전체 순위순으로, ' +
+            '나머지 목록 밖 학교는 뒤에 이었습니다. ' +
             '목록 안 학교를 누르면 지도에서 표시됩니다.</p>' +
+            leadOutRows.map(function (d, i) { return outRowHTML(d, i + 1); }).join('') +
             rows.map(function (d, i) {
               var med = medOf(d);
               return '<button type="button" class="ml-row" data-idx="' + d.idx + '">' +
-                '<span class="ml-no">' + (i + 1) + '</span>' +
+                '<span class="ml-no">' + (leadOutRows.length + i + 1) + '</span>' +
                 '<span class="ml-main"><span class="ml-name">' + esc(d.name) + '</span>' +
                 '<span class="ml-meta">' + esc(d.sido) + ' ' + esc(d.loc) + ' · ' + esc(d.type) +
                 ' · 전체 합격자 ' + d.total + '명 · 전체 순위 ' + d.rank + '위</span></span>' +
                 '<span class="ml-med' + (med >= 2 ? ' two' : '') + '">의대 ' + med + '명</span>' +
                 '</button>';
             }).join('') +
-            outRows.map(function (d, i) {
-              return '<div class="ml-row ml-static">' +
-                '<span class="ml-no">' + (rows.length + i + 1) + '</span>' +
-                '<span class="ml-main"><span class="ml-name">' + esc(d.name) +
-                (d.only ? '*' : '') + '</span>' +
-                '<span class="ml-meta">' + esc(d.sido) + ' · 목록 밖 · 전체 합격자 ' +
-                (d.only ? '1명' : '–') + '</span></span>' +
-                '<span class="ml-med">의대 1명</span>' +
-                '</div>';
+            tailOutRows.map(function (d, i) {
+              return outRowHTML(d, leadOutRows.length + rows.length + i + 1);
             }).join('') +
             (outRows.some(function (d) { return d.only; })
               ? '<p class="ml-sub">* 서울대 수시 전체 합격자 1명이 의학과 합격자인 학교입니다.</p>'
