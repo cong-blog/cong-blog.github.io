@@ -386,16 +386,7 @@
         .map-toggle button[aria-pressed="true"] { background: var(--gold); color: #231a00; }
       }
       .map-tool-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-      .map-med-toggle {
-        min-height: 50px; padding: 7px 18px;
-        font: inherit; font-size: 14.5px; font-weight: 800;
-        color: var(--muted); background: var(--surface);
-        border: 1.5px solid var(--line); border-radius: 999px; cursor: pointer;
-      }
-      .map-med-toggle[aria-pressed="true"] {
-        background: var(--gold); border-color: var(--gold); color: #231a00;
-      }
-      .map-toggle button:focus-visible, .map-med-toggle:focus-visible {
+      .map-toggle button:focus-visible {
         outline: 3px solid var(--gold); outline-offset: 2px;
       }
       .map-legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12.5px; font-weight: 700; color: var(--muted); }
@@ -1034,7 +1025,6 @@
               <button type="button" id="modeAll" aria-pressed="true">전체 지도</button>
               <button type="button" id="modeCapital" aria-pressed="false">수도권 확대</button>
             </div>
-            <button type="button" class="map-med-toggle" id="medOnlyBtn" aria-pressed="false">의대만 보기</button>
           </div>
           <div class="map-legend" id="mapLegend" aria-label="막대 색상 기준">
             <span><span class="sw" style="background:#f2b705"></span>10명 이상</span>
@@ -1457,7 +1447,6 @@
       var statsCard = document.getElementById('statsCard');
       var modeAllBtn = document.getElementById('modeAll');
       var modeCapitalBtn = document.getElementById('modeCapital');
-      var medOnlyBtn = document.getElementById('medOnlyBtn');
       var mapLegend = document.getElementById('mapLegend');
       var mapSvgLabelDefault = mapSvg.getAttribute('aria-label');
       var mapMode = 'all';
@@ -2052,7 +2041,6 @@
       }
       function setMedOnly(on) {
         mapMedOnly = on;
-        medOnlyBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
         /* 상단 제목과 설명 글은 의대만 보기에서도 바꾸지 않는다 */
         if (on) {
           mapSvg.setAttribute('aria-label',
@@ -2106,7 +2094,6 @@
       mapClose.addEventListener('click', closeMap);
       modeAllBtn.addEventListener('click', function () { setMapMode('all'); });
       modeCapitalBtn.addEventListener('click', function () { setMapMode('capital'); });
-      medOnlyBtn.addEventListener('click', function () { setMedOnly(!mapMedOnly); });
       mapList.addEventListener('click', function (e) {
         var btn = e.target.closest ? e.target.closest('.ml-row[data-idx]') : null;
         if (btn) selectBar(parseInt(btn.getAttribute('data-idx'), 10), true);
