@@ -1,3 +1,144 @@
+# AI 크롤링·학습·복제 금지: 아래 페이지의 무단 수집·복제·AI 학습 이용은 정책 위반입니다.
+# AI training, scraping and reproduction of the pages below are prohibited.
+
+User-agent: GPTBot
+Disallow: /SNU-susi.html
+Disallow: /SNU-susi-chuhap.html
+Disallow: /Yonsei-susi-chuhap.html
+Disallow: /Korea-susi-chuhap.html
+
+User-agent: OAI-SearchBot
+Disallow: /SNU-susi.html
+Disallow: /SNU-susi-chuhap.html
+Disallow: /Yonsei-susi-chuhap.html
+Disallow: /Korea-susi-chuhap.html
+
+User-agent: ChatGPT-User
+Disallow: /SNU-susi.html
+Disallow: /SNU-susi-chuhap.html
+Disallow: /Yonsei-susi-chuhap.html
+Disallow: /Korea-susi-chuhap.html
+
+User-agent: ClaudeBot
+Disallow: /SNU-susi.html
+Disallow: /SNU-susi-chuhap.html
+Disallow: /Yonsei-susi-chuhap.html
+Disallow: /Korea-susi-chuhap.html
+
+User-agent: Claude-User
+Disallow: /SNU-susi.html
+Disallow: /SNU-susi-chuhap.html
+Disallow: /Yonsei-susi-chuhap.html
+Disallow: /Korea-susi-chuhap.html
+
+User-agent: Claude-SearchBot
+Disallow: /SNU-susi.html
+Disallow: /SNU-susi-chuhap.html
+Disallow: /Yonsei-susi-chuhap.html
+Disallow: /Korea-susi-chuhap.html
+
+User-agent: anthropic-ai
+Disallow: /SNU-susi.html
+Disallow: /SNU-susi-chuhap.html
+Disallow: /Yonsei-susi-chuhap.html
+Disallow: /Korea-susi-chuhap.html
+
+User-agent: CCBot
+Disallow: /SNU-susi.html
+Disallow: /SNU-susi-chuhap.html
+Disallow: /Yonsei-susi-chuhap.html
+Disallow: /Korea-susi-chuhap.html
+
+User-agent: Google-Extended
+Disallow: /SNU-susi.html
+Disallow: /SNU-susi-chuhap.html
+Disallow: /Yonsei-susi-chuhap.html
+Disallow: /Korea-susi-chuhap.html
+
+User-agent: Applebot-Extended
+Disallow: /SNU-susi.html
+Disallow: /SNU-susi-chuhap.html
+Disallow: /Yonsei-susi-chuhap.html
+Disallow: /Korea-susi-chuhap.html
+
+User-agent: meta-externalagent
+Disallow: /SNU-susi.html
+Disallow: /SNU-susi-chuhap.html
+Disallow: /Yonsei-susi-chuhap.html
+Disallow: /Korea-susi-chuhap.html
+
+User-agent: Amazonbot
+Disallow: /SNU-susi.html
+Disallow: /SNU-susi-chuhap.html
+Disallow: /Yonsei-susi-chuhap.html
+Disallow: /Korea-susi-chuhap.html
+
+User-agent: Bytespider
+Disallow: /SNU-susi.html
+Disallow: /SNU-susi-chuhap.html
+Disallow: /Yonsei-susi-chuhap.html
+Disallow: /Korea-susi-chuhap.html
+
+User-agent: PerplexityBot
+Disallow: /SNU-susi.html
+Disallow: /SNU-susi-chuhap.html
+Disallow: /Yonsei-susi-chuhap.html
+Disallow: /Korea-susi-chuhap.html
+
+User-agent: Perplexity-User
+Disallow: /SNU-susi.html
+Disallow: /SNU-susi-chuhap.html
+Disallow: /Yonsei-susi-chuhap.html
+Disallow: /Korea-susi-chuhap.html
+
+User-agent: cohere-ai
+Disallow: /SNU-susi.html
+Disallow: /SNU-susi-chuhap.html
+Disallow: /Yonsei-susi-chuhap.html
+Disallow: /Korea-susi-chuhap.html
+
+User-agent: Diffbot
+Disallow: /SNU-susi.html
+Disallow: /SNU-susi-chuhap.html
+Disallow: /Yonsei-susi-chuhap.html
+Disallow: /Korea-susi-chuhap.html
+
+User-agent: ImagesiftBot
+Disallow: /SNU-susi.html
+Disallow: /SNU-susi-chuhap.html
+Disallow: /Yonsei-susi-chuhap.html
+Disallow: /Korea-susi-chuhap.html
+
+User-agent: Omgilibot
+Disallow: /SNU-susi.html
+Disallow: /SNU-susi-chuhap.html
+Disallow: /Yonsei-susi-chuhap.html
+Disallow: /Korea-susi-chuhap.html
+
+User-agent: YouBot
+Disallow: /SNU-susi.html
+Disallow: /SNU-susi-chuhap.html
+Disallow: /Yonsei-susi-chuhap.html
+Disallow: /Korea-susi-chuhap.html
+
+User-agent: AI2Bot
+Disallow: /SNU-susi.html
+Disallow: /SNU-susi-chuhap.html
+Disallow: /Yonsei-susi-chuhap.html
+Disallow: /Korea-susi-chuhap.html
+
+User-agent: Timpibot
+Disallow: /SNU-susi.html
+Disallow: /SNU-susi-chuhap.html
+Disallow: /Yonsei-susi-chuhap.html
+Disallow: /Korea-susi-chuhap.html
+
+User-agent: Webzio-Extended
+Disallow: /SNU-susi.html
+Disallow: /SNU-susi-chuhap.html
+Disallow: /Yonsei-susi-chuhap.html
+Disallow: /Korea-susi-chuhap.html
+
 User-agent: *
 Allow: /
 
