@@ -120,6 +120,7 @@
   .c-row .detail{margin-top:10px; border:1px solid var(--detail-line); border-radius:12px; cursor:auto}
   .c-line{display:flex; align-items:baseline; gap:4px 10px; flex-wrap:wrap}
   .c-name{font-weight:700; font-size:14px; letter-spacing:-.01em}
+  .c-name .c-college{color:var(--sub); font-weight:500; font-size:11.5px; margin-left:5px}
   .c-nums{margin-left:auto; font-size:12.5px; color:var(--sub); font-variant-numeric:tabular-nums; white-space:nowrap}
   .c-nums b{color:var(--ink); font-weight:800}
   .c-bars{display:grid; gap:4px; margin-top:7px}
@@ -454,7 +455,8 @@
       }).join("");
       return '<div class="c-row'+(open ? ' open' : '')+'" data-key="'+r.unit+'" tabindex="0" role="button" aria-expanded="'+open+'" aria-label="'+r.unit+' 전형별 세부 '+(open ? '접기' : '보기')+'">' +
         '<div class="c-mainwrap"><div class="c-main">' +
-        '<div class="c-line"><span class="c-name">'+r.unit+'</span>' +
+        '<div class="c-line"><span class="c-name">'+r.unit +
+        (r.college !== r.unit ? '<span class="c-college">'+r.college+'</span>' : '') + '</span>' +
         '<span class="c-nums">수시 <b>'+r.susi+'명</b></span><span class="c-chev" aria-hidden="true">›</span></div>' +
         '<div class="c-bars">' + bars + '</div></div>' + histHTML(r.raw) + '</div>' +
         (open ? detailHTML(r.raw) : '') + '</div>';
