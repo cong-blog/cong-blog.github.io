@@ -99,6 +99,15 @@
   .chart-sub{font-size:13px; color:var(--sub)}
   .chart-legend{display:flex; gap:3px 14px; flex-wrap:wrap; margin-left:auto; font-size:12.5px; line-height:1.35; color:var(--sub); align-items:center}
   .chart-legend i{display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:5px}
+  .legend-chuhap{display:contents}
+  .legend-combined{display:none}
+  @media (max-width:640px){
+    .chart-legend{gap:3px 10px; margin-left:0}
+    .legend-chuhap{display:inline-flex; align-items:center; gap:3px}
+    .legend-chuhap i{margin-right:0}
+    .legend-round{display:none}
+    .legend-combined{display:inline; margin-left:4px; white-space:nowrap}
+  }
   .seg-toggle{display:inline-flex; flex:none; background:var(--bg); border:1px solid var(--line); border-radius:999px; padding:2px; gap:1px}
   .seg-btn{border:0; background:transparent; color:var(--sub); font:inherit; font-size:11px; font-weight:700; line-height:1.3; padding:3px 7px; white-space:nowrap; border-radius:999px; cursor:pointer}
   .seg-btn[aria-pressed="true"]{background:#0d2a5e; color:#fff}
@@ -231,6 +240,7 @@
   footer a{color:var(--blue); text-decoration:none; display:inline-block; padding:2px 0}
   footer a:hover{text-decoration:underline}
 </style>
+<meta property="og:description" content="연세대학교 2027학년도 수시모집 학과별(모집단위별) 모집인원과 충원합격(추합) 현황. 전체 67개 모집단위 수시 2,173명, 1차 추합 1,041명·2차 추합 560명·3차 추합 357명·4차 추합 205명, 1~4차 누적 2,163명(99.5%)을 정리했습니다." />
 <meta property="og:type" content="website" />
 <meta property="og:title" content="연세대 2027 수시 학과별 모집인원·충원합격(추합) 현황" />
 <meta property="og:url" content="https://cong-blog.github.io/Yonsei-susi-chuhap.html" />
@@ -293,7 +303,7 @@
           <div class="chart-title-row">
             <span class="seg-toggle" role="group" aria-label="그래프 정렬 기준"><button type="button" class="seg-btn" id="modeCollegeBtn" data-mode="college" aria-pressed="true">단과별</button><button type="button" class="seg-btn" data-mode="count" aria-pressed="false">충원인원순</button><button type="button" class="seg-btn" data-mode="rate" aria-pressed="false">충원률순</button></span>
           </div>
-          <span class="chart-legend"><span><i class="seg-quota"></i>수시 모집인원</span><span><i class="seg-chuhap1"></i>1차 추합</span><span><i class="seg-chuhap2"></i>2차 추합</span><span><i class="seg-chuhap3"></i>3차 추합</span><span><i class="seg-chuhap4"></i>4차 추합</span></span>
+          <span class="chart-legend"><span><i class="seg-quota"></i>수시 모집인원</span><span class="legend-chuhap"><span><i class="seg-chuhap1"></i><span class="legend-round">1차 추합</span></span><span><i class="seg-chuhap2"></i><span class="legend-round">2차 추합</span></span><span><i class="seg-chuhap3"></i><span class="legend-round">3차 추합</span></span><span><i class="seg-chuhap4"></i><span class="legend-round">4차 추합</span></span><span class="legend-combined">1차, 2차, 3차, 4차 추합</span></span></span>
         </div>
         <p class="chart-sub" style="margin:2px 0 6px">차수 막대는 해당 차수까지 누적 추합 · 과를 누르면 전형별 세부 표시<span class="hist-note"> · 우측 충원률 '25·'26은 최종·공개 전형(추천형+활동우수형+국제형+기회균형) 기준, '27은 전 전형 현재 누적(1~4차) 기준</span></p>
         <div id="chart"></div>
