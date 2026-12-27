@@ -95,7 +95,6 @@
   .chart-card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:18px}
   .chart-head{display:flex; align-items:center; gap:4px 14px; flex-wrap:wrap; margin-bottom:6px}
   .chart-title-row{display:flex; align-items:center; gap:6px; flex-wrap:nowrap; width:100%}
-  .chart-head h2{font-size:clamp(13px,3.55vw,18px); white-space:nowrap; letter-spacing:-.03em}
   .chart-sub{font-size:13px; color:var(--sub)}
   .chart-legend{display:flex; gap:3px 14px; flex-wrap:wrap; margin-left:auto; font-size:12.5px; line-height:1.35; color:var(--sub); align-items:center}
   .chart-legend i{display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:5px}
@@ -156,7 +155,6 @@
   .axis span:last-child{transform:translateX(-100%)}
   @media (max-width:560px){
     .chart-card{padding:14px 12px}
-    .chart-head h2{font-size:clamp(11.5px,3.2vw,18px)}
     .seg-btn{font-size:10.5px; padding:3px 6px}
     .c-row{padding:8px 6px; margin:0 -6px}
     .c-name{font-size:13.5px}
@@ -292,7 +290,6 @@
       <div class="chart-card">
         <div class="chart-head">
           <div class="chart-title-row">
-            <h2 id="chartTitle">1·2·3·4차 추합</h2>
             <span class="seg-toggle" role="group" aria-label="그래프 정렬 기준"><button type="button" class="seg-btn" id="modeCollegeBtn" data-mode="college" aria-pressed="true">단과별</button><button type="button" class="seg-btn" data-mode="count" aria-pressed="false">충원인원순</button><button type="button" class="seg-btn" data-mode="rate" aria-pressed="false">충원률순</button></span>
           </div>
           <span class="chart-legend"><span><i class="seg-quota"></i>수시 모집인원</span><span><i class="seg-chuhap1"></i>1차 추합</span><span><i class="seg-chuhap2"></i>2차 추합</span><span><i class="seg-chuhap3"></i>3차 추합</span><span><i class="seg-chuhap4"></i>4차 추합</span></span>
@@ -422,8 +419,7 @@
       '<span class="c-val"><b>'+pure+'명</b> · '+pct+'%</span></div>';
   }
   function renderChart(animate){
-    var chartTitle = document.getElementById("chartTitle"),
-        axisEl = document.getElementById("axis");
+    var axisEl = document.getElementById("axis");
     // 전 모집단위를 하나의 그래프에 표시하고, 과마다 차수별 막대를 나란히 그림.
     // 그래프 위 검색·단과대학 선택이 그래프에 그대로 연동됨.
     // 정렬 기준 — 단과별: 단과대학 순서대로 묶고 단과 안에서는 공식 모집단위 순서 유지.
@@ -449,7 +445,6 @@
     };
     chartRows.sort(comparators[state.mode] || comparators.college);
     var filtered = !!kw || !!state.college;
-    chartTitle.textContent = ROUNDS.map(function(rd){ return rd.n; }).join("·")+"차 추합";
     var sums = [0,0,0,0,0];
     chartRows.forEach(function(r){ sums[0] += r.susi; sums[1] += r.c1; sums[2] += r.c2; sums[3] += r.c3; sums[4] += r.c4; });
     countLine.textContent = filtered

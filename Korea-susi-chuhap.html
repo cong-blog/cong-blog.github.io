@@ -91,7 +91,6 @@
   .chart-card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:18px}
   .chart-head{display:flex; align-items:center; gap:4px 14px; flex-wrap:wrap; margin-bottom:6px}
   .chart-title-row{display:flex; align-items:center; gap:6px; flex-wrap:nowrap; width:100%}
-  .chart-head h2{font-size:clamp(13px,3.55vw,18px); white-space:nowrap; letter-spacing:-.03em}
   .chart-sub{font-size:13px; color:var(--sub)}
   .chart-legend{display:flex; gap:3px 14px; flex-wrap:wrap; margin-left:auto; font-size:12.5px; line-height:1.35; color:var(--sub); align-items:center}
   .chart-legend i{display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:5px}
@@ -178,7 +177,6 @@
   }
   @media (max-width:560px){
     .chart-card{padding:14px 12px}
-    .chart-head h2{font-size:12.5px}
     .seg-btn{font-size:10.5px; padding:2px 5px}
     .c-row{padding:8px 6px; margin:0 -6px}
     .c-name{font-size:13.5px}
@@ -267,7 +265,6 @@
       <div class="chart-card">
         <div class="chart-head">
           <div class="chart-title-row">
-            <h2 id="chartTitle">1·2·3차 추합</h2>
             <span class="seg-toggle" role="group" aria-label="그래프 정렬 기준"><button type="button" class="seg-btn" data-mode="college" aria-pressed="true">단과별</button><button type="button" class="seg-btn" data-mode="count" aria-pressed="false">충원인원순</button><button type="button" class="seg-btn" data-mode="rate" aria-pressed="false">충원률순</button></span>
           </div>
           <span class="chart-legend"><span><i class="seg-quota"></i>수시 모집인원</span><span><i class="seg-chuhap1"></i>1차 추합</span><span><i class="seg-chuhap2"></i>2차 추합</span><span><i class="seg-chuhap3"></i>3차 추합</span></span>
@@ -339,8 +336,7 @@
     }
     return html;
   }
-  var chartTitle = document.getElementById("chartTitle"),
-      chartEl = document.getElementById("chartRatio"),
+  var chartEl = document.getElementById("chartRatio"),
       chartAxis = document.getElementById("axisRatio"),
       axisRow = document.getElementById("axisRow");
   // 차수 설정: total = ROWS의 차수 합계 열, types = 전형별 차수 열. 새 차수가 나오면 데이터 열과 함께 여기에 한 줄 추가
@@ -433,7 +429,6 @@
       ? chartRows.length+"개 모집단위 표시 중 · 수시 모집 "+fmt(s[0])+"명 · 1차 추합 "+fmt(s[1])+"명 · 2차 추합 "+fmt(s[2])+"명 · 3차 추합 "+fmt(s[3])+"명 · 누적 "+fmt(s[4])+"명"
       : "";
     countLine.style.display = filtered ? "" : "none";
-    chartTitle.textContent = ROUNDS.map(function(rd){ return rd.n; }).join("·")+"차 추합";
     chartEl.className = animate ? "" : "no-anim";
     if(!chartRows.length){
       chartEl.innerHTML = '<div class="empty">검색 결과가 없습니다.</div>';
