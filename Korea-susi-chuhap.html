@@ -76,6 +76,7 @@
   .sum-card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:16px 18px}
   .sum-card .num{font-size:clamp(26px,6vw,40px); font-weight:800; letter-spacing:-.03em; line-height:1.1; margin:4px 0 2px; font-variant-numeric:tabular-nums}
   .sum-card .num small{font-size:15px; font-weight:700; color:var(--sub)}
+  .sum-card .num small.cum{font-size:12px; font-weight:600; letter-spacing:0; margin-left:4px; white-space:nowrap}
   .sum-card .note{font-size:13px; color:var(--sub)}
   .sum-card.accent{background:var(--navy); border-color:var(--navy); color:#fff}
   @media (prefers-color-scheme: dark){ .sum-card.accent{background:#1c2a4d; border-color:#2c3f6e; color:var(--ink)} }
@@ -244,13 +245,13 @@
     </div>
     <div class="sum-card">
       <div class="label">2차 충원합격</div>
-      <div class="num">722<small>명</small></div>
+      <div class="num">722<small>명</small><small class="cum">(누적 2,047명)</small></div>
       <div class="note">수시 모집인원의 26.6% · 2026년 12월 24일 21시</div>
     </div>
     <div class="sum-card accent">
       <div class="label">3차 충원합격</div>
-      <div class="num">527<small>명</small></div>
-      <div class="note">1~3차 누적 2,574명 · 수시 모집인원의 94.8% · 2026년 12월 27일</div>
+      <div class="num">527<small>명</small><small class="cum">(누적 2,574명)</small></div>
+      <div class="note">수시 모집인원의 94.8% · 2026년 12월 27일</div>
     </div>
   </div>
   <section id="graph">

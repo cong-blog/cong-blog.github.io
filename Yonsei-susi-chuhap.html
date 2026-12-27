@@ -77,11 +77,12 @@
   .sum-card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:16px 18px}
   .sum-card .num{font-size:clamp(26px,6vw,40px); font-weight:800; letter-spacing:-.03em; line-height:1.1; margin:4px 0 2px}
   .sum-card .num small{font-size:15px; font-weight:700; color:var(--sub)}
+  .sum-card .num .cum{font-size:12.5px; font-weight:600; color:var(--sub); letter-spacing:-.02em; margin-left:3px; white-space:nowrap}
   .sum-card .note{font-size:13px; color:var(--sub)}
   .sum-card.accent{background:var(--navy); border-color:var(--navy); color:#fff}
   @media (prefers-color-scheme: dark){ .sum-card.accent{background:#1c2a4d; border-color:#2c3f6e; color:var(--ink)} }
-  .sum-card.accent .label,.sum-card.accent .note,.sum-card.accent .num small{color:rgba(255,255,255,.75)}
-  @media (prefers-color-scheme: dark){ .sum-card.accent .label,.sum-card.accent .note,.sum-card.accent .num small{color:var(--sub)} }
+  .sum-card.accent .label,.sum-card.accent .note,.sum-card.accent .num small,.sum-card.accent .num .cum{color:rgba(255,255,255,.75)}
+  @media (prefers-color-scheme: dark){ .sum-card.accent .label,.sum-card.accent .note,.sum-card.accent .num small,.sum-card.accent .num .cum{color:var(--sub)} }
   @media (max-width:760px){
     .summary{grid-template-columns:1fr 1fr}
     /* 박스가 홀수 개면 첫 박스(수시 모집인원)를 전체 폭 긴 박스로 */
@@ -261,18 +262,18 @@
     </div>
     <div class="sum-card">
       <div class="label">2차 충원합격</div>
-      <div class="num">560<small>명</small></div>
+      <div class="num">560<small>명</small><span class="cum">(누적 1,601명)</span></div>
       <div class="note">수시 모집인원의 25.8% · 2026년 12월 24일 20시</div>
     </div>
     <div class="sum-card">
       <div class="label">3차 충원합격</div>
-      <div class="num">357<small>명</small></div>
+      <div class="num">357<small>명</small><span class="cum">(누적 1,958명)</span></div>
       <div class="note">수시 모집인원의 16.4% · 2026년 12월 26일</div>
     </div>
     <div class="sum-card accent">
       <div class="label">4차 충원합격</div>
-      <div class="num">205<small>명</small></div>
-      <div class="note">1~4차 누적 2,163명 · 수시 모집인원의 99.5% · 2026년 12월 27일</div>
+      <div class="num">205<small>명</small><span class="cum">(누적 2,163명)</span></div>
+      <div class="note">수시 모집인원의 99.5% · 2026년 12월 27일</div>
     </div>
   </div>
 
