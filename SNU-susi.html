@@ -596,9 +596,11 @@
       .type-entry:hover { border-color: var(--navy-2); }
       @media (prefers-color-scheme: dark) { .type-entry:hover { border-color: var(--gold); } }
       .type-entry .te-main { flex: 1; min-width: 0; }
-      .type-entry .te-kicker { display: block; font-size: 12.5px; font-weight: 800; color: var(--muted); }
-      .type-entry .te-title { display: block; margin-top: 2px; font-size: 19px; font-weight: 800; letter-spacing: -.01em; word-break: keep-all; }
-      .type-entry .te-sub { display: block; margin-top: 3px; font-size: 13.5px; color: var(--muted); word-break: keep-all; }
+      /* 글자색을 상속에 맡기지 않고 카드 배경(var(--surface))과 짝지어 명시한다.
+         PC에서 제목 글자가 배경과 같은 색으로 떨어져 안 보이던 문제 방지 */
+      .type-entry .te-kicker { display: block; font-size: 12.5px; font-weight: 800; color: var(--muted); -webkit-text-fill-color: var(--muted); }
+      .type-entry .te-title { display: block; margin-top: 2px; font-size: 19px; font-weight: 800; letter-spacing: -.01em; word-break: keep-all; color: var(--ink); -webkit-text-fill-color: var(--ink); }
+      .type-entry .te-sub { display: block; margin-top: 3px; font-size: 13.5px; color: var(--muted); -webkit-text-fill-color: var(--muted); word-break: keep-all; }
       .type-entry .te-go {
         flex: 0 0 auto; display: inline-flex; align-items: center; gap: 6px;
         padding: 10px 16px; border-radius: 999px;
@@ -612,10 +614,13 @@
         gap: 14px; margin-top: 14px; align-items: stretch;
       }
       .type-entry-row .type-entry { margin-top: 0; height: 100%; }
+      /* 배경이 테마와 무관한 연한 그레이로 고정돼 있으므로, 글자색도
+         테마 변수·상속에 맡기지 않고 짙은 색으로 고정한다 (라이트/다크 공통) */
       .ad-banner {
         position: relative; display: flex; align-items: center; gap: 12px;
         padding: 14px 16px; border-radius: 18px; text-decoration: none;
-        color: #202833; background: linear-gradient(135deg, #f2f4f6 0%, #e2e6ea 100%);
+        color: #17202b; -webkit-text-fill-color: #17202b;
+        background: linear-gradient(135deg, #f2f4f6 0%, #e2e6ea 100%);
         border: 1.5px solid #ccd2da; box-shadow: var(--shadow);
         outline: none; -webkit-tap-highlight-color: transparent;
       }
@@ -625,7 +630,7 @@
       .ad-banner .ad-tag {
         position: absolute; top: 10px; left: 10px; z-index: 1;
         padding: 2px 8px; border-radius: 999px;
-        background: rgba(32, 40, 51, .72); color: #fff;
+        background: rgba(23, 32, 43, .82); color: #fff; -webkit-text-fill-color: #fff;
         font-size: 11.5px; font-weight: 700; letter-spacing: .04em;
       }
       .ad-banner .ad-photo {
@@ -633,11 +638,11 @@
         object-fit: contain; border-radius: 12px; background: #dfe3e8;
       }
       .ad-banner .ad-main { flex: 1; min-width: 0; }
-      .ad-banner .ad-title { display: block; font-size: 19px; font-weight: 800; letter-spacing: -.01em; word-break: keep-all; }
-      .ad-banner .ad-sub { display: block; margin-top: 3px; font-size: 13.5px; color: #46515e; word-break: keep-all; }
+      .ad-banner .ad-title { display: block; font-size: 19px; font-weight: 800; letter-spacing: -.01em; word-break: keep-all; color: #17202b; -webkit-text-fill-color: #17202b; }
+      .ad-banner .ad-sub { display: block; margin-top: 3px; font-size: 13.5px; color: #333f4d; -webkit-text-fill-color: #333f4d; word-break: keep-all; }
       .ad-banner .ad-note {
         display: block; margin-top: 8px; font-size: 11.5px; line-height: 1.5;
-        color: #5a6572; text-align: justify; word-break: break-all;
+        color: #46515e; -webkit-text-fill-color: #46515e; text-align: justify; word-break: break-all;
       }
 
       .type-overlay {
