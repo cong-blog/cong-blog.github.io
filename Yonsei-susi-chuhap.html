@@ -165,7 +165,7 @@
     .axis{font-size:10px}
   }
 
-  /* 우측 충원률 추이('25·'26·'27 세로 막대) — PC에서만 표시, 모바일에서는 숨기고 기존 레이아웃 유지 */
+  /* 우측 충원률('25·'26·'27 세로 막대) — PC에서만 표시, 모바일에서는 숨기고 기존 레이아웃 유지 */
   .hist{display:none}
   .hist-note{display:none}
   @media (min-width:900px){
@@ -298,7 +298,7 @@
           </div>
           <span class="chart-legend"><span><i class="seg-quota"></i>수시 모집인원</span><span><i class="seg-chuhap1"></i>1차 추합</span><span><i class="seg-chuhap2"></i>2차 추합</span><span><i class="seg-chuhap3"></i>3차 추합</span><span><i class="seg-chuhap4"></i>4차 추합</span></span>
         </div>
-        <p class="chart-sub" style="margin:2px 0 6px">막대 길이 = 수시 모집인원 · 차수 막대는 해당 차수까지 누적 추합 · 과를 누르면 전형별 세부 표시<span class="hist-note"> · 우측 충원률 추이 '25·'26은 최종·공개 전형(추천형+활동우수형+국제형+기회균형) 기준, '27은 전 전형 현재 누적(1~4차) 기준</span></p>
+        <p class="chart-sub" style="margin:2px 0 6px">막대 길이 = 수시 모집인원 · 차수 막대는 해당 차수까지 누적 추합 · 과를 누르면 전형별 세부 표시<span class="hist-note"> · 우측 충원률 '25·'26은 최종·공개 전형(추천형+활동우수형+국제형+기회균형) 기준, '27은 전 전형 현재 누적(1~4차) 기준</span></p>
         <div id="chart"></div>
         <div class="axis-row" aria-hidden="true"><span></span><div class="axis" id="axis"></div><span></span></div>
       </div>
@@ -372,11 +372,11 @@
       return '<rect class="hist-bar hb'+i+'" x="'+x+'" y="'+y.toFixed(1)+'" width="22" height="'+bh.toFixed(1)+'" rx="3"></rect>' +
         '<text class="hist-val" x="'+cx+'" y="'+(y-4).toFixed(1)+'" text-anchor="middle">'+v.toFixed(1)+'</text>' + year;
     }).join("");
-    var aria = displayName(src)+" 충원률 추이('25·'26 최종·공개 전형 기준, '27 전 전형 현재 누적 기준) " + vals.map(function(v, i){
+    var aria = displayName(src)+" 충원률('25·'26 최종·공개 전형 기준, '27 전 전형 현재 누적 기준) " + vals.map(function(v, i){
       return (2025+i)+'년 '+(v === null || v === undefined ? '미공개' : v.toFixed(1)+'%');
     }).join(', ');
     return '<div class="hist" role="img" aria-label="'+aria+'">' +
-      '<div class="hist-title">충원률 추이 <span>% · 점선 100</span></div>' +
+      '<div class="hist-title">충원률 <span>% · 점선 100</span></div>' +
       '<svg viewBox="0 0 122 100" aria-hidden="true">' +
       '<line class="hist-100" x1="4" x2="118" y1="50" y2="50"></line>' +
       '<line class="hist-base" x1="4" x2="118" y1="82" y2="82"></line>' +
