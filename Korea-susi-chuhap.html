@@ -36,14 +36,6 @@
 <link rel="canonical" href="https://blog.naver.com/congblog/224532659123" />
 <link rel="icon" href="data:," />
 <title>고려대 2027 수시 학과별 모집인원·충원합격(추합) 현황</title>
-<meta property="og:type" content="website" />
-<meta property="og:title" content="고려대 2027 수시 학과별 모집인원·충원합격(추합) 현황" />
-<meta property="og:url" content="https://cong-blog.github.io/Korea-susi-chuhap.html" />
-<meta property="og:image" content="https://cong-blog.github.io/images/korea-card-boss3-1200x630.jpg" />
-<meta property="og:image:width" content="1200" />
-<meta property="og:image:height" content="630" />
-<meta property="og:image:alt" content="고려대학교 본관 전경" />
-<meta name="twitter:card" content="summary_large_image" />
 <style>
   :root{
     --bg:#eef1f7; --card:#ffffff; --ink:#131a2a; --sub:#5b6579; --line:#dde3ee;
@@ -225,6 +217,14 @@
   footer a{color:var(--blue); text-decoration:none; display:inline-block; padding:2px 0}
   footer a:hover{text-decoration:underline}
 </style>
+<meta property="og:type" content="website" />
+<meta property="og:title" content="고려대 2027 수시 학과별 모집인원·충원합격(추합) 현황" />
+<meta property="og:url" content="https://cong-blog.github.io/Korea-susi-chuhap.html" />
+<meta property="og:image" content="https://cong-blog.github.io/images/korea-card-boss3-1200x630.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="고려대학교 본관 전경" />
+<meta name="twitter:card" content="summary_large_image" />
 </head>
 <body>
 <div class="wrap">
@@ -395,7 +395,9 @@
   }
   function renderChart(animate){
     // 그래프 위 컨트롤(단과대학 선택·검색·정렬 토글)과 연동해 표시 대상·순서·축을 결정한다.
-    // 정렬 기준 — 단과별: 단과대학 순서대로 묶고 단과 안에서는 소속 모집단위 순서대로,
+    // 정렬 기준 — 단과별: 단과대학 순서대로 묶고 단과 안에서는 소속 모집단위 순서대로.
+    // 펼침메뉴에서 단과를 선택하면 단과별 버튼이 이름순으로 바뀌어 모집단위 이름순으로 정렬하고,
+    // 전체(단과대학)를 다시 선택하면 단과별로 복귀한다.
     // 충원률순: 누적 추합 ÷ 수시 모집인원, 충원인원순: 누적 추합 인원
     var kw = q.value.trim(), college = collegeSel.value, filtered = !!(kw || college);
     var chartRows = ROWS.filter(function(r){
@@ -406,10 +408,14 @@
       });
     var byName = function(a,b){ return a.unit.localeCompare(b.unit,"ko"); };
     if(sortMode === "college"){
-      chartRows.sort(function(a,b){
-        return (COLLEGE_ORDER[a.college] - COLLEGE_ORDER[b.college]) ||
-               (UNIT_ORDER[a.unit] - UNIT_ORDER[b.unit]) || byName(a,b);
-      });
+      if(college){
+        chartRows.sort(byName);
+      } else {
+        chartRows.sort(function(a,b){
+          return (COLLEGE_ORDER[a.college] - COLLEGE_ORDER[b.college]) ||
+                 (UNIT_ORDER[a.unit] - UNIT_ORDER[b.unit]) || byName(a,b);
+        });
+      }
     } else if(sortMode === "rate"){
       chartRows.sort(function(a,b){ return b.rate-a.rate || b.total-a.total || byName(a,b); });
     } else if(sortMode === "cum"){
@@ -418,6 +424,7 @@
     // 세그먼트 버튼(충원인원순 = 누적 추합 많은 순)의 눌림 상태를 맞춘다
     for(var mi = 0; mi < modeBtns.length; mi++){
       var m = modeBtns[mi].getAttribute("data-mode");
+      if(m === "college") modeBtns[mi].textContent = college ? "이름순" : "단과별";
       modeBtns[mi].setAttribute("aria-pressed", (m === "count" ? "cum" : m) === sortMode ? "true" : "false");
     }
     var s = [0,0,0,0,0];
@@ -530,7 +537,11 @@
       renderChart(true);
     });
   }
-  collegeSel.addEventListener("change", function(){ renderChart(true); });
+  collegeSel.addEventListener("change", function(){
+    // 단과를 선택하면 이름순, 전체를 선택하면 단과별로 복귀한다
+    sortMode = "college";
+    renderChart(true);
+  });
   q.addEventListener("input", function(){ renderChart(false); });
   renderChart(true);
 })();

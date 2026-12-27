@@ -36,14 +36,6 @@
 <link rel="canonical" href="https://blog.naver.com/congblog/224532659123" />
 <link rel="icon" href="data:," />
 <title>연세대 2027 수시 학과별 모집인원·충원합격(추합) 현황</title>
-<meta property="og:type" content="website" />
-<meta property="og:title" content="연세대 2027 수시 학과별 모집인원·충원합격(추합) 현황" />
-<meta property="og:url" content="https://cong-blog.github.io/Yonsei-susi-chuhap.html" />
-<meta property="og:image" content="https://cong-blog.github.io/images/yonsei-card-boss3-1200x630.jpg" />
-<meta property="og:image:width" content="1200" />
-<meta property="og:image:height" content="630" />
-<meta property="og:image:alt" content="연세대학교 언더우드관 전경" />
-<meta name="twitter:card" content="summary_large_image" />
 <style>
   :root{
     --bg:#eef1f7; --card:#ffffff; --ink:#131a2a; --sub:#5b6579; --line:#dde3ee;
@@ -240,6 +232,14 @@
   footer a{color:var(--blue); text-decoration:none; display:inline-block; padding:2px 0}
   footer a:hover{text-decoration:underline}
 </style>
+<meta property="og:type" content="website" />
+<meta property="og:title" content="연세대 2027 수시 학과별 모집인원·충원합격(추합) 현황" />
+<meta property="og:url" content="https://cong-blog.github.io/Yonsei-susi-chuhap.html" />
+<meta property="og:image" content="https://cong-blog.github.io/images/yonsei-card-boss3-1200x630.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="연세대학교 언더우드관 전경" />
+<meta name="twitter:card" content="summary_large_image" />
 </head>
 <body>
 <div class="wrap">
@@ -293,7 +293,7 @@
         <div class="chart-head">
           <div class="chart-title-row">
             <h2 id="chartTitle">1·2·3·4차 추합</h2>
-            <span class="seg-toggle" role="group" aria-label="그래프 정렬 기준"><button type="button" class="seg-btn" data-mode="college" aria-pressed="true">단과별</button><button type="button" class="seg-btn" data-mode="count" aria-pressed="false">충원인원순</button><button type="button" class="seg-btn" data-mode="rate" aria-pressed="false">충원률순</button></span>
+            <span class="seg-toggle" role="group" aria-label="그래프 정렬 기준"><button type="button" class="seg-btn" id="modeCollegeBtn" data-mode="college" aria-pressed="true">단과별</button><button type="button" class="seg-btn" data-mode="count" aria-pressed="false">충원인원순</button><button type="button" class="seg-btn" data-mode="rate" aria-pressed="false">충원률순</button></span>
           </div>
           <span class="chart-legend"><span><i class="seg-quota"></i>수시 모집인원</span><span><i class="seg-chuhap1"></i>1차 추합</span><span><i class="seg-chuhap2"></i>2차 추합</span><span><i class="seg-chuhap3"></i>3차 추합</span><span><i class="seg-chuhap4"></i>4차 추합</span></span>
         </div>
@@ -426,7 +426,9 @@
         axisEl = document.getElementById("axis");
     // 전 모집단위를 하나의 그래프에 표시하고, 과마다 차수별 막대를 나란히 그림.
     // 그래프 위 검색·단과대학 선택이 그래프에 그대로 연동됨.
-    // 정렬 기준 — 단과별: 단과대학 순서대로 묶고 단과 안에서는 공식 모집단위 순서 유지,
+    // 정렬 기준 — 단과별: 단과대학 순서대로 묶고 단과 안에서는 공식 모집단위 순서 유지.
+    // 펼침메뉴에서 특정 단과를 고르면 이 버튼이 '이름순'으로 바뀌어 모집단위 이름순으로 정렬하고,
+    // 전체(단과대학)를 다시 고르면 '단과별'로 복귀함.
     // 충원인원순: 누적 추합 인원, 충원률순: (1~4차 누적 추합) ÷ 수시 모집인원 (모두 내림차순)
     var kw = state.query.trim();
     var chartRows = ROWS.map(function(r, idx){
@@ -443,7 +445,7 @@
     var comparators = {
       count:function(a,b){ return b.total - a.total || b.rate - a.rate || byName(a,b); },
       rate:function(a,b){ return b.rate - a.rate || b.total - a.total || byName(a,b); },
-      college:function(a,b){ return COLLEGE_ORDER[a.college] - COLLEGE_ORDER[b.college] || a.idx - b.idx; }
+      college:function(a,b){ return state.college ? byName(a,b) || a.idx - b.idx : COLLEGE_ORDER[a.college] - COLLEGE_ORDER[b.college] || a.idx - b.idx; }
     };
     chartRows.sort(comparators[state.mode] || comparators.college);
     var filtered = !!kw || !!state.college;
@@ -492,7 +494,8 @@
       }).join("");
       axisEl.innerHTML = axisHTML(axisMax, gridStep, "");
     }
-    // 그래프 정렬 토글 상태 표시
+    // 그래프 정렬 토글 상태 표시 (특정 단과 선택 시 첫 버튼은 '이름순', 전체면 '단과별')
+    document.getElementById("modeCollegeBtn").textContent = state.college ? "이름순" : "단과별";
     for(var i = 0; i < modeBtns.length; i++){
       modeBtns[i].setAttribute("aria-pressed", modeBtns[i].getAttribute("data-mode") === state.mode ? "true" : "false");
     }
@@ -501,7 +504,8 @@
     modeBtns[bi].addEventListener("click", function(){ state.mode = this.getAttribute("data-mode"); renderChart(true); });
   }
   q.addEventListener("input", function(){ state.query = q.value; renderChart(false); });
-  collegeSel.addEventListener("change", function(){ state.college = collegeSel.value; renderChart(true); });
+  // 단과 선택 시 '이름순'으로, 전체 선택 시 '단과별'로 정렬 기준을 함께 전환
+  collegeSel.addEventListener("change", function(){ state.college = collegeSel.value; state.mode = "college"; renderChart(true); });
   renderChart(true);
 
   function dNum(v, cls){ var c = 'd-cell'+(cls ? ' '+cls : '')+(v === 0 ? ' zero' : ''); return '<div class="'+c+'">'+(v === 0 ? '–' : v)+'</div>'; }
