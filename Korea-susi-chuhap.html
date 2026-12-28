@@ -133,11 +133,11 @@
   .c-track{position:relative; height:11px; background:var(--bg); border-radius:5px}
   /* 남색 막대 = 수시 모집인원(정원), 그 위에 해당 차수까지의 누적 추합(차수별 색)을 겹쳐 그림.
      누적 추합이 모집인원을 넘으면 추합 막대가 남색 막대와 빨간 눈금선을 지나 그만큼 길게 그려짐 */
-  .c-quota{position:absolute; left:0; top:0; bottom:0; border-radius:5px; transform-origin:left center; animation:bar-grow .65s cubic-bezier(.22,.8,.32,1) var(--d,0ms) both}
-  .c-fill{position:absolute; left:0; top:0; bottom:0; display:flex; border-radius:5px; overflow:hidden; transform-origin:left center; animation:bar-grow .5s cubic-bezier(.22,.8,.32,1) calc(var(--d,0ms) + 650ms) both}
-  .c-fill>div{flex:0 0 auto; min-width:0}
+  .c-quota{position:absolute; left:0; top:0; bottom:0; border-radius:5px; transform-origin:left center; animation:bar-grow .65s cubic-bezier(.22,.8,.32,1) var(--d,0ms) both; transition:width .5s cubic-bezier(.22,.8,.32,1)}
+  .c-fill{position:absolute; left:0; top:0; bottom:0; display:flex; border-radius:5px; overflow:hidden; transform-origin:left center; animation:bar-grow .5s cubic-bezier(.22,.8,.32,1) calc(var(--d,0ms) + 650ms) both; transition:width .5s cubic-bezier(.22,.8,.32,1)}
+  .c-fill>div{flex:0 0 auto; min-width:0; transition:width .5s cubic-bezier(.22,.8,.32,1)}
   @keyframes bar-grow{from{transform:scaleX(0)} to{transform:scaleX(1)}}
-  @media (prefers-reduced-motion: reduce){ .c-quota,.c-fill{animation:none} }
+  @media (prefers-reduced-motion: reduce){ .c-quota,.c-fill,.c-fill>div,.quota-mark{animation:none; transition:none} }
   .no-anim .c-quota,.no-anim .c-fill{animation:none}
   .gridline{position:absolute; top:-3px; bottom:-3px; width:1px; margin-left:-.5px; background:var(--grid); pointer-events:none}
   /* 생략 구분선: 80명 지점에서 축을 끊고 그 이후 구간을 압축해 표시한다는 표시(//) */
@@ -145,8 +145,13 @@
   .break-mark::before,.break-mark::after{content:""; position:absolute; top:0; bottom:0; width:1.5px; border-radius:.5px; background:var(--card); box-shadow:0 0 0 .5px var(--grid); transform:skewX(-16deg)}
   .break-mark::before{left:1px}
   .break-mark::after{right:1px}
+  /* 상세 펼침(학과 기준 상대 축)에서는 생략 구분선을 숨기고, 그 위치에 일반 눈금선을 대신 표시해
+     눈금선 위치는 전역 축과 똑같이 유지한다. 하단 눈금 숫자는 새로 기입하지 않고 전역 숫자를 그대로 둔다 */
+  .break-gridline{display:none}
+  .c-row.open .break-mark{display:none}
+  .c-row.open .break-gridline{display:block}
   /* 수시 모집인원(정원) 위치의 빨간 눈금선 — 누적 추합이 정원을 넘으면 막대가 이 선을 지나감 */
-  .quota-mark{position:absolute; top:-4px; bottom:-4px; width:2px; margin-left:-1px; border-radius:1px; background:#d92d20; pointer-events:none; z-index:1}
+  .quota-mark{position:absolute; top:-4px; bottom:-4px; width:2px; margin-left:-1px; border-radius:1px; background:#d92d20; pointer-events:none; z-index:1; transition:left .5s cubic-bezier(.22,.8,.32,1)}
   @media (prefers-color-scheme: dark){ .quota-mark{background:#ff6b5e} }
   .seg-chuhap1{background:#f06423}
   .seg-chuhap2{background:#0f8b8d}
@@ -392,6 +397,24 @@
       }
     };
   }
+  // 상세 펼침 시 그 학과 행만 학과 기준 상대 축으로 다시 그린다.
+  // 기준값 = 수시 모집인원과 누적 추합 중 큰 값. 축 끝은 기준값을 보기 좋은 단위(1·2·2.5·5·10·20·25·50…)
+  // 로 올림해 막대 끝이 축 끝을 넘지 않게 하고(정확히 닿으면 한 단위 더), 눈금선 위치와 하단 눈금 숫자는
+  // 전역 축 그대로 둔다(학과 기준 눈금 수치는 별도로 기입하지 않음).
+  function makeRelativeScale(susi, total){
+    var basis = Math.max(susi, total, 1);
+    var steps = [1, 2, 2.5, 5, 10, 20, 25, 50, 100, 200, 250, 500], step = steps[steps.length - 1];
+    for(var i = 0; i < steps.length; i++){
+      if(steps[i] >= basis/5){ step = steps[i]; break; }
+    }
+    var end = Math.ceil(basis/step)*step;
+    if(end <= basis) end += step;
+    return {
+      end: end, ticks: [], breakPos: null,
+      pos: function(v){ return v/end*100; }
+    };
+  }
+  var currentScale = null; // 현재 표시 중인 전역 축(상세를 닫을 때 이 축으로 복귀)
   function axisHTML(scale){
     return scale.ticks.map(function(v){
       var p = scale.pos(v);
@@ -517,23 +540,28 @@ var modeBtns = document.querySelectorAll(".seg-btn");
     // 그 이후를 압축해, 대부분의 학과 막대가 넓게 보이게 한다(makeScale 참조)
     var maxVal = Math.max.apply(null, chartRows.map(function(r){ return Math.max(r.susi, r.total); }));
     var scale = makeScale(maxVal);
+    currentScale = scale;
     var gridlines = scale.ticks.filter(function(v){
       return v > 0 && v < scale.end && !(scale.breakPos !== null && v === BREAK_VAL);
     }).map(function(v){
       return '<span class="gridline" aria-hidden="true" style="left:'+scale.pos(v).toFixed(2)+'%"></span>';
     }).join("");
     if(scale.breakPos !== null)
-      gridlines += '<span class="break-mark" aria-hidden="true" style="left:'+scale.breakPos+'%"></span>';
+      gridlines += '<span class="gridline break-gridline" aria-hidden="true" style="left:'+scale.breakPos+'%"></span>' +
+        '<span class="break-mark" aria-hidden="true" style="left:'+scale.breakPos+'%"></span>';
     var scaleNote = document.getElementById("scaleNote");
     if(scaleNote) scaleNote.textContent = scale.breakPos !== null
       ? " · "+BREAK_VAL+"명 이후 구간은 생략 구분선(//) 뒤에서 압축해 표시" : "";
     chartEl.innerHTML = chartRows.map(function(r, i){
       var open = !!expanded[r.unit], delay = Math.min(i, 11)*35;
+      // 펼쳐진 학과 행만 학과 기준 상대 축으로, 나머지 행은 전역 축 그대로 그린다.
+      // 눈금선(gridlines) 위치와 하단 눈금 숫자는 어느 경우에도 전역 축 기준을 유지한다
+      var rowScale = open ? makeRelativeScale(r.susi, r.total) : scale;
       var cum = 0, segs = [];
       var bars = ROUNDS.map(function(rd, ri){
         cum += r.raw[rd.total];
         segs.push({n:rd.n, val:r.raw[rd.total]});
-        return barRowHTML(rd.n, r, r.raw[rd.total], cum, segs.slice(), scale, gridlines, delay + ri*90);
+        return barRowHTML(rd.n, r, r.raw[rd.total], cum, segs.slice(), rowScale, gridlines, delay + ri*90);
       }).join("");
       return '<div class="c-row'+(open ? ' open' : '')+'" data-key="'+r.unit+'" tabindex="0" role="button" aria-expanded="'+open+'" aria-label="'+r.unit+' 전형별 세부 '+(open ? '접기' : '보기')+'">' +
         '<div class="c-mainwrap"><div class="c-main">' +
@@ -545,6 +573,35 @@ var modeBtns = document.querySelectorAll(".seg-btn");
     }).join("");
     chartAxis.innerHTML = axisHTML(scale);
   }
+  // 한 학과 행의 막대(남색 정원·차수 누적·구간·빨간 정원 눈금선)를 주어진 축으로 다시 맞춘다.
+  // 너비·위치에 CSS 전환이 걸려 있어 펼침/닫힘 때 부드럽게 늘어나고 줄어든다.
+  // 눈금선과 하단 눈금 숫자는 건드리지 않는다(위치·숫자 모두 전역 축 그대로).
+  function applyRowScale(rowEl, raw, scale){
+    if(!scale) return;
+    var tracks = rowEl.querySelectorAll(".c-track"), cum = 0, segVals = [];
+    ROUNDS.forEach(function(rd, ri){
+      cum += raw[rd.total];
+      segVals.push(raw[rd.total]);
+      var track = tracks[ri];
+      if(!track) return;
+      var quota = track.querySelector(".c-quota"), fill = track.querySelector(".c-fill"),
+          mark = track.querySelector(".quota-mark");
+      if(quota) quota.style.width = scale.pos(raw[1]).toFixed(2)+"%";
+      if(fill) fill.style.width = scale.pos(cum).toFixed(2)+"%";
+      if(mark) mark.style.left = scale.pos(raw[1]).toFixed(2)+"%";
+      if(fill && cum > 0){
+        var children = fill.children, segStart = 0, ci = 0;
+        segVals.forEach(function(val){
+          if(val <= 0) return;
+          var segEnd = segStart + val;
+          if(children[ci])
+            children[ci].style.width = ((scale.pos(segEnd) - scale.pos(segStart))/scale.pos(cum)*100).toFixed(2)+"%";
+          segStart = segEnd;
+          ci++;
+        });
+      }
+    });
+  }
   function syncChartRow(key){
     var rowEl = chartEl.querySelector('.c-row[data-key="'+key+'"]');
     if(!rowEl) return;
@@ -552,14 +609,17 @@ var modeBtns = document.querySelectorAll(".seg-btn");
     rowEl.classList.toggle("open", open);
     rowEl.setAttribute("aria-expanded", open ? "true" : "false");
     rowEl.setAttribute("aria-label", key+" 전형별 세부 "+(open ? "접기" : "보기"));
-    var existing = rowEl.querySelector(".detail");
-    if(open && !existing){
-      for(var i = 0; i < ROWS.length; i++){
-        if(ROWS[i][0] === key){ rowEl.insertAdjacentHTML("beforeend", detailHTML(ROWS[i])); break; }
-      }
+    var existing = rowEl.querySelector(".detail"), raw = null;
+    for(var i = 0; i < ROWS.length; i++){
+      if(ROWS[i][0] === key){ raw = ROWS[i]; break; }
+    }
+    if(open && !existing && raw){
+      rowEl.insertAdjacentHTML("beforeend", detailHTML(raw));
     } else if(!open && existing){
       existing.parentNode.removeChild(existing);
     }
+    // 펼치면 학과 기준 상대 축으로, 닫으면 전역 축으로 막대를 다시 맞춘다(애니메이션 전환)
+    if(raw) applyRowScale(rowEl, raw, open ? makeRelativeScale(raw[1], raw[6]) : currentScale);
   }
   function toggleChartRow(rowEl){
     var key = rowEl.getAttribute("data-key");
