@@ -134,11 +134,11 @@
   @keyframes quota-grow{from{transform:scaleX(0)} to{transform:scaleX(1)}}
   @keyframes chuhap-grow{from{transform:scaleX(0)} to{transform:scaleX(1)}}
   @media (prefers-reduced-motion: reduce){ .c-fill,.c-fill .seg-chuhap,.c-fill .seg-chuhap2{animation:none} }
-  /* 세로 눈금선(비율순·인원순 모두 0–90명 구간 20명 단위): 막대 위·빈 트랙 모두에서 보이도록 중간 톤, 위아래로 살짝 연장 */
+  /* 세로 눈금선(비율순·인원순 모두 0–75명 구간 15명 단위): 막대 위·빈 트랙 모두에서 보이도록 중간 톤, 위아래로 살짝 연장 */
   .gridline{position:absolute; top:-3px; bottom:-3px; width:1px; margin-left:-.5px; background:var(--grid); pointer-events:none}
-  /* 90명 지점(압축 구간 시작)의 눈금선은 점선으로 구분 */
+  /* 75명 지점(압축 구간 시작)의 눈금선은 점선으로 구분 */
   .gridline.break-line{width:2px; margin-left:-1px; background:repeating-linear-gradient(to bottom,var(--grid) 0 3px,transparent 3px 6px)}
-  /* 90명을 넘는 정원 막대(첨단융합학부)의 생략 표시: 90명 지점 위의 두 줄 사선 */
+  /* 75명을 넘는 정원 막대(첨단융합학부)의 생략 표시: 75명 지점 위의 두 줄 사선 */
   .break-mark{position:absolute; top:50%; z-index:3; display:flex; gap:3px; transform:translate(-50%,-50%); pointer-events:none}
   .break-mark i{display:block; width:3px; height:20px; border-radius:2px; background:var(--card); transform:rotate(18deg)}
   .c-fill div{min-width:0}
@@ -183,7 +183,8 @@
   /* 합산 범례: 남색 꺾은선 견본(선+점), 그래프 심볼처럼 크게 표시 */
   .trend-legend-btn i.trend-line-icon{position:relative; width:30px; height:22px; border-radius:0; background:linear-gradient(to bottom,transparent calc(50% - 1.75px),var(--navy) calc(50% - 1.75px),var(--navy) calc(50% + 1.75px),transparent calc(50% + 1.75px)); margin-right:8px}
   .trend-legend-btn i.trend-line-icon::after{content:""; position:absolute; left:50%; top:50%; width:16px; height:16px; border-radius:50%; background:var(--navy); border:2px solid var(--card); transform:translate(-50%,-50%); transition:width .25s ease,height .25s ease}
-  .trend-legend-btn[aria-pressed="true"] i.trend-line-icon::after{width:20px; height:20px}
+  /* 범례 심볼 확대는 범례 버튼 자체를 눌렀을 때만: 아래 그래프 심볼을 선택해도 범례 심볼은 커지지 않는다 */
+  .trend-legend-btn[aria-pressed="true"].legend-selected i.trend-line-icon::after{width:20px; height:20px}
   .trend-chart{display:grid; grid-template-columns:42px 1fr; gap:8px; margin-top:10px}
   .trend-y{position:relative; height:calc(var(--plot-h) + var(--label-h)); font-size:11px; font-weight:600; color:var(--sub); font-variant-numeric:tabular-nums}
   .trend-y span{position:absolute; right:0; transform:translateY(50%); white-space:nowrap}
@@ -581,10 +582,10 @@
 
   // 그래프: 표와 같은 ROWS에서 계산 (수치 별도 입력 없음)
   function fmt(n){ return n.toLocaleString("ko-KR"); }
-  // 축 눈금 위치(%): 0–90명은 20명 단위 눈금(20·40·60·80)으로 전체 폭의 88%까지 넓게 펼치고,
-  // 마지막 90–150명 구간만 나머지 12%로 압축한다(첨단융합학부 148명을 뺀 상위 12개 모집단위는
-  // 수시 정원이 모두 90명 이내라 막대가 잘 드러나도록). 압축 구간의 120명 눈금·라벨은 생략한다.
-  var BREAK_VALUE = 90, BREAK_POS = 88, AXIS_MAX = 150;
+  // 축 눈금 위치(%): 0–75명은 15명 단위 눈금(15·30·45·60·75)으로 전체 폭의 88%까지 넓게 펼치고,
+  // 마지막 75–150명 구간만 나머지 12%로 압축한다(첨단융합학부 148명을 뺀 상위 12개 모집단위는
+  // 수시 정원이 모두 75명 이내라 막대가 잘 드러나도록). 압축 구간의 중간 눈금·라벨은 생략한다.
+  var BREAK_VALUE = 75, BREAK_POS = 88, AXIS_MAX = 150;
   function scaleX(v){
     v = Math.min(v, AXIS_MAX);
     return v <= BREAK_VALUE
@@ -592,12 +593,12 @@
       : BREAK_POS + (v - BREAK_VALUE) / (AXIS_MAX - BREAK_VALUE) * (100 - BREAK_POS);
   }
   function axisHTML(){
-    return [0, 20, 40, 60, 80, 90, 150].map(function(v){
+    return [0, 15, 30, 45, 60, 75, 150].map(function(v){
       return '<span style="left:'+scaleX(v)+'%">'+fmt(v)+(v === AXIS_MAX ? "명" : "")+'</span>';
     }).join("");
   }
   // 1·2차 누적 추합 상위 12개 모집단위 (비율순/인원순 선택), 막대는 절대값: 전체 길이=수시 정원, 주황=1차 추합, 청록=2차 추합
-  // 축: 비율순·인원순 모두 0–150명(0–90명 구간 눈금선 20명 단위)으로 통일하되 90명 이후는 압축하고, 그 구간을 지나는 막대에는 생략 표시를 넣는다
+  // 축: 비율순·인원순 모두 0–150명(0–75명 구간 눈금선 15명 단위)으로 통일하되 75명 이후는 압축하고, 그 구간을 지나는 막대에는 생략 표시를 넣는다
   var chartTitle = document.getElementById("chartTitle"),
       chartEl = document.getElementById("chartRatio"),
       axisEl = document.getElementById("axisRatio"),
@@ -609,8 +610,8 @@
         ? function(a,b){ return b.chuhap - a.chuhap || b.ratio - a.ratio || a.unit.localeCompare(b.unit,"ko"); }
         : function(a,b){ return b.ratio - a.ratio || b.chuhap - a.chuhap || a.unit.localeCompare(b.unit,"ko"); })
       .slice(0, 12);
-    // 세로 눈금선·축 라벨 단위: 비율순·인원순 모두 0–90명 구간 20명 (0과 축 끝의 눈금선은 제외, 90명은 압축 시작점이라 점선)
-    var gridlines = [20, 40, 60, 80, 90].map(function(gv){
+    // 세로 눈금선·축 라벨 단위: 비율순·인원순 모두 0–75명 구간 15명 (0과 축 끝의 눈금선은 제외, 75명은 압축 시작점이라 점선)
+    var gridlines = [15, 30, 45, 60, 75].map(function(gv){
       return '<span class="gridline'+(gv === BREAK_VALUE ? ' break-line' : '')+'" aria-hidden="true" style="left:'+scaleX(gv)+'%"></span>';
     }).join("");
     chartTitle.textContent = mode === "count" ? "누적 추합 인원 상위 12개 모집단위" : "누적 추합 비율 상위 12개 모집단위";
@@ -618,12 +619,12 @@
       var pct = (r.ratio*100).toFixed(1);
       var fillWidth = scaleX(r.susi);
       var broken = r.susi > BREAK_VALUE;
-      // 추합 구간은 축 위치를 막대 폭 기준 비율로 환산 (추합 누적은 모두 90명 이내라 주 구간 척도 그대로)
+      // 추합 구간은 축 위치를 막대 폭 기준 비율로 환산 (추합 누적은 모두 75명 이내라 주 구간 척도 그대로)
       var chu1End = scaleX(r.chuhap1), chu2End = scaleX(r.chuhap1 + r.chuhap2);
       return '<div class="c-row"><div class="c-line"><span class="c-name">'+r.unit +
         (r.college !== r.unit ? '<span class="c-college">'+r.college+'</span>' : '') + '</span>' +
         '<span class="c-nums">수시 '+r.susi+'명 · 누적 추합 <b>'+r.chuhap+'명</b> · <b>'+pct+'%</b></span></div>' +
-        '<div class="c-track" role="img" aria-label="'+r.unit+' 수시 정원 '+r.susi+'명 중 1차 추합 '+r.chuhap1+'명, 2차 추합 '+r.chuhap2+'명, 누적 '+r.chuhap+'명, 누적 비율 '+pct+'%'+(broken ? ', 수시 정원 막대는 90명 이후 구간을 압축해 생략 표시' : '')+'">' +
+        '<div class="c-track" role="img" aria-label="'+r.unit+' 수시 정원 '+r.susi+'명 중 1차 추합 '+r.chuhap1+'명, 2차 추합 '+r.chuhap2+'명, 누적 '+r.chuhap+'명, 누적 비율 '+pct+'%'+(broken ? ', 수시 정원 막대는 75명 이후 구간을 압축해 생략 표시' : '')+'">' +
         '<div class="c-fill seg-quota" style="width:'+fillWidth.toFixed(2)+'%; --chu1-w:'+(chu1End/fillWidth*100).toFixed(2)+'%; --chu2-left:'+(chu1End/fillWidth*100).toFixed(2)+'%; --chu2-w:'+((chu2End-chu1End)/fillWidth*100).toFixed(2)+'%; --d:'+(i*35)+'ms">' +
         '<div class="seg-chuhap"></div><div class="seg-chuhap2"></div>' +
         '</div>' + gridlines + (broken ? '<span class="break-mark" aria-hidden="true" style="left:'+BREAK_POS+'%"><i></i><i></i></span>' : '') + '</div></div>';
@@ -785,11 +786,14 @@
     var trendBtns = trend.querySelectorAll(".trend-legend-btn"),
         trendFinals = trend.querySelectorAll(".trend-final"),
         shownSum = -1;
-    function applyTrendFocus(series){
+    function applyTrendFocus(series, viaLegend){
       if(series) trend.setAttribute("data-focus", series);
       else trend.removeAttribute("data-focus");
       for(var i = 0; i < trendBtns.length; i++){
-        trendBtns[i].setAttribute("aria-pressed", trendBtns[i].getAttribute("data-series") === series ? "true" : "false");
+        var isSeries = trendBtns[i].getAttribute("data-series") === series;
+        trendBtns[i].setAttribute("aria-pressed", isSeries ? "true" : "false");
+        // 범례 심볼 확대는 범례 버튼을 직접 눌렀을 때만 (그래프 심볼 선택 시에는 커지지 않음)
+        trendBtns[i].classList.toggle("legend-selected", !!viaLegend && isSeries);
       }
     }
     function markShownDot(){
@@ -822,7 +826,7 @@
       if(t && !t.classList.contains("trend-final")){
         var series = t.getAttribute("data-series");
         hideSumNumber();
-        applyTrendFocus(trend.getAttribute("data-focus") === series ? null : series);
+        applyTrendFocus(trend.getAttribute("data-focus") === series ? null : series, t.classList.contains("trend-legend-btn"));
         return;
       }
       clearTrend();
