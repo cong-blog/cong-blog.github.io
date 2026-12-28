@@ -97,6 +97,9 @@
   @media (max-width:760px){
     .summary{grid-template-columns:1fr 1fr}
     .summary .sum-card:last-child{grid-column:1/-1}
+    /* 모바일: 전체 정원 카드의 정시, 1차 카드의 수시 비율은 가운뎃점 없이 아랫줄에 표시 */
+    .sum-card .note-sep{display:none}
+    .sum-card .note-sub{display:block}
   }
 
   /* 그래프 */
@@ -311,12 +314,12 @@
     <div class="sum-card">
       <div class="label">전체 정원 (정원 내)</div>
       <div class="num">3,607<small>명</small></div>
-      <div class="note">수시 2,233 · 정시 1,374 (이월 전)</div>
+      <div class="note">수시 2,233<span class="note-sep"> · </span><span class="note-sub">정시 1,374 (이월 전)</span></div>
     </div>
     <div class="sum-card">
       <div class="label">1차 충원합격 · 12/24 발표</div>
       <div class="num">174<small>명</small></div>
-      <div class="note">48개 모집단위 · 의학과 충원 0명</div>
+      <div class="note">48개 모집단위<span class="note-sep"> · </span><span class="note-sub">수시 2,233명의 7.8%</span></div>
     </div>
     <div class="sum-card accent">
       <div class="label">2차 충원합격 · 12/28 발표</div>
@@ -369,7 +372,7 @@
       </div>
       <div class="empty" id="empty" hidden>검색 결과가 없습니다.</div>
     </div>
-    <p class="note-box" style="margin-top:10px">전체 정원은 <b>수시+정시 정원 내 합산(이월 전)</b>이며 정원 외(수시 기회균형 농생명 4명 이내, 정시 기회균형 농어촌 87·저소득 93·특수 20명 이내)는 포함하지 않았습니다. 모집단위 행(모집단위가 1개인 단과대는 청록색 구분 행)을 누르면 지역균형·일반·기회균형별 수시 모집인원과 1·2차 추합, 정시 인원, 전체 정원 구성이 펼쳐집니다. 학부대학 광역·공과대학 광역은 정시만, 인문대학 개별학과 등은 수시만 모집합니다. <b>의학과 1·2차 충원은 모두 0명</b>이고, 기계공학부는 2차 2명을 더해 누적 7명입니다.</p>
+    <p class="note-box" style="margin-top:10px">전체 정원은 <b>수시+정시 정원 내 합산</b>이며 정원 외(수시 기회균형 농생명 4명 이내, 정시 기회균형 농어촌 87·저소득 93·특수 20명 이내)는 포함하지 않았습니다. 모집단위 행(모집단위가 1개인 단과대는 청록색 구분 행)을 누르면 지역균형·일반·기회균형별 수시 모집인원과 1·2차 추합, 정시 인원, 전체 정원 구성이 펼쳐집니다. 학부대학 광역·공과대학 광역은 정시만, 인문대학 개별학과 등은 수시만 모집합니다. <b>의학과 1·2차 충원은 모두 0명</b>이고, 기계공학부는 2차 2명을 더해 누적 7명입니다.</p>
   </section>
 
   <footer>
