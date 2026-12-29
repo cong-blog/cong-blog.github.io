@@ -72,9 +72,10 @@
   footer .credit-line{font-size:13.5px; color:var(--sub); margin:0 0 8px}
   footer .credit-line a{padding:0; font-weight:700}
   footer .source-line{margin:0}
-  .summary{display:grid; grid-template-columns:repeat(6,1fr); gap:12px; margin:18px 0 14px}
-.sum-card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:16px 18px}
-  .sum-card .num{font-size:clamp(26px,6vw,40px); font-weight:800; letter-spacing:-.03em; line-height:1.1; margin:4px 0 2px; font-variant-numeric:tabular-nums}
+  .summary{display:grid; grid-template-columns:repeat(7,1fr); gap:10px; margin:18px 0 14px}
+.sum-card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:16px 14px; min-width:0}
+  .sum-card .num{font-size:clamp(23px,3.6vw,34px); font-weight:800; letter-spacing:-.03em; line-height:1.1; margin:4px 0 2px; font-variant-numeric:tabular-nums}
+  .sum-card .num.private{font-size:clamp(21px,3.2vw,30px); letter-spacing:-.02em}
   .sum-card .num small{font-size:15px; font-weight:700; color:var(--sub)}
   .sum-card .num small.cum{font-size:12px; font-weight:600; letter-spacing:0; margin-left:4px; white-space:nowrap}
   .sum-card .note{font-size:13px; color:var(--sub)}
@@ -84,6 +85,8 @@
   @media (prefers-color-scheme: dark){ .sum-card.accent .label,.sum-card.accent .note,.sum-card.accent .num small{color:var(--sub)} }
   @media (max-width:760px){
     .summary{grid-template-columns:1fr 1fr}
+    .sum-card .num{font-size:28px}
+    .sum-card .num.private{font-size:26px}
     /* 박스가 홀수 개면 첫 박스인 수시 모집인원을 한 줄 전체를 쓰는 긴 박스로 처리해 나머지가 2칸씩 맞물리게 한다 */
     .summary:has(> .sum-card:last-child:nth-child(odd)) > .sum-card:first-child{grid-column:1 / -1}
   }
@@ -284,10 +287,15 @@
       <div class="num">308<small>명</small><small class="cum">(누적 2,882명)</small></div>
       <div class="note">수시 모집인원의 106.2% · 2026년 12월 28일</div>
     </div>
-    <div class="sum-card accent">
+    <div class="sum-card">
       <div class="label">5차 충원합격</div>
       <div class="num">175<small>명</small><small class="cum">(누적 3,057명)</small></div>
       <div class="note">수시 모집인원의 112.6% · 2026년 12월 28일</div>
+    </div>
+    <div class="sum-card accent">
+      <div class="label">6차 충원합격</div>
+      <div class="num private">비공개</div>
+      <div class="note">입학처 현황 비공개 · 2026년 12월 29일</div>
     </div>
   </div>
 <section id="graph">
