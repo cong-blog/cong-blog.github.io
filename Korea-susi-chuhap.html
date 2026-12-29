@@ -143,11 +143,8 @@
   @media (prefers-reduced-motion: reduce){ .c-quota,.c-fill,.c-fill>div,.quota-mark{animation:none; transition:none} }
   .no-anim .c-quota,.no-anim .c-fill{animation:none}
   .gridline{position:absolute; top:-3px; bottom:-3px; width:1px; margin-left:-.5px; background:var(--grid); pointer-events:none}
-  /* 생략 구분선: 80명 지점에서 축을 끊고 그 이후 구간을 압축해 표시한다는 표시(//) */
-  .break-mark{position:absolute; top:-2px; bottom:-2px; width:11px; margin-left:-5.5px; z-index:2; pointer-events:none}
-  .break-mark::before,.break-mark::after{content:""; position:absolute; top:0; bottom:0; width:1.5px; border-radius:.5px; background:var(--card); box-shadow:0 0 0 .5px var(--grid); transform:skewX(-16deg)}
-  .break-mark::before{left:1.75px}
-  .break-mark::after{right:1.75px}
+  /* 생략 구분선: 서울대처럼 80명 지점(압축 구간 시작)의 눈금선을 점선으로 구분 */
+  .break-mark{position:absolute; top:-3px; bottom:-3px; width:2px; margin-left:-1px; z-index:2; pointer-events:none; background:repeating-linear-gradient(to bottom,var(--grid) 0 3px,transparent 3px 6px)}
   /* 상세 펼침(학과 기준 상대 축)에서는 생략 구분선을 숨기고, 그 위치에 일반 눈금선을 대신 표시해
      눈금선 위치는 전역 축과 똑같이 유지한다. 하단 눈금 숫자는 새로 기입하지 않고 전역 숫자를 그대로 둔다 */
   .break-gridline{display:none}
@@ -245,6 +242,7 @@
   footer a{color:var(--blue); text-decoration:none; display:inline-block; padding:2px 0}
   footer a:hover{text-decoration:underline}
 </style>
+<meta property="og:description" content="고려대학교 2027학년도 수시모집 학과별(모집단위별) 모집인원과 충원합격(추합) 현황. 전체 66개 모집단위 수시 2,714명, 1차 추합 1,325명·2차 추합 722명·3차 추합 527명·4차 추합 308명·5차 추합 175명, 1~5차 누적 3,057명(112.6%)을 정리했습니다. 6차 충원합격 현황은 입학처 비공개입니다." />
 <meta property="og:type" content="website" />
 <meta property="og:title" content="고려대 2027 수시 학과별 모집인원·충원합격(추합) 현황" />
 <meta property="og:url" content="https://cong-blog.github.io/Korea-susi-chuhap.html" />
@@ -559,7 +557,7 @@ var modeBtns = document.querySelectorAll(".seg-btn");
         '<span class="break-mark" aria-hidden="true" style="left:'+scale.breakPos+'%"></span>';
     var scaleNote = document.getElementById("scaleNote");
     if(scaleNote) scaleNote.textContent = scale.breakPos !== null
-      ? " · "+BREAK_VAL+"명 이후 구간은 생략 구분선(//) 뒤에서 압축해 표시" : "";
+      ? " · "+BREAK_VAL+"명 이후 구간은 점선 뒤에서 압축해 표시" : "";
     chartEl.innerHTML = chartRows.map(function(r, i){
       var open = !!expanded[r.unit], delay = Math.min(i, 11)*35;
       // 펼쳐진 학과 행만 학과 기준 상대 축으로, 나머지 행은 전역 축 그대로 그린다.
