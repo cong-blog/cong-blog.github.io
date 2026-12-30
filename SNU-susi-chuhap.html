@@ -2,6 +2,41 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8" />
+<script>
+      // 블로그 경유 유도: Boss 블로그 글 링크의 토큰(?from=congblog-d0c5ae4f)이 있을 때만
+      // 표시하고, 주소만 직접 연 접속이나 타 블로그 링크로 온 접속은 블로그 글로 보낸다.
+      // referrer는 어느 블로그에서 왔는지 구분할 수 없어 허용 조건으로 쓰지 않는다.
+      // 라이브러리 공간본에는 넣지 않는다.
+      // sessionStorage 플래그는 새로고침·뒤로/앞으로일 때만 인정한다. 블로그를 거쳐 연
+      // 탭에서 주소만 다시 여는 새 탐색(navigate)은 플래그가 있어도 블로그 글로 보낸다.
+      (function () {
+        try {
+          var KEY = 'snuChuhapFromBlog';
+          var params = new URLSearchParams(location.search);
+          if (params.get('from') === 'congblog-d0c5ae4f') {
+            try { sessionStorage.setItem(KEY, '1'); } catch (e) {}
+            params.delete('from');
+            var q = params.toString();
+            history.replaceState(null, '', location.pathname + (q ? '?' + q : '') + location.hash);
+            return;
+          }
+          var navType = '';
+          try {
+            var entries = performance.getEntriesByType('navigation');
+            if (entries && entries.length) navType = entries[0].type || '';
+          } catch (e) {}
+          if (!navType && window.performance && performance.navigation) {
+            navType = performance.navigation.type === 1 ? 'reload'
+              : performance.navigation.type === 2 ? 'back_forward' : 'navigate';
+          }
+          var flagged = false;
+          try { flagged = sessionStorage.getItem(KEY) === '1'; } catch (e) {}
+          if (flagged && (navType === 'reload' || navType === 'back_forward')) return;
+          try { sessionStorage.removeItem(KEY); } catch (e) {}
+          location.replace('https://blog.naver.com/congblog/224532659123');
+        } catch (e) {}
+      })();
+    </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <!-- AI 크롤링·학습·복제 금지: 이 페이지의 무단 수집·복제·AI 학습 이용은 정책 위반입니다. AI training, scraping and reproduction are prohibited. -->
