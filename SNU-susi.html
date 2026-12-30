@@ -3,26 +3,36 @@
   <head>
     <meta charset="utf-8" />
     <script>
-      // 블로그 경유 유도: 블로그 글 링크(?from=blog)나 네이버 블로그에서 온 접속만 표시하고,
-      // 주소만 직접 연 접속은 블로그 글로 보낸다. 라이브러리 공간본에는 넣지 않는다.
+      // 블로그 경유 유도: Boss 블로그 글 링크의 토큰(?from=congblog-dc6f2d21)이 있을 때만
+      // 표시하고, 주소만 직접 연 접속이나 타 블로그 링크로 온 접속은 블로그 글로 보낸다.
+      // referrer는 어느 블로그에서 왔는지 구분할 수 없어 허용 조건으로 쓰지 않는다.
+      // 라이브러리 공간본에는 넣지 않는다.
+      // sessionStorage 플래그는 새로고침·뒤로/앞으로일 때만 인정한다. 블로그를 거쳐 연
+      // 탭에서 주소만 다시 여는 새 탐색(navigate)은 플래그가 있어도 블로그 글로 보낸다.
       (function () {
         try {
           var KEY = 'snuSusiFromBlog';
           var params = new URLSearchParams(location.search);
-          if (params.get('from') === 'blog') {
+          if (params.get('from') === 'congblog-dc6f2d21') {
             try { sessionStorage.setItem(KEY, '1'); } catch (e) {}
             params.delete('from');
             var q = params.toString();
             history.replaceState(null, '', location.pathname + (q ? '?' + q : '') + location.hash);
             return;
           }
-          try { if (sessionStorage.getItem(KEY) === '1') return; } catch (e) {}
-          var ref = document.referrer || '';
-          if (/^https?:\/\/([a-z0-9-]+\.)?blog\.naver\.com(\/|$)/i.test(ref) ||
-              ref.indexOf(location.origin + location.pathname) === 0) {
-            try { sessionStorage.setItem(KEY, '1'); } catch (e) {}
-            return;
+          var navType = '';
+          try {
+            var entries = performance.getEntriesByType('navigation');
+            if (entries && entries.length) navType = entries[0].type || '';
+          } catch (e) {}
+          if (!navType && window.performance && performance.navigation) {
+            navType = performance.navigation.type === 1 ? 'reload'
+              : performance.navigation.type === 2 ? 'back_forward' : 'navigate';
           }
+          var flagged = false;
+          try { flagged = sessionStorage.getItem(KEY) === '1'; } catch (e) {}
+          if (flagged && (navType === 'reload' || navType === 'back_forward')) return;
+          try { sessionStorage.removeItem(KEY); } catch (e) {}
           location.replace('https://blog.naver.com/congblog/224528842314');
         } catch (e) {}
       })();
