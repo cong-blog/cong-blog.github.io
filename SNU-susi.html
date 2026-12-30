@@ -2,6 +2,31 @@
 <html lang="ko">
   <head>
     <meta charset="utf-8" />
+    <script>
+      // 블로그 경유 유도: 블로그 글 링크(?from=blog)나 네이버 블로그에서 온 접속만 표시하고,
+      // 주소만 직접 연 접속은 블로그 글로 보낸다. 라이브러리 공간본에는 넣지 않는다.
+      (function () {
+        try {
+          var KEY = 'snuSusiFromBlog';
+          var params = new URLSearchParams(location.search);
+          if (params.get('from') === 'blog') {
+            try { sessionStorage.setItem(KEY, '1'); } catch (e) {}
+            params.delete('from');
+            var q = params.toString();
+            history.replaceState(null, '', location.pathname + (q ? '?' + q : '') + location.hash);
+            return;
+          }
+          try { if (sessionStorage.getItem(KEY) === '1') return; } catch (e) {}
+          var ref = document.referrer || '';
+          if (/^https?:\/\/([a-z0-9-]+\.)?blog\.naver\.com(\/|$)/i.test(ref) ||
+              ref.indexOf(location.origin + location.pathname) === 0) {
+            try { sessionStorage.setItem(KEY, '1'); } catch (e) {}
+            return;
+          }
+          location.replace('https://blog.naver.com/congblog/224528842314');
+        } catch (e) {}
+      })();
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
     <!-- AI 크롤링·학습·복제 금지: 이 페이지의 무단 수집·복제·AI 학습 이용은 정책 위반입니다. AI training, scraping and reproduction are prohibited. -->
