@@ -164,22 +164,7 @@
     .partner-card .pc-thumb{flex-basis:96px; width:96px; height:96px}
     .partner-card .pc-title{font-size:17.5px}
   }
-  /* PC: 배너를 4열 그리드 마지막 칸(우측 열)에 고정 — 카드 수가 달라져도 마지막 칸에 온다.
-     한 칸 폭에 맞게 썸네일·글자를 줄인다 (내용·링크·이미지는 그대로) */
-  @media (min-width:761px){
-    .summary > .partner-card{grid-column:4; width:auto; margin:0; padding:14px; gap:10px}
-    .summary > .partner-card .pc-thumb{flex-basis:56px; width:56px; height:56px}
-    .summary > .partner-card .pc-title{font-size:16px}
-    .summary > .partner-card .pc-sub{font-size:12.5px}
-    .summary > .partner-card .pc-note{font-size:11px; margin-top:6px}
-  }
-  @media (min-width:761px) and (max-width:960px){
-    .summary > .partner-card{padding:12px; gap:8px}
-    .summary > .partner-card .pc-thumb{flex-basis:44px; width:44px; height:44px}
-    .summary > .partner-card .pc-title{font-size:14.5px}
-    .summary > .partner-card .pc-sub{font-size:11.5px}
-    .summary > .partner-card .pc-note{font-size:10.5px}
-  }
+  @media (min-width:761px){ .summary > .partner-card{display:none} }
   /* 모바일: 기존 배치 유지 — 카드 아래 전체 폭(최대 420px) 가운데 정렬.
      그리드 간격 12px + 위 여백 14px = 기존 카드-배너 간격 26px */
   @media (max-width:760px){
