@@ -332,6 +332,13 @@
     .partner-card .pc-note{font-size:10.5px; line-height:1.4; margin-top:5px}
     .partner-card .pc-badge{top:7px; left:7px; font-size:10.5px; padding:1px 7px}
   }
+
+  /* 태블릿(761~1024px): 3열 그리드 — 1행 모집인원 2칸+1차, 2행 2·3·4차, 3행 5·6차+배너 */
+  @media (min-width:761px) and (max-width:1024px){
+    .summary{grid-template-columns:repeat(3,1fr)}
+    .summary > .sum-card:first-child{grid-column:span 2}
+    .summary > .partner-card{grid-column:auto}
+  }
 </style>
 <meta property="og:type" content="website" />
 <meta property="og:title" content="고려대 2027 수시 학과별 모집인원·충원합격(추합) 현황" />

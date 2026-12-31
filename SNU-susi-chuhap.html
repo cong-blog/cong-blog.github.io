@@ -461,6 +461,14 @@
     .partner-card .pc-note{font-size:10.5px; line-height:1.4; margin-top:5px}
     .partner-card .pc-badge{top:7px; left:7px; font-size:10.5px; padding:1px 7px}
   }
+
+  /* 태블릿(761~1024px): 요약 카드 3개+배너 2x2 배치 */
+  @media (min-width:761px) and (max-width:1024px){
+    .summary-wrap{grid-template-columns:1fr 1fr}
+    .summary{display:contents}
+    .partner-row{display:contents}
+    .partner-row .partner-card{width:auto; height:auto}
+  }
 </style>
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://cong-blog.github.io/SNU-susi-chuhap.html" />
