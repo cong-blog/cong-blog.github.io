@@ -108,8 +108,7 @@
   footer .credit-line{font-size:13.5px; color:var(--sub); margin:0 0 8px}
   footer .credit-line a{padding:0; font-weight:700}
   footer .source-line{margin:0}
-  /* PC: 요약 카드 4열 그리드(1행 4개·2행 3개), 마지막 칸(2행 우측)에 플래너 배너.
-     배너는 .summary의 마지막 항목이라 카드 수가 달라져도 4열 그리드의 마지막 칸에 온다 */
+  /* PC: 요약 카드 4열 그리드(1행 카드 4개·2행 카드 3개+배너 마지막 칸). 모바일: 카드 아래 전체 폭 배너 */
   .summary{display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin:18px 0 18px}
 .sum-card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:16px 14px; min-width:0}
   .sum-card .num{font-size:clamp(23px,3.6vw,34px); font-weight:800; letter-spacing:-.03em; line-height:1.1; margin:4px 0 2px; font-variant-numeric:tabular-nums}
@@ -280,10 +279,10 @@
   footer{border-top:1px solid var(--line); padding-top:16px; font-size:13px; color:var(--sub)}
   footer a{color:var(--blue); text-decoration:none; display:inline-block; padding:2px 0}
   footer a:hover{text-decoration:underline}
-  /* 스터디플래너 광고배너: PC에서는 요약 카드 4열 그리드의 마지막 칸, 모바일에서는 카드 아래 전체 폭.
+  /* 스터디플래너 광고배너: PC에서는 요약 카드 그리드 마지막 칸, 모바일에서는 카드 아래 전체 폭으로 표시한다.
      배경이 테마와 무관한 연한 그레이로 고정돼 있으므로 글자색도 짙은 색으로 고정한다 (라이트/다크 공통) */
   .partner-card{
-    position:relative; display:flex; flex-wrap:wrap; align-items:center; align-content:center; gap:8px 12px;
+    position:relative; display:flex; flex-wrap:wrap; align-items:center; column-gap:12px; row-gap:6px;
     width:min(420px,100%); margin:0 0 18px;
     padding:14px 16px; border-radius:18px; text-decoration:none;
     color-scheme:light; color:#17202b;
@@ -308,46 +307,48 @@
   .partner-card .pc-body{flex:1; min-width:0}
   .partner-card .pc-title{display:block; font-size:19px; font-weight:800; letter-spacing:-.01em; word-break:keep-all; color:#17202b}
   .partner-card .pc-sub{display:block; margin-top:3px; font-size:13.5px; color:#333f4d; word-break:keep-all}
+  /* 고지 문구는 사진·제목 줄 아래에서 카드 전체 폭으로 시작한다 */
   .partner-card .pc-note{
-    display:block; flex:1 1 100%; margin-top:0; font-size:11.5px; line-height:1.5;
+    flex:1 0 100%; display:block; margin-top:0; font-size:11.5px; line-height:1.5;
     color:#46515e; text-align:justify; word-break:break-all;
   }
   @media (max-width:560px){
     .partner-card .pc-thumb{flex-basis:96px; width:96px; height:96px}
     .partner-card .pc-title{font-size:17.5px}
   }
-  /* 요약 그리드 안 배너 배치: PC는 마지막 열 칸을 채우고, 모바일은 카드 아래 한 줄 전체를 쓴다.
-     모바일 위 간격은 그리드 간격 10px에 4px을 더해 기존 카드-배너 간격(14px)과 맞춘다 */
+  /* 요약 그리드 안 배너 배치: PC는 마지막 열 칸, 모바일은 카드 아래 전체 폭 */
   .summary > .partner-card{grid-column:-2 / -1; width:auto; margin:0; min-width:0}
-  @media (min-width:761px){ .summary > .partner-card{grid-column:-2 / -1; width:auto; margin:0; min-width:0} }
-  @media (max-width:760px){
-    .summary > .partner-card{grid-column:1 / -1; margin-top:4px}
-  }
-  @media print{ .partner-card{display:none !important} }
-
   @media (min-width:761px){
-    .partner-card{padding:10px 12px; gap:10px}
-    .partner-card .pc-thumb{flex-basis:64px; width:64px; height:64px}
-    .partner-card .pc-title{font-size:15px; line-height:1.3}
-    .partner-card .pc-sub{font-size:12px; line-height:1.35}
-    .partner-card .pc-note{font-size:10.5px; line-height:1.4; margin-top:5px}
-    .partner-card .pc-badge{top:7px; left:7px; font-size:10.5px; padding:1px 7px}
+    /* 세 추합 페이지 공통 기준: 배너 내부 여백·이미지·글자를 줄여 배너 높이가 요약 카드 높이와 같아지게 한다.
+       행 높이를 1fr로 통일해 두 행 카드와 배너가 모두 같은 높이가 되고, 좁은 PC 폭에서는 배너 내용이 행을 늘리지 않는다 */
+    .summary{grid-auto-rows:1fr}
+    .summary > .partner-card{display:flex; grid-column:-2 / -1; width:auto; margin:0; min-width:0; min-height:0; overflow:hidden; padding:10px 12px; column-gap:9px; row-gap:4px}
+    .summary > .partner-card .pc-badge{top:8px; left:8px; padding:1px 7px; font-size:10.5px}
+    .summary > .partner-card .pc-thumb{flex-basis:56px; width:56px; height:56px; border-radius:9px}
+    .summary > .partner-card .pc-title{font-size:14.5px; line-height:1.2}
+    .summary > .partner-card .pc-sub{margin-top:2px; font-size:11.5px; line-height:1.3}
+    .summary > .partner-card .pc-note{margin-top:0; font-size:10px; line-height:1.3}
   }
-
-  /* 태블릿(761~1024px): 3열 그리드 — 1행 모집인원 2칸+1차, 2행 2·3·4차, 3행 5·6차+배너 */
+  /* 태블릿(761~1024px): 3열 그리드로 1행 [수시 모집인원 2칸][1차], 2행 [2차][3차][4차], 3행 [5차][6차][배너] 배치한다.
+     PC(1025px 이상) 4열과 모바일(760px 이하) 기존 배치는 그대로 둔다 */
   @media (min-width:761px) and (max-width:1024px){
     .summary{grid-template-columns:repeat(3,1fr)}
     .summary > .sum-card:first-child{grid-column:span 2}
     .summary > .partner-card{grid-column:auto}
   }
-
-  /* 모바일: 고지 문구를 설명 문장 아래 본문 열에 맞춤 */
   @media (max-width:760px){
-    .partner-card .pc-note{flex:0 1 calc(100% - 104px); margin-left:104px}
+    .summary > .partner-card{grid-column:1 / -1; margin-top:4px}
+    /* 모바일에서만 고지 문구를 사진 밑 전체 폭이 아니라 설명 문장 바로 아래 본문 열에 둔다 */
+    .summary > .partner-card{
+      display:grid; grid-template-columns:auto 1fr; grid-template-rows:auto auto;
+      grid-template-areas:"thumb body" "thumb note";
+      align-items:start; align-content:center;
+    }
+    .summary > .partner-card .pc-thumb{grid-area:thumb; align-self:center}
+    .summary > .partner-card .pc-body{grid-area:body}
+    .summary > .partner-card .pc-note{grid-area:note; flex:none}
   }
-  @media (max-width:560px){
-    .partner-card .pc-note{flex-basis:calc(100% - 108px); margin-left:108px}
-  }
+  @media print{ .partner-card{display:none !important} }
 </style>
 <meta property="og:type" content="website" />
 <meta property="og:title" content="고려대 2027 수시 학과별 모집인원·충원합격(추합) 현황" />
@@ -357,7 +358,7 @@
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="고려대학교 본관 전경" />
 <meta name="twitter:card" content="summary_large_image" />
-  </head>
+</head>
 <body>
 <div class="wrap">
   <header>
@@ -408,7 +409,7 @@
         <span class="pc-title">AI 엑셀·구글 스터디플래너 1+1</span>
         <span class="pc-sub">합격까지 공부·복습 계획을 한눈에 정리하는 플래너예요.</span>
       </span>
-        <span class="pc-note">링크를 통해 구매하면 수수료를 받을 수 있어요.</span>
+      <span class="pc-note">링크를 통해 구매하면 수수료를 받을 수 있어요.</span>
     </a>
   </div>
 <section id="graph">
