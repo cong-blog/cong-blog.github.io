@@ -648,10 +648,10 @@
       }
       @media (prefers-color-scheme: dark) { .type-entry .te-go { background: var(--gold); color: #231a00; } }
 
-      /* 광고배너(플래너·의자 중 하나를 무작위로): 모바일에서는 유형별 카드 아래,
-         PC에서는 유형별 화면 좌측 열 맨 아래로 옮겨 둔다 (아래 PC 규칙·스크립트) */
+      /* 광고배너(플래너·의자 중 하나를 무작위로): 유형별 카드 우측,
+         모바일에서는 유형별 카드 아래 */
       .type-entry-row {
-        display: grid; grid-template-columns: minmax(0, 1fr);
+        display: grid; grid-template-columns: minmax(0, 1fr) 420px;
         gap: 14px; margin-top: 14px; align-items: stretch;
       }
       .type-entry-row .type-entry { margin-top: 0; height: 100%; }
@@ -709,8 +709,6 @@
       @media (prefers-color-scheme: dark) { .type-head p a { color: var(--gold); } }
       .type-head p a:hover { text-decoration: underline; }
 
-      /* 요약 카드 + 그래프 묶음: 모바일은 위아래, PC는 좌측 열 + 그래프 (아래 PC 규칙) */
-      .type-side-banner { display: none; }
       .type-summary {
         display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 18px;
       }
@@ -882,26 +880,6 @@
         .type-overlay { transition: none; }
         .trend-svg .tl { transition: none; }
         .trend-bar-wrap.in { animation: none; }
-      }
-
-      /* ---------- PC: 유형별 화면 좌측 열(요약 카드 4개 1열 + 맨 아래 배너) + 우측 그래프 ---------- */
-      @media (min-width: 761px) {
-        /* 배너는 스크립트가 유형별 화면 좌측 열로 옮긴다. 옮기기 전 첫 화면에서
-           유형별 카드 옆에 잠깐 보였다 사라지지 않게 원래 자리에서는 숨긴다 */
-        .type-entry-row .partner-card { display: none; }
-        .type-sheet { max-width: 1080px; }
-        .type-top {
-          display: grid; grid-template-columns: 280px minmax(0, 1fr);
-          gap: 14px; margin-top: 18px; align-items: start;
-        }
-        .type-side { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
-        .type-summary { grid-template-columns: minmax(0, 1fr); margin-top: 0; }
-        .type-summary .ts { padding: 14px 16px 12px; }
-        .type-side-banner { display: block; }
-        .type-side-banner .partner-card { padding: 14px; }
-        .type-side-banner .partner-card .pc-thumb { flex-basis: 84px; width: 84px; height: 84px; }
-        .type-side-banner .partner-card .pc-title { font-size: 17.5px; }
-        .trend { margin-top: 0; }
       }
 
       /* ---------- Mobile ---------- */
@@ -1197,17 +1175,12 @@
           <button class="map-close" id="typeClose" type="button">← 돌아가기</button>
         </div>
 
-        <div class="type-top">
-          <div class="type-side">
-            <div class="type-summary" aria-label="2027학년도 요약">
-              <div class="ts"><strong>2,237<span class="unit">명</span></strong><span>2027학년도 수시 최초 합격생</span></div>
-              <div class="ts"><strong>779<span class="unit">개교</span></strong><span>합격생 배출 고교</span></div>
-              <div class="ts"><strong>1,159<span class="unit">명 · 51.8%</span></strong><span>일반고+자공고 합산</span></div>
-              <div class="ts"><strong>80<span class="unit">개교</span></strong><span>최근 3년 합격생 없던 일반고(자공고 포함)에서 배출 · 군 지역 5개교 포함</span></div>
-            </div>
-            <!-- PC에서만 광고배너가 이 자리(좌측 열 맨 아래)로 옮겨 온다 -->
-            <div class="type-side-banner" id="typeSideBanner"></div>
-          </div>
+        <div class="type-summary" aria-label="2027학년도 요약">
+          <div class="ts"><strong>2,237<span class="unit">명</span></strong><span>2027학년도 수시 최초 합격생</span></div>
+          <div class="ts"><strong>779<span class="unit">개교</span></strong><span>합격생 배출 고교</span></div>
+          <div class="ts"><strong>1,159<span class="unit">명 · 51.8%</span></strong><span>일반고+자공고 합산</span></div>
+          <div class="ts"><strong>80<span class="unit">개교</span></strong><span>최근 3년 합격생 없던 일반고(자공고 포함)에서 배출 · 군 지역 5개교 포함</span></div>
+        </div>
 
         <section class="trend" aria-label="고교 유형별 2025학년도부터 2027학년도까지 그래프">
           <div class="trend-head">
@@ -1221,7 +1194,6 @@
           <div id="trendChart"></div>
           <p class="trend-readout" id="trendReadout" aria-live="polite"></p>
         </section>
-        </div>
 
         <div class="type-tools">
           <h3 id="typeYearTitle">2027학년도</h3>
@@ -2586,9 +2558,12 @@
             '<polyline points="' + pts + '" fill="none" stroke="' + color + '" stroke-width="' +
             (isSel ? 3.8 : ti === 0 ? 3.6 : 2.4) +
             '" stroke-linejoin="round" stroke-linecap="round"/>';
+          /* 태블릿·PC(761px 이상)에서는 점 심볼 반지름만 2배로 키운다 */
+          var dotR = (isSel ? 5 : 3.2) *
+            (window.matchMedia('(min-width: 761px)').matches ? 2 : 1);
           TREND_YEARS.forEach(function (y, yi) {
             g += '<circle cx="' + xs[yi].toFixed(1) + '" cy="' + Y(trendCell(y, ti)).toFixed(1) +
-              '" r="' + ((isSel ? 5 : 3.2) * (window.matchMedia('(min-width: 761px)').matches ? 2 : 1)) + '" style="fill:var(--surface)" stroke="' + color +
+              '" r="' + dotR + '" style="fill:var(--surface)" stroke="' + color +
               '" stroke-width="' + (isSel ? 2.8 : 2.2) + '"/>';
             if (isSel) {
               var py = Y(trendCell(y, ti));
@@ -2811,20 +2786,6 @@
       typeEntry.addEventListener('click', openTypes);
       typeClose.addEventListener('click', closeTypes);
 
-      /* 광고배너 자리: PC에서는 유형별 화면 좌측 열 맨 아래, 모바일에서는 유형별 카드 아래.
-         배너를 복제하지 않고 같은 요소를 옮겨 어느 폭에서도 하나만 보이게 한다 */
-      var partnerCards = document.querySelectorAll('.partner-card[data-partner]');
-      var partnerHomeMobile = document.querySelector('.type-entry-row');
-      var partnerHomePc = document.getElementById('typeSideBanner');
-      var pcQuery = window.matchMedia('(min-width: 761px)');
-      function placePartnerCards() {
-        var home = pcQuery.matches ? partnerHomePc : partnerHomeMobile;
-        if (!home) return;
-        partnerCards.forEach(function (card) { home.appendChild(card); });
-      }
-      placePartnerCards();
-      if (pcQuery.addEventListener) pcQuery.addEventListener('change', placePartnerCards);
-      else if (pcQuery.addListener) pcQuery.addListener(placePartnerCards);
       document.addEventListener('keydown', function (e) {
         if (e.key === 'Escape' && !typeOverlay.hidden) closeTypes();
       });
