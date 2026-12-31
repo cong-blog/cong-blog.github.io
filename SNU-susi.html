@@ -690,7 +690,7 @@
       }
 
       /* 고교 유형 페이지 모바일 전용 배너: 요약 카드 아래·그래프 위.
-         761px 이상(태블릿·PC)에서는 숨기고, 고지 문구는 사진 밑에서 시작한다 */
+         761px 이상(태블릿·PC)에서는 숨기고, 고지 문구는 설명 문장 바로 아래에 둔다 */
       .partner-card--type-mobile { display: none; margin-top: 14px; }
 
       .type-overlay {
@@ -936,12 +936,11 @@
         .partner-card .pc-title { font-size: 17.5px; }
         .partner-card--type-mobile {
           display: grid; grid-template-columns: 96px minmax(0, 1fr);
-          grid-template-areas: "thumb body" "note note";
+          grid-template-areas: "thumb body";
           column-gap: 12px; row-gap: 8px; align-items: center;
         }
         .partner-card--type-mobile .pc-thumb { grid-area: thumb; }
         .partner-card--type-mobile .pc-body { grid-area: body; }
-        .partner-card--type-mobile .pc-note { grid-area: note; margin-top: 0; }
         .type-entry { padding: 16px; gap: 12px; }
         .type-entry .te-title { font-size: 17.5px; }
         .type-entry .te-go { padding: 9px 13px; }
@@ -1201,8 +1200,8 @@
           <span class="pc-body">
             <span class="pc-title">AI 엑셀·구글 스터디플래너 1+1</span>
             <span class="pc-sub">합격까지 공부·복습 계획을 한눈에 정리하는 플래너예요.</span>
+            <span class="pc-note">링크를 통해 구매하면 수수료를 받을 수 있어요.</span>
           </span>
-          <span class="pc-note">링크를 통해 구매하면 수수료를 받을 수 있어요.</span>
         </a>
         <a class="partner-card partner-card--type-mobile" data-partner-type-mobile="chair" hidden href="https://naver.me/5JqjAb6P" target="_blank" rel="noopener sponsored" aria-label="광고: 뷰티즈체어 스포트 상품 페이지 새 창으로 열기">
           <span class="pc-badge">광고</span>
@@ -1210,8 +1209,8 @@
           <span class="pc-body">
             <span class="pc-title">뷰티즈체어 스포트</span>
             <span class="pc-sub">팔걸이 없는 서울대 의자 · 공부방 의자예요.</span>
+            <span class="pc-note">링크를 통해 구매하면 수수료를 받을 수 있어요.</span>
           </span>
-          <span class="pc-note">링크를 통해 구매하면 수수료를 받을 수 있어요.</span>
         </a>
         <script>
           /* 고교 유형 페이지 모바일 배너: 플래너·의자 중 하나를 무작위(50:50)로 보여준다.
