@@ -416,7 +416,7 @@
   /* 배경이 테마와 무관한 연한 그레이로 고정돼 있으므로, 글자색도
      테마 변수·상속에 맡기지 않고 짙은 색으로 고정한다 (라이트/다크 공통) */
   .partner-card{
-    position:relative; display:flex; align-items:center; gap:12px;
+    position:relative; display:flex; flex-wrap:wrap; align-items:center; align-content:center; gap:8px 12px;
     width:420px; max-width:100%;
     padding:14px 16px; border-radius:18px; text-decoration:none;
     color-scheme:light;
@@ -443,7 +443,7 @@
   .partner-card .pc-title{display:block; font-size:19px; font-weight:800; letter-spacing:-.01em; word-break:keep-all; color:#17202b}
   .partner-card .pc-sub{display:block; margin-top:3px; font-size:13.5px; color:#333f4d; word-break:keep-all}
   .partner-card .pc-note{
-    display:block; margin-top:8px; font-size:11.5px; line-height:1.5;
+    display:block; flex:1 1 100%; margin-top:0; font-size:11.5px; line-height:1.5;
     color:#46515e; text-align:justify; word-break:break-all;
   }
   @media (max-width:560px){
@@ -507,8 +507,8 @@
       <span class="pc-body">
         <span class="pc-title">AI 엑셀·구글 스터디플래너 1+1</span>
         <span class="pc-sub">합격까지 공부·복습 계획을 한눈에 정리하는 플래너예요.</span>
-        <span class="pc-note">링크를 통해 구매하면 수수료를 받을 수 있어요.</span>
       </span>
+        <span class="pc-note">링크를 통해 구매하면 수수료를 받을 수 있어요.</span>
     </a>
   </div>
   </div>
