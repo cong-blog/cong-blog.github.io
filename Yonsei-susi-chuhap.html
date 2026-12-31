@@ -164,7 +164,7 @@
     .partner-card .pc-thumb{flex-basis:96px; width:96px; height:96px}
     .partner-card .pc-title{font-size:17.5px}
   }
-  @media (min-width:761px){ .summary > .partner-card{display:none} }
+  @media (min-width:761px){ .summary > .partner-card{grid-column:-2 / -1; width:auto; margin:0; min-width:0} }
   /* 모바일: 기존 배치 유지 — 카드 아래 전체 폭(최대 420px) 가운데 정렬.
      그리드 간격 12px + 위 여백 14px = 기존 카드-배너 간격 26px */
   @media (max-width:760px){

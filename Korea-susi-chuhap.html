@@ -318,7 +318,7 @@
   /* 요약 그리드 안 배너 배치: PC는 마지막 열 칸을 채우고, 모바일은 카드 아래 한 줄 전체를 쓴다.
      모바일 위 간격은 그리드 간격 10px에 4px을 더해 기존 카드-배너 간격(14px)과 맞춘다 */
   .summary > .partner-card{grid-column:-2 / -1; width:auto; margin:0; min-width:0}
-  @media (min-width:761px){ .summary > .partner-card{display:none} }
+  @media (min-width:761px){ .summary > .partner-card{grid-column:-2 / -1; width:auto; margin:0; min-width:0} }
   @media (max-width:760px){
     .summary > .partner-card{grid-column:1 / -1; margin-top:4px}
   }
