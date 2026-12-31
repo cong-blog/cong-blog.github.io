@@ -469,6 +469,14 @@
     .partner-row{display:contents}
     .partner-row .partner-card{width:auto; height:auto}
   }
+
+  /* 모바일: 고지 문구를 설명 문장 아래 본문 열에 맞춤 */
+  @media (max-width:760px){
+    .partner-card .pc-note{flex:0 1 calc(100% - 104px); margin-left:104px}
+  }
+  @media (max-width:560px){
+    .partner-card .pc-note{flex-basis:calc(100% - 108px); margin-left:108px}
+  }
 </style>
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://cong-blog.github.io/SNU-susi-chuhap.html" />
