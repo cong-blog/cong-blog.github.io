@@ -2588,7 +2588,7 @@
             '" stroke-linejoin="round" stroke-linecap="round"/>';
           TREND_YEARS.forEach(function (y, yi) {
             g += '<circle cx="' + xs[yi].toFixed(1) + '" cy="' + Y(trendCell(y, ti)).toFixed(1) +
-              '" r="' + (isSel ? 5 : 3.2) + '" style="fill:var(--surface)" stroke="' + color +
+              '" r="' + ((isSel ? 5 : 3.2) * (window.matchMedia('(min-width: 761px)').matches ? 2 : 1)) + '" style="fill:var(--surface)" stroke="' + color +
               '" stroke-width="' + (isSel ? 2.8 : 2.2) + '"/>';
             if (isSel) {
               var py = Y(trendCell(y, ti));
