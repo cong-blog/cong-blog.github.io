@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8" />
     <script>
-      // 블로그 경유 유도: Boss 블로그 글 링크의 토큰(?from=congblog-a5dacd0dccfb)이 있을 때만
+      // 블로그 경유 유도: Boss 블로그 글 링크의 토큰(#from=congblog-a5dacd0dccfb)이 있을 때만
       // 표시하고, 주소만 직접 연 접속이나 타 블로그 링크로 온 접속은 블로그 글로 보낸다.
-      // referrer는 어느 블로그에서 왔는지 구분할 수 없어 허용 조건으로 쓰지 않는다.
+      // PC·모바일 웹은 referrer에 blogId·logNo가 넘어와 Boss 블로그 글(224532659123)에서 온 접속도 허용하지만, 네이버 앱은 referrer를 넘기지 않아 블로그 링크는 #from= 해시 토큰으로 건다.
       // 라이브러리 공간본에는 넣지 않는다.
       // sessionStorage 플래그는 새로고침·뒤로/앞으로일 때만 인정한다. 블로그를 거쳐 연
       // 탭에서 주소만 다시 여는 새 탐색(navigate)은 플래그가 있어도 블로그 글로 보낸다.
@@ -13,6 +13,7 @@
         try {
           var KEY = 'yonseiChuhapFromBlog';
           var params = new URLSearchParams(location.search);
+          var hashParams = new URLSearchParams(location.hash.replace(/^#/, ''));
           var refHost = '';
           try { refHost = document.referrer ? new URL(document.referrer).hostname : ''; } catch (e) {}
           var fromSearch = refHost === 'search.naver.com' || refHost === 'm.search.naver.com'
@@ -21,11 +22,23 @@
           // 옛 토큰(congblog-fdae0991)은 블로그 링크 교체가 끝나면 제거한다. 검색 결과에서 온 접속은
           // 토큰이 붙어 있어도 블로그 글로 보낸다(검색 색인에 토큰 주소가 노출된 사례).
           var TOKENS = ['congblog-a5dacd0dccfb', 'congblog-fdae0991'];
-          if (!fromSearch && TOKENS.indexOf(params.get('from')) !== -1) {
+          // 토큰은 # 뒤에 붙인다. # 뒤는 서버로 전송되지 않고 검색 색인 주소에도 실리지 않는다.
+          // ?from= 방식은 블로그 링크 교체가 끝나면 허용을 제거한다.
+          var fromToken = params.get('from') || hashParams.get('from');
+          var refUrl = null;
+          try { refUrl = document.referrer ? new URL(document.referrer) : null; } catch (e) {}
+          var fromBlogPost = !!refUrl
+            && (refUrl.hostname === 'blog.naver.com' || refUrl.hostname === 'm.blog.naver.com')
+            && (refUrl.pathname === '/congblog/224532659123'
+              || (refUrl.searchParams.get('blogId') === 'congblog'
+                && refUrl.searchParams.get('logNo') === '224532659123'));
+          if (!fromSearch && (fromBlogPost || TOKENS.indexOf(fromToken) !== -1)) {
             try { sessionStorage.setItem(KEY, '1'); } catch (e) {}
             params.delete('from');
+            hashParams.delete('from');
             var q = params.toString();
-            history.replaceState(null, '', location.pathname + (q ? '?' + q : '') + location.hash);
+            var h = hashParams.toString();
+            history.replaceState(null, '', location.pathname + (q ? '?' + q : '') + (h ? '#' + h : ''));
             return;
           }
           var navType = '';
