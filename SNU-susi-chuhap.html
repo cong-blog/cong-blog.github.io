@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
     <script>
-      // 블로그 경유 유도: Boss 블로그 글 링크의 토큰(?from=congblog-d0c5ae4f)이 있을 때만
+      // 블로그 경유 유도: Boss 블로그 글 링크의 토큰(?from=congblog-00688a9ae638)이 있을 때만
       // 표시하고, 주소만 직접 연 접속이나 타 블로그 링크로 온 접속은 블로그 글로 보낸다.
       // referrer는 어느 블로그에서 왔는지 구분할 수 없어 허용 조건으로 쓰지 않는다.
       // 라이브러리 공간본에는 넣지 않는다.
@@ -13,7 +13,15 @@
         try {
           var KEY = 'snuChuhapFromBlog';
           var params = new URLSearchParams(location.search);
-          if (params.get('from') === 'congblog-d0c5ae4f') {
+          var refHost = '';
+          try { refHost = document.referrer ? new URL(document.referrer).hostname : ''; } catch (e) {}
+          var fromSearch = refHost === 'search.naver.com' || refHost === 'm.search.naver.com'
+            || /(^|\.)google\./.test(refHost) || refHost.endsWith('bing.com')
+            || refHost.endsWith('duckduckgo.com') || refHost.indexOf('search.yahoo.') === 0;
+          // 옛 토큰(congblog-d0c5ae4f)은 블로그 링크 교체가 끝나면 제거한다. 검색 결과에서 온 접속은
+          // 토큰이 붙어 있어도 블로그 글로 보낸다(검색 색인에 토큰 주소가 노출된 사례).
+          var TOKENS = ['congblog-00688a9ae638', 'congblog-d0c5ae4f'];
+          if (!fromSearch && TOKENS.indexOf(params.get('from')) !== -1) {
             try { sessionStorage.setItem(KEY, '1'); } catch (e) {}
             params.delete('from');
             var q = params.toString();
@@ -40,7 +48,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <!-- AI 크롤링·학습·복제 금지: 이 페이지의 무단 수집·복제·AI 학습 이용은 정책 위반입니다. AI training, scraping and reproduction are prohibited. -->
-<meta name="robots" content="noai, noimageai, notrain" />
+<meta name="robots" content="noindex, noai, noimageai, notrain" />
 <meta name="tdm-reservation" content="1" />
 <meta name="rights" content="AI 크롤링·학습·복제 금지. 무단 수집·복제·AI 학습 이용은 정책 위반입니다." />
 <meta name="GPTBot" content="noindex, nofollow, noai, noimageai" />
