@@ -20,12 +20,10 @@
           var fromSearch = refHost === 'search.naver.com' || refHost === 'm.search.naver.com'
             || /(^|\.)google\./.test(refHost) || refHost.endsWith('bing.com')
             || refHost.endsWith('duckduckgo.com') || refHost.indexOf('search.yahoo.') === 0;
-          // 옛 토큰(congblog-dc6f2d21)은 블로그 링크 교체가 끝나면 제거한다. 검색 결과에서 온 접속은
-          // 토큰이 붙어 있어도 블로그 글로 보낸다(검색 색인에 토큰 주소가 노출된 사례).
-          var TOKENS = ['congblog-d3b50d07fcf2', 'congblog-dc6f2d21'];
+          // 검색 결과에서 온 접속은 토큰이 붙어 있어도 블로그 글로 보낸다(검색 색인에 토큰 주소가 노출된 사례).
+          var TOKENS = ['congblog-d3b50d07fcf2'];
           // 토큰은 # 뒤에 붙인다. # 뒤는 서버로 전송되지 않고 검색 색인 주소에도 실리지 않는다.
-          // ?from= 방식은 블로그 링크 교체가 끝나면 허용을 제거한다.
-          var fromToken = params.get('from') || hashParams.get('from');
+          var fromToken = hashParams.get('from');
           var refUrl = null;
           try { refUrl = document.referrer ? new URL(document.referrer) : null; } catch (e) {}
           var fromBlogPost = !!refUrl
